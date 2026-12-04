@@ -1,0 +1,55 @@
+# AUDIT_PASS — Joi 线独立验收通过
+
+- 验收人：独立验收 agent（非执行者）。验收时间：2026-12-05 03:04:30（`date` 实测）。
+- 结论：**GOAL §4 六条全部通过，验收通过**。DONE 维持。未修改任何结果文件。
+- 核对方式：对执行 agent 的声明一律存疑，所有数字直接读 `results/*.json` / `runs/p2/judge/*.json` 原文比对；时间戳用 `stat` 实测；关键声明（md5 对等、no-thinking、循环率）做了独立复算。
+
+## 一、GOAL §4 逐条核对
+
+1. **P1 Qwen3 补齐 + 四家汇总表** ✓
+   - `results/r_qwen3/` 四件齐全（teacher/collect/bases/analyze/inject），mtime 2026-12-04 00:11；
+   - `results/summary.txt` 含 qwen3 段与四家速览行（qwen 69% / llama 76% / yi 65% / qwen3 69%，every4 short/256）；
+   - REPORT §1 的 oracle 分母（70.6/73.5/62.3/65.7%）从 `results/r_{qwen25,llama31,yi15,qwen3}_v2/oracle.json` 独立重算复现（1−oracle/none）。
+2. **G1/G2 ≥2 家族有结论，数字来自 json** ✓
+   - G1 四家（`runs/g1_train_ft/eval.json` + `results/r_g1_{llama31,yi15,q3}_ft_clean.json`）：R = 61.1/67.7/50.6/57.9%，top1 四组全部对上；
+   - G2 四家（`results/r_g2v3_*_ft_clean.json` + `_bootstrap.json` 共 8 个文件）：a/b/c/d 点估计与 CI 共 16 项全部对上（见下表抽查）。
+3. **P2 判据读数齐全（判据未过、如实 REJECTED，符合 §4.6 对负结果的预期写法）** ✓
+   - C2 vs C0 四家族 CI 全部对源：qwen25 5.99 [4.08,8.12]（`qwen25_C2b_v_C0b.json`）/ q3 8.67 [6.18,11.49]（`q3_C2b_v_C0.json`）/ yi15 15.31 [12.26,18.49]（`yi15_C2bvC0.json`）/ llama31 3.95 [2.33,5.75]（`llama31_C2vC0.json`）；GOAL §4.3 点名的 qwen25+q3 两家族 CI 齐；
+   - 修复前首读数 4.85 [2.98,6.98]（`qwen25_C2vC0.json`）与修复链路记录一致；
+   - 探针（`results/r_p2_probe.json`）：qwen25 C0 90.0（81/90）/ C2 45.6（41/90）、q3 C0 90.0 / C2 47.8（43/90），by_field（city 20/20、pet 7/10、event 1/16、job 0/7、food 1/21）逐项对上；判据 ≥C0−10pp 未达、REJECTED 已如实写；
+   - C1/C3/C4/C5/C6 同表：qwen25（28.70/24.87/23.09/23.60/23.47）与 q3（26.15/34.82/37.88/17.47/23.09）十个数及 CI 全部对源。
+4. **P3 有图有 json** ✓：`results/r_p3_latency_qwen25.json`（N=1..200 逐点）+ `figures/p3_latency_qwen25.png/.pdf`；REPORT §5 的 28.9ms / 45ms / 1020ms / 14.66 / 15.02 / 16.59 GiB、边说边想块均 25.73ms、说完首 token 29.8 vs 182.3ms 全部与 json 一致；`pass_p3:true` 的负斜率比较 bug 已在 REPORT 声明作废（诚实处理）。
+5. **REPORT + docs/REPRODUCE.md** ✓：两者均存在且实质完整（摘要/各阶段/失败清单/产品建议/六阶段复现命令与产物对照）。
+6. **负结果 REJECTED + 原因分析** ✓：G2 v1、G2 v2（实现缺陷定性）、yi/q3 G2、P2 主判据四家族、探针、护栏 c 均有归因与验证计划；作废/受污染读数（选型集、G1 泄漏版、修复前 C2）均带标注留档。
+
+## 二、数字抽查记录（共 45 项，全部对源一致；远超 10 项要求）
+
+| REPORT 数字 | json 实测 | 文件 |
+|---|---|---|
+| G1 R qwen25/llama/yi/q3 = 61.1/67.7/50.6/57.9% | 0.6108/0.6769/0.5055/0.5789 | g1 四个 eval json |
+| G1 top1 none→student 四组 | 0.669→0.794 / 0.580→0.764 / 0.594→0.703 / 0.584→0.748 | 同上 |
+| R_oracle 四家 70.6/73.5/62.3/65.7% | 独立重算 0.706/0.735/0.623/0.657 | r_*_v2/oracle.json |
+| G2 qwen25 a 11.16 [6.86,15.77] | 0.1117 [0.0686,0.1577] | r_g2v3_qwen25_ftest_clean(+_bootstrap) |
+| G2 llama a 10.81 [5.64,16.15]、c 1.183 [0.14,2.54] | 0.1081 [0.0564,0.1615]、1.1829 [0.1415,2.5442] | r_g2v3_llama31_ft_clean* |
+| G2 yi a 2.35 [0.61,4.06]、q3 a 6.14 [3.53,8.89] | 0.0235 [0.0061,0.0406]、0.0614 [0.0353,0.0889] | r_g2v3_{yi15,q3}_ft_clean* |
+| G2 b/d 八组（1.011/1.064/1.045/1.024；0.971/0.886/0.920/0.929） | 逐一对上 | 四个 _bootstrap.json |
+| judge 15 个 summary 的胜率与 CI（见上） | 逐一对上 | runs/p2/judge/*.json |
+| 探针 14 组 + by_field 7 字段 | 逐一对上 | r_p2_probe.json |
+| P3 关键 8 数 | 逐一对上 | r_p3_latency_qwen25.json |
+| §4.2 均长列 23.7/26/71.5/35/29/47/22 | 独立重算 23.7/26.0/71.5/35.0/29.1/47.1/21.6 | runs/p2/qwen25_*/gen.jsonl |
+
+## 三、专项核对
+
+- **PREREG 早于结果（时间链，stat 实测）**：首版 2026-12-03 23:47（修订记录 R1 自证）先于全部 G1/G2 结果（12-04 04:29 起）；final_test_ids.json 13:34:15 < R9 修订 13:34:23 < G2 final_test 干净读数 14:26:34；R10（P2 执行计划，PREREG mtime 15:40:19）< P2 生成 15:43:46 < 首个 judge 16:51:14 < 探针 20:29:14；P3 判据 §6（首版）< P3 结果 17:19:53。九条修订记录均注明当时已看过的数字，合规。
+- **对照组齐全**：生成侧四家族 × C0–C6 目录全在（runs/p2/{qwen25,q3,llama31,yi15}_C0..C6，另 C0b/C2b）；judge 侧 qwen25+q3 七条件全齐，llama/yi 仅 C2（主判据）——PREREG R10 在结果之前已预登记「llama/yi 酌减」，GOAL §4.3 仅要求 qwen25+q3 报 CI 且 C1/C3/C5/C6 同表（已满足）。
+- **配对性**：15 个 judge 文件的 (id,k) 点集逐一比对**完全相同**（196 点/129 对话，来自同一 final_test 生成集）；全部条件 greedy、max_new 96、同一停止函数；「C0b≡C0」的 md5 声明实测属实（两文件 md5 相同）；llama31 C2 用旧停止条件版已在 REPORT 作口径注记（其 C2/C0 同批生成、内部口径一致）。
+- **judge 协议**：代码实证每点正反序各评一次（rows 的 raw 均为两个 verdict）、平局算半、按对话 bootstrap（seed 20261204、10000 次）报 95% CI；judge 模型 GLM（网关），非四个被测家族。
+- **Qwen3 no-thinking**：q3_C0/C2b/C3/C4 四个 gen.jsonl（各 196 行）及 r_qwen3、r_qwen3_v2 的 teacher.json 中 `<think` 出现次数均为 **0**；p2_gen.py/评估链路均传 `enable_thinking=False`。
+
+## 四、非阻塞备注（如实记录，不影响验收结论）
+
+1. **§4.2「循环率」列无 results/*.json 落盘**（0.40/0.00/0.08/0.01 为分析期临时计算）。独立复算：p2_diag 的 rep_score 定义 + 短文本排除得 C2b 0.36 / C5 0.04 / C6 0.01 / 其余 0.00；连续重复口径得 C2b 0.34 / C6 0.01。方向与量级稳健（C2b 独高、C6≈1%），其余条件完全一致，但 0.40 这个精确值不可复现。该列是描述性归因统计、非预注册判据；judge CI（已对源）独立支持同一结论。建议归档时补一个 stats json。
+2. llama31 C2 judge 为旧停止条件版读数（已披露、非隐藏）；yi15/llama31 的 C1/C3/C4/C5/C6 judge 未跑（R10 预登记的酌减，生成产物在盘）。
+3. DONE 自称「15 个 judge json」实测属实。
+
+验收结论：**通过**。执行 agent 的 REPORT 与 PROGRESS 陈述与盘面证据一致，负结果与作废读数的披露诚实完整。

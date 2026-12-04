@@ -1,0 +1,44 @@
+{
+ "alpha": 0.25,
+ "decay": "none",
+ "unfreeze_f": 0,
+ "beta_init": 1.0,
+ "zero_state": 0,
+ "conditions": {
+  "none": {
+   "kl": 1.3605337898059577,
+   "kl_probe": 1.5506831394301521,
+   "kl_nonprobe": 1.2915279774423387,
+   "top1": 0.5936717935920467
+  },
+  "g1": {
+   "kl": 0.6703219869953839,
+   "kl_probe": 0.8642796787950727,
+   "kl_nonprobe": 0.5999341149713033,
+   "top1": 0.7055573055201029
+  },
+  "g2_true": {
+   "kl": 0.630192081939936,
+   "kl_probe": 0.8455270220836003,
+   "kl_nonprobe": 0.5520463375329611,
+   "top1": 0.7085003944543692
+  },
+  "g2_mismatch": {
+   "kl": 0.7006161761767722,
+   "kl_probe": 0.8658827056487401,
+   "kl_nonprobe": 0.640640419513558,
+   "top1": 0.6969698396836512
+  }
+ },
+ "gains": {
+  "long_turns_ge40": 0.005806872528046403,
+  "short_turns_9_12": 0.07939035828685626
+ },
+ "criteria": {
+  "a_probe": false,
+  "b_capacity": true,
+  "d_nonprobe": true,
+  "c_longdepth": false
+ },
+ "pass_g2": false
+}

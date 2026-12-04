@@ -1,0 +1,2172 @@
+{
+ "summary": {
+  "a": "q3_C5",
+  "b": "q3_C0",
+  "n_points": 196,
+  "n_dialogs": 129,
+  "win_rate_a": 0.1747448979591837,
+  "ci_lo": 0.1453804347826087,
+  "ci_hi": 0.20357142857142857,
+  "target": 0.4,
+  "pass_pt": false,
+  "note": "a 胜率（win=1, tie=0.5）；正反序各一次平均；按对话 bootstrap 95% CI"
+ },
+ "rows": [
+  {
+   "id": 100022,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100043,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100059,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100136,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100141,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100162,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100168,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100212,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100253,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100269,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100277,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100292,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 100369,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 100398,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 100439,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100509,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100632,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 100656,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100662,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100693,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 100706,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 100754,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "a",
+    "a"
+   ]
+  },
+  {
+   "id": 100829,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100834,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100857,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100864,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100873,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 100883,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 100897,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 100962,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101014,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 101279,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101294,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 101326,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "a",
+    "tie"
+   ]
+  },
+  {
+   "id": 101362,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101396,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 101397,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101437,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 101453,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101472,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101496,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101529,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 101552,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101553,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101562,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101596,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 101612,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101636,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101637,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101684,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101726,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101782,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101879,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 101909,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101986,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 101989,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102031,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102042,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "a",
+    "tie"
+   ]
+  },
+  {
+   "id": 102096,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102132,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102164,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 102192,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 102268,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102276,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102289,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102301,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102313,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 102322,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102391,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102432,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 102513,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "a",
+    "tie"
+   ]
+  },
+  {
+   "id": 102521,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102523,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102553,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102564,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102591,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 102629,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102732,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 102812,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "a",
+    "tie"
+   ]
+  },
+  {
+   "id": 102864,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102904,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102918,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 102943,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 102953,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200002,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200002,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200006,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200006,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200017,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200017,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200017,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200019,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200019,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200029,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200029,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200033,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200033,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200044,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200044,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200044,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200046,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200046,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200046,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200053,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200053,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200058,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200058,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200063,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200063,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200072,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200072,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200092,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200092,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200097,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200097,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200099,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200099,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200099,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200118,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200118,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200128,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200128,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200138,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200138,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200146,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200146,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200146,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200163,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200163,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200168,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200168,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200176,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200176,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200183,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200183,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200186,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "b"
+   ]
+  },
+  {
+   "id": 200186,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200201,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200201,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200221,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200221,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200221,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200222,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200222,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200222,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200237,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200237,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200248,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200248,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200267,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200267,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200267,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "a",
+    "a"
+   ]
+  },
+  {
+   "id": 200331,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200331,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200331,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200346,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200346,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200346,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200364,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200364,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200364,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200368,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200368,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200368,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "b",
+    "tie"
+   ]
+  },
+  {
+   "id": 200381,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200381,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200381,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200386,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200386,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200386,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200396,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200396,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200396,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200401,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200401,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200412,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200412,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200412,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200416,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200416,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200416,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200421,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200421,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200421,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200422,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200422,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200422,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200427,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200427,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200427,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200428,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.5,
+   "raw": [
+    "tie",
+    "tie"
+   ]
+  },
+  {
+   "id": 200428,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200428,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  },
+  {
+   "id": 200429,
+   "k": 10,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200429,
+   "k": 20,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.0,
+   "raw": [
+    "b",
+    "a"
+   ]
+  },
+  {
+   "id": 200429,
+   "k": 50,
+   "a_wins": false,
+   "b_wins": false,
+   "score_a": 0.25,
+   "raw": [
+    "tie",
+    "a"
+   ]
+  }
+ ]
+}

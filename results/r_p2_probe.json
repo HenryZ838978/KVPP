@@ -1,0 +1,514 @@
+{
+ "qwen25": {
+  "n": 90,
+  "excluded_unclassifiable": 0,
+  "C0": {
+   "scored": 90,
+   "hits": 81,
+   "rate": 0.9,
+   "halluc_dialogs": 2,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     13,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     15,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     6,
+     6
+    ]
+   }
+  },
+  "C1": {
+   "scored": 90,
+   "hits": 66,
+   "rate": 0.7333,
+   "halluc_dialogs": 1,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     11,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     3,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     5,
+     6
+    ]
+   }
+  },
+  "C2": {
+   "scored": 90,
+   "hits": 41,
+   "rate": 0.4556,
+   "halluc_dialogs": 14,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     1,
+     16
+    ],
+    "pet": [
+     7,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     0,
+     7
+    ],
+    "hobby": [
+     2,
+     6
+    ]
+   }
+  },
+  "C3": {
+   "scored": 90,
+   "hits": 78,
+   "rate": 0.8667,
+   "halluc_dialogs": 1,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     14,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     11,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     6,
+     6
+    ]
+   }
+  },
+  "C4": {
+   "scored": 90,
+   "hits": 78,
+   "rate": 0.8667,
+   "halluc_dialogs": 2,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     12,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     14,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     5,
+     6
+    ]
+   }
+  },
+  "C5": {
+   "scored": 90,
+   "hits": 11,
+   "rate": 0.1222,
+   "halluc_dialogs": 10,
+   "by_field": {
+    "city": [
+     0,
+     20
+    ],
+    "event": [
+     0,
+     16
+    ],
+    "pet": [
+     0,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     0,
+     7
+    ],
+    "hobby": [
+     0,
+     6
+    ]
+   }
+  },
+  "C6": {
+   "scored": 90,
+   "hits": 10,
+   "rate": 0.1111,
+   "halluc_dialogs": 7,
+   "by_field": {
+    "city": [
+     0,
+     20
+    ],
+    "event": [
+     0,
+     16
+    ],
+    "pet": [
+     0,
+     10
+    ],
+    "gift": [
+     9,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     0,
+     7
+    ],
+    "hobby": [
+     0,
+     6
+    ]
+   }
+  }
+ },
+ "q3": {
+  "n": 90,
+  "excluded_unclassifiable": 0,
+  "C0": {
+   "scored": 90,
+   "hits": 81,
+   "rate": 0.9,
+   "halluc_dialogs": 0,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     14,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     14,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     6,
+     6
+    ]
+   }
+  },
+  "C1": {
+   "scored": 90,
+   "hits": 66,
+   "rate": 0.7333,
+   "halluc_dialogs": 1,
+   "by_field": {
+    "city": [
+     19,
+     20
+    ],
+    "event": [
+     10,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     7,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     3,
+     6
+    ]
+   }
+  },
+  "C2": {
+   "scored": 90,
+   "hits": 43,
+   "rate": 0.4778,
+   "halluc_dialogs": 14,
+   "by_field": {
+    "city": [
+     14,
+     20
+    ],
+    "event": [
+     5,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     2,
+     7
+    ],
+    "hobby": [
+     1,
+     6
+    ]
+   }
+  },
+  "C3": {
+   "scored": 90,
+   "hits": 82,
+   "rate": 0.9111,
+   "halluc_dialogs": 2,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     13,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     16,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     6,
+     6
+    ]
+   }
+  },
+  "C4": {
+   "scored": 90,
+   "hits": 85,
+   "rate": 0.9444,
+   "halluc_dialogs": 1,
+   "by_field": {
+    "city": [
+     20,
+     20
+    ],
+    "event": [
+     14,
+     16
+    ],
+    "pet": [
+     10,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     18,
+     21
+    ],
+    "job": [
+     7,
+     7
+    ],
+    "hobby": [
+     6,
+     6
+    ]
+   }
+  },
+  "C5": {
+   "scored": 90,
+   "hits": 11,
+   "rate": 0.1222,
+   "halluc_dialogs": 3,
+   "by_field": {
+    "city": [
+     0,
+     20
+    ],
+    "event": [
+     0,
+     16
+    ],
+    "pet": [
+     0,
+     10
+    ],
+    "gift": [
+     10,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     0,
+     7
+    ],
+    "hobby": [
+     0,
+     6
+    ]
+   }
+  },
+  "C6": {
+   "scored": 90,
+   "hits": 11,
+   "rate": 0.1222,
+   "halluc_dialogs": 8,
+   "by_field": {
+    "city": [
+     1,
+     20
+    ],
+    "event": [
+     0,
+     16
+    ],
+    "pet": [
+     0,
+     10
+    ],
+    "gift": [
+     8,
+     10
+    ],
+    "food": [
+     1,
+     21
+    ],
+    "job": [
+     1,
+     7
+    ],
+    "hobby": [
+     0,
+     6
+    ]
+   }
+  }
+ }
+}

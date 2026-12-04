@@ -1,0 +1,45 @@
+{
+ "alpha": 0.25,
+ "decay": "none",
+ "unfreeze_f": 0,
+ "beta_init": 1.0,
+ "zero_state": 0,
+ "conditions": {
+  "none": {
+   "kl": 0.9685543269834023,
+   "kl_probe": 1.2452734573019875,
+   "kl_nonprobe": 0.8701166916922058,
+   "top1": 0.668850872285512
+  },
+  "g1": {
+   "kl": 0.2987114117144296,
+   "kl_probe": 0.32077987202339703,
+   "kl_nonprobe": 0.29086097128831473,
+   "top1": 0.8273794902135609
+  },
+  "g2_true": {
+   "kl": 0.2958207881608357,
+   "kl_probe": 0.3244983758363459,
+   "kl_nonprobe": 0.28561927475848026,
+   "top1": 0.8196572736122866
+  },
+  "g2_mismatch": {
+   "kl": 0.31739313324687934,
+   "kl_probe": 0.3832349318597052,
+   "kl_nonprobe": 0.2939711495506172,
+   "top1": 0.8166763620890959
+  }
+ },
+ "gains": {
+  "long_turns_ge40": 0.0059407936125353555,
+  "short_turns_9_12": 0.025724283722894536
+ },
+ "criteria": {
+  "a_probe": true,
+  "b_capacity": true,
+  "d_nonprobe": true,
+  "c_longdepth": false
+ },
+ "pass_g2": true,
+ "note": "\u53d7 G1 \u57fa\u7ebf\u6cc4\u6f0f\u6c61\u67d3\uff08f_l \u4e0e g1 \u53c2\u7167\u80cc\u8fc7 343 \u6761\uff0c\u6cc4\u6f0f 20.7%\uff09\uff1b\u6b63\u5f0f\u7ed3\u8bba\u7528 r_g2v3_qwen25_ftest_clean.json\uff082026-12-04 14:26\uff09"
+}
