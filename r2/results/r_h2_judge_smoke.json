@@ -1,0 +1,1 @@
+{"created": "2026-12-05 10:02:34", "results": {"C0:C3p": {"win_rate_a": 0.5833333333333334, "n": 3, "n_dialogs": 3, "ci95": [0.5, 0.75], "pass_40": true, "detail": [{"did": 300025, "turn": 4, "raw": ["tie", "a"], "score_a": 0.75}, {"did": 300015, "turn": 4, "raw": ["tie", "tie"], "score_a": 0.5}, {"did": 300005, "turn": 4, "raw": ["tie", "tie"], "score_a": 0.5}]}}}

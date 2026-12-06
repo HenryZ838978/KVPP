@@ -1,0 +1,71 @@
+# AUDIT_PASS — Samantha/Joi R2 独立验收通过记录
+
+> 验收人:独立验收员(非执行 agent)。验收时间:2026-12-06 06:47:26(date 实测)。
+> 对象:GOAL_R2 §6 收敛判据,复验(前次验收 06:29:55 因 P1「边说边想」退回,执行方 06:33–06:44 补做后重交)。
+> 结论:**通过**。未修改任何结果文件;`agent/DONE` 保留。
+> 方法:全部结论以 stat 实测时间戳 + `r2/results/*.json` 原始读数独立重算为准,不采信执行方转述;前次已核对项做抽核(文件无变动迹象:结果 json birth≈mtime,<20ms 写入差)。
+
+## 一、前次退回项(P1 · 边说边想)复核 —— 已补齐,通过
+
+- 文件与时间戳链(code → 读数 → 图 → DONE,均 birth≈mtime 单次写入,无事后改动痕迹):
+  - `r2/code/p3_stream.py` 06:40:59 → `r2/results/r_p3_stream_b0.json` 06:41:45 → `r2/figures/p3_stream_r2.png/.pdf` 06:42:33 → `agent/DONE` 06:43:41。
+- 协议合规(代码逐行核):`p3_stream.py` L179 `d["id"] % 10 != 0` 排除 test_v3(只用 train/val 长对话,冻结纪律在时延实验中也守住);CH=5 token/块≈200ms;四条件(B0 流式 / C0-cache 说完才 prefill / C0-cache 流式 / C0-full)同一对话同轮同用户话配对;块 KV 仅本轮累积、past=mem_0;与 PREREG_R2 §7「用户话按 200ms 块流式进入,说完后首 token 时延 vs C0-cache」一致。
+- 数字核对(REPORT §8 新小节 vs json,25+ 处全对):每块均值 46.1ms(b0_block_mean_ms=46.130)、max 67.8ms、深度 30→200 块成本 47.7→45.4ms、B0 说完后首 token 扫档 45.1–57.0ms / d30 45.3 / d200 47.6 vs C0-cache 78.1、C0-cache 流式 73.6、C0-full 2511.0ms、斜率 b0 −0.005 / c0_cache 0.084、显存 15.40 恒定(C0-cache 16.70→19.43 GiB、KV 17257)、B0 KV 156–273 构造性常数、块成本深度 200 时 C0-cache 73.3ms vs B0 45.4ms(+61%)——全部与 `r_p3_stream_b0.json` 逐项一致。
+- 文档回填核实:REPORT §1/§8/§9、REPRODUCE_R2 §4 命令 + §6 对照表行、DONE 第 4 条均按 GOAL §6.4 原文更新;§9 补「流程负结果」条目如实申报漏做原因。
+- 两处取整级瑕疵(记录在案,不构成退回):①「差 ≤15ms」实际逐行最大差 15.03ms;②「200ms 预算余量 ≥3 倍」按 max 67.8ms 为 2.95×、按均值 46.1ms 为 4.3×——原文同时给出 46.1 与 67.8 两个数,无信息隐瞒。
+
+## 二、§6 逐条核对
+
+### §6.1 PREREG 早于结果;test_v3 只读一次 —— 通过
+
+- `r2/data/split_v3.json` 与 `probe_bank.json` birth=2026-12-05 03:27:54,早于一切模型读数(首个模型读数 `r_h0_early.json` 08:31 档)。
+- PREREG_R2:现 inode birth 12-05 20:00:36(修订 3 sed -i 换 inode,主动披露)< test 首读 `r_h2_gen_C0.json` 20:36:04;mtime 12-06 01:15(修订 4)< judge v2 六对读数 06:08:34–06:19:28。首版 03:23:51 无法 stat 直证——已披露且有旁证(PROGRESS 首轮日志、HENRY 03:16 立项、切分 03:27:54),与前次验收裁定一致,接受。
+- `r2/runs/h2/h2_plan.json` birth 20:00:58(条件/ckpt/解码 greedy+enable_thinking=False/评分器 md5/judge 协议)先于全部 test 生成。
+- **test_v3 只读一次(独立验证)**:七份正式 test 读数 `r_h2_gen_{C0,C3f,C3p,C9,C7,C8,H0}.json`(836 探针,20:36–21:50);全部 14 份冒烟/检查 json(`*_smoke`、`*_ep0smoke`、`*h0check`、`*_mp32smoke`)的 did 与 test_v3 交集经我逐一重算**全为 0**(均为 val);judge v2 复用生成不重跑;`state_S_test.pt`(20:04:44)属 H2 唯一一次读的组成部分(C8 辅臂,已披露);补做的 `p3_stream.py` 代码层排除 test id。
+
+### §6.2 H0/H1 有结论、数字来自 json —— 通过
+
+- H0(`r_h0.json`,277 探针):0.7112 / C3p 0.7292 / C0 0.6462,gate1/gate2 过,think_hits=0——与 REPORT §4 一致。
+- H1:三 config R = 58.68% / **60.30%** / 58.78%(`r_h1_{M32,M64,M128}_r16_k8.json`,分桶逐项一致);消融(`r_h1_ablate.json`)mismatch R 0.5961(比值 0.5961/0.6030=**0.9886** > 0.97)、nowin 0.3744——「数值过线但护栏否决 → NOT SUPPORTED」的判读与 json 相符,R23 裁定链在案。
+- 副底座 Qwen2.5 未做:GOAL「尽量」条款 + 顾问 R30 裁定,REPORT §2 如实申报为已知局限(非静默缺失)——与前次验收裁定一致,接受。
+
+### §6.3 产品线 —— 通过(判据失败处均如实判 FAIL,未软化)
+
+- **不漂**:规则化指标全过(七条件循环率 0/120、think_hits 0/836、长度同档);judge 六对如实记 **INCONCLUSIVE**(降级依据 PREREG 修订 4,01:15 早于 judge v2 读数,顾问 R29)。
+- **不忘**:相对判据 FAIL 如实判(B0 0.3732 < 0.4108,差 3.76pp);分类×深度全报且我已独立重算:C0 profile/mid/update = 0.634/0.481/0.213,B0 = 0.741/0.155/0.053,C3p/C9/C7/C8/C3f 分类数全对;B0 profile 按深度 0.750/0.733/0.708 vs C0 0.682/0.550/0.521,mid 按深度 0.240/0.088/0.017——与 REPORT §6 逐项一致。
+- **不卡**:三判据 `ttft_flat/mem_flat/write_le_tts` 全 True(`r_p3_ep0_v2.json`、`r_p3_b0.json`);N=200 行核:C7 46.1/45.6ms、15.42 GiB、KV 152、写入 63.6ms vs TTS 15750ms;B0 45.9ms、写入 0;显存斜率 8.6e-05 vs C0-cache 0.0288(336 倍)——全对。
+- **同表**:C3′(C3f)/C3p/C9/C7/C8 与 C0、B0 七条件同表(§6);C6 按 GOAL「可不重跑」复用 R1。
+- **配对性(独立验证)**:七份 test 文件的 836 个 (did,turn) 点**集合完全一致**(C7/C8/H0 仅输出排序不同,系逐对话扫描所致的置换,非不同点集);同 greedy 解码 + enable_thinking=False(h2_plan + 代码);judge 六对均 vs C0、同协议。
+
+### §6.4 P3′ 曲线 + 边说边想,有图有 json —— 通过(见第一节)
+
+### §6.5 REPORT_R2 + REPRODUCE_R2 —— 通过
+
+- REPORT_R2:§1 摘要(含 R1↔R2 因果链)、§9 失败清单(9 项)、§10 产品建议三句齐;§2 与 R1 对照。
+- `r2/docs/REPRODUCE_R2.md` 存在,含 §4 全套命令(含补做 p3_stream)+ §6 判据→文件对照表(已含边说边想行)。
+- 图:`r2/figures/p3_r2.png/.pdf`(00:44)+ `p3_stream_r2.png/.pdf`(06:42:33)均在。
+
+### §6.6 负结果如实 REJECTED + 归因 —— 通过
+
+H1 NOT SUPPORTED / H2 相对判据 FAIL / B 变体 REJECTED(ep1 三条 2/3:profile 0.733 ✓ / mid 0.143 ✗ / update 0.833 ✓,`r_h2_gen_C7_mp32ep1.json` 重算一致;增量槽护栏 0.4541/0.4587=0.9898)/ k4 砍(附原因)/ 副底座局限——§9 逐条有归因。
+
+## 三、judge 协议(独立重算)
+
+六对 `r_h2_judge_v2_*.json`(各 n=400、220 对话、partial=False 含 detail):detail.raw 为正反二元组(如 `["a","tie"]`→score_a 0.75,平局算半验证);**胜率由 score_a 独立重算全对**(0.5031/0.5038/0.5025/0.5000/0.5025/0.5112);双向平局 384/385/384/354/386/341、一致判非平 0/400×6、翻转 1/1/2/6/2/13——与 REPORT §6 表全一致;CI 为按对话 bootstrap 95%,六对全含/贴 0.5,与报告一致。首版 judge 五份 partial 已带 void/void_note 作废标记(R28 事故在案)。
+
+## 四、Qwen3 no-thinking
+
+全部生成/渲染路径 `enable_thinking=False`(h0_write.py:94、h1_train.py:81/85——h2_eval 经 `from h1_train import render` 复用、p3_latency.py:60/83、gen_dialogs_v3.py:293);结果文件 think_hits=0(r_h0.json + 七份 test)。
+
+## 五、数字抽查总量
+
+本轮独立核对 60+ 处(H0 三数、H1 三 config R+分桶、消融两组、test 七条件总体+分类+深度、judge 六对重算、P3 两版、C8 R8 0.5483、mp32 两版、边说边想 25+ 处、r_stats_v3 分布),**全部与 `r2/results/*.json` 一致**,未发现任何对不上或事后改动迹象。
+
+## 六、记录在案(不构成退回)
+
+1. 两处取整级表述(见第一节:15.03ms→「≤15ms」;max 口径 2.95×→「≥3 倍」)。
+2. PREREG 首版时间戳 stat 不可直证(已披露有旁证,前次验收已裁定接受)。
+3. 副底座 Qwen2.5 未做(GOAL「尽量」条款 + R30 裁定,如实申报)。
+4. 已知数据缺口(长对话 506 条、update d50 仅 11 点、隐式探针 ~4.6%)均在 REPORT §3 如实报。
+
+**GOAL_R2 §6 六条全部满足,验收通过。`agent/DONE` 有效。**

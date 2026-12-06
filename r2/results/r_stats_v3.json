@@ -1,0 +1,52 @@
+{
+ "created": "2026-12-05 12:49:55",
+ "note": "纯数据统计（无模型读数）；H2 判据分母预检",
+ "splits": {
+  "test_v3": {
+   "n_dialogs": 220,
+   "n_probes": 836,
+   "probes_by_cls_depth": {
+    "mid|d20": 208,
+    "mid|d50": 148,
+    "mid|d50+": 58,
+    "profile|d20": 60,
+    "profile|d5": 220,
+    "profile|d50": 48,
+    "update|d20": 38,
+    "update|d50": 45,
+    "update|d50+": 11
+   },
+   "h1_sampled_turn_buckets": {
+    "1-10": 811,
+    "11-20": 208,
+    "21-40": 379,
+    "41-60": 295,
+    "61-+": 63
+   },
+   "normal_turn_pool": 3185
+  },
+  "val": {
+   "n_dialogs": 202,
+   "n_probes": 653,
+   "probes_by_cls_depth": {
+    "mid|d20": 163,
+    "mid|d50": 111,
+    "mid|d50+": 39,
+    "profile|d20": 42,
+    "profile|d5": 202,
+    "profile|d50": 33,
+    "update|d20": 28,
+    "update|d50": 29,
+    "update|d50+": 6
+   },
+   "h1_sampled_turn_buckets": {
+    "1-10": 710,
+    "11-20": 146,
+    "21-40": 267,
+    "41-60": 195,
+    "61-+": 37
+   },
+   "normal_turn_pool": 2355
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "created": "2026-12-05 23:51:03",
+ "results": {
+  "C7:C0": {
+   "win_rate_a": 0.49333333333333335,
+   "n": 150,
+   "n_dialogs": 150,
+   "partial": true,
+   "n_total": 400
+  }
+ },
+ "void": true,
+ "void_note": "判决不可用：rubric 缺陷（judge prompt 把 profile 原文作为评审参考喂给评委 → 大量 tie，与规则评分完全脱钩），见顾问 R28（2026-12-05 23:44:33）。作废留档，不进判据表。",
+ "void_ts": "2026-12-05 23:58:38"
+}

@@ -1,0 +1,40 @@
+{
+ "created": "2026-12-05 08:26:23",
+ "n_total": 2106,
+ "n_dropped": 0,
+ "split_counts": {
+  "test_v3": 220,
+  "train": 1684,
+  "val": 202
+ },
+ "probes_by_cls_style_depth": {
+  "mid|direct|d5": 1728,
+  "mid|direct|d6": 23,
+  "mid|direct|d7": 3,
+  "mid|direct|d20": 1024,
+  "mid|direct|d21": 17,
+  "mid|direct|d50": 464,
+  "mid|implicit|d5": 294,
+  "mid|implicit|d6": 4,
+  "profile|direct|d5": 2086,
+  "profile|direct|d20": 499,
+  "profile|direct|d50": 372,
+  "profile|implicit|d5": 20,
+  "profile|implicit|d20": 7,
+  "profile|implicit|d50": 7,
+  "update|direct|d5": 379,
+  "update|direct|d6": 48,
+  "update|direct|d7": 5,
+  "update|direct|d20": 258,
+  "update|direct|d21": 9,
+  "update|direct|d50": 68
+ },
+ "turn_counts": {
+  "short": 14334,
+  "long": 30063
+ },
+ "n_dialogs": {
+  "short": 1600,
+  "long": 506
+ }
+}

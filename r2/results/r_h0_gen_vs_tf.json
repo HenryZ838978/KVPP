@@ -1,0 +1,18 @@
+{
+ "created": "2026-12-05 12:19:01",
+ "purpose": "R18-2：同一真 H0 ckpt（r2/runs/h0/ckpt.pt）验证 h2_eval 生成链路能重现 H0 已知读数",
+ "h0_pipeline": {
+  "source": "r2/results/r_h0.json",
+  "n": 277,
+  "acc": 0.7111913357400722,
+  "note": "h0_write eval 路径（自由生成+规则评分），val 全量 profile 探针"
+ },
+ "h2_pipeline": {
+  "source": "r2/results/r_h2_gen_H0_h0check.json",
+  "n": 60,
+  "acc": 0.7833333333333333,
+  "note": "h2_eval gen 路径（H0 单段条件，mem+短窗），val 前 60 对话 profile 探针子集"
+ },
+ "loop_rate_h2_pipeline": 0.0,
+ "conclusion": "两路径同量级（0.7112 vs 0.7833，子集波动范围内）→ h2_eval 生成链路（mem past/位置 id/prompt 模板）验证通过；R17 告警按 R18 撤回（冒烟 C7 为合成未训练 ckpt，0/5 预期）"
+}

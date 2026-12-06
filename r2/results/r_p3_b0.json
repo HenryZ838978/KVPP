@@ -1,0 +1,270 @@
+{
+ "ckpt": "r2/runs/h0/ckpt.pt",
+ "M": 64,
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "window": 192,
+ "exp1": [
+  {
+   "N": 1,
+   "c0_cache": {
+    "ttft_ms": 79.63931560516357,
+    "ttft_last_ms": 79.63931560516357,
+    "mem_gib": 15.404093742370605,
+    "kv_tokens": 259
+   },
+   "c0_full": {
+    "ttft_ms": 46.770788729190826,
+    "ttft_last_ms": 46.770788729190826,
+    "mem_gib": 15.404093742370605
+   },
+   "c9": {
+    "ttft_ms": 46.26380652189255,
+    "ttft_last_ms": 46.26380652189255,
+    "mem_gib": 15.392166137695312,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 46.379901468753815,
+    "ttft_last_ms": 46.379901468753815,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 19750.0,
+    "write_le_tts": true,
+    "mem_gib": 15.400104999542236,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 172
+   }
+  },
+  {
+   "N": 2,
+   "c0_cache": {
+    "ttft_ms": 58.58217552304268,
+    "ttft_last_ms": 70.47312706708908,
+    "mem_gib": 15.415245532989502,
+    "kv_tokens": 375
+   },
+   "c0_full": {
+    "ttft_ms": 48.233114182949066,
+    "ttft_last_ms": 48.8310381770134,
+    "mem_gib": 15.437151432037354
+   },
+   "c9": {
+    "ttft_ms": 44.7537824511528,
+    "ttft_last_ms": 43.40805113315582,
+    "mem_gib": 15.401079654693604,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 46.18681222200394,
+    "ttft_last_ms": 45.79771310091019,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 20500.0,
+    "write_le_tts": true,
+    "mem_gib": 15.408895015716553,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 181
+   }
+  },
+  {
+   "N": 5,
+   "c0_cache": {
+    "ttft_ms": 55.62938153743744,
+    "ttft_last_ms": 48.12329262495041,
+    "mem_gib": 15.472519874572754,
+    "kv_tokens": 667
+   },
+   "c0_full": {
+    "ttft_ms": 71.31993919610977,
+    "ttft_last_ms": 69.97313350439072,
+    "mem_gib": 15.498170375823975
+   },
+   "c9": {
+    "ttft_ms": 44.42400187253952,
+    "ttft_last_ms": 43.218158185482025,
+    "mem_gib": 15.401018619537354,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 46.68760895729065,
+    "ttft_last_ms": 45.42938619852066,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 14500.0,
+    "write_le_tts": true,
+    "mem_gib": 15.410054683685303,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 141
+   }
+  },
+  {
+   "N": 10,
+   "c0_cache": {
+    "ttft_ms": 46.6996930539608,
+    "ttft_last_ms": 45.43904960155487,
+    "mem_gib": 15.536206245422363,
+    "kv_tokens": 1132
+   },
+   "c0_full": {
+    "ttft_ms": 78.0008852481842,
+    "ttft_last_ms": 105.05321621894836,
+    "mem_gib": 15.596773624420166
+   },
+   "c9": {
+    "ttft_ms": 44.81087177991867,
+    "ttft_last_ms": 45.12486606836319,
+    "mem_gib": 15.401445865631104,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 47.71290495991707,
+    "ttft_last_ms": 47.49651998281479,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 16750.0,
+    "write_le_tts": true,
+    "mem_gib": 15.408895015716553,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 159
+   }
+  },
+  {
+   "N": 20,
+   "c0_cache": {
+    "ttft_ms": 48.21237213909626,
+    "ttft_last_ms": 48.329614102840424,
+    "mem_gib": 15.68043565750122,
+    "kv_tokens": 2117
+   },
+   "c0_full": {
+    "ttft_ms": 118.3097131550312,
+    "ttft_last_ms": 199.9070644378662,
+    "mem_gib": 15.788171291351318
+   },
+   "c9": {
+    "ttft_ms": 45.10352462530136,
+    "ttft_last_ms": 43.978944420814514,
+    "mem_gib": 15.401018619537354,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 46.042608469724655,
+    "ttft_last_ms": 45.60549557209015,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 21500.0,
+    "write_le_tts": true,
+    "mem_gib": 15.410054683685303,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 165
+   }
+  },
+  {
+   "N": 50,
+   "c0_cache": {
+    "ttft_ms": 46.91251277923584,
+    "ttft_last_ms": 45.938700437545776,
+    "mem_gib": 16.165547847747803,
+    "kv_tokens": 5292
+   },
+   "c0_full": {
+    "ttft_ms": 279.36338171362877,
+    "ttft_last_ms": 546.709693968296,
+    "mem_gib": 16.43330955505371
+   },
+   "c9": {
+    "ttft_ms": 43.865500688552856,
+    "ttft_last_ms": 43.631792068481445,
+    "mem_gib": 15.401445865631104,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 45.633542984724045,
+    "ttft_last_ms": 45.881085097789764,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 17000.0,
+    "write_le_tts": true,
+    "mem_gib": 15.408895015716553,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 146
+   }
+  },
+  {
+   "N": 100,
+   "c0_cache": {
+    "ttft_ms": 49.423241540789604,
+    "ttft_last_ms": 69.48046386241913,
+    "mem_gib": 16.927048683166504,
+    "kv_tokens": 10273
+   },
+   "c0_full": {
+    "ttft_ms": 570.7588224112988,
+    "ttft_last_ms": 1151.7476364970207,
+    "mem_gib": 17.43595266342163
+   },
+   "c9": {
+    "ttft_ms": 43.81322130560875,
+    "ttft_last_ms": 43.71953010559082,
+    "mem_gib": 15.401018619537354,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 45.723061710596085,
+    "ttft_last_ms": 46.041540801525116,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 15250.0,
+    "write_le_tts": true,
+    "mem_gib": 15.410054683685303,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 159
+   }
+  },
+  {
+   "N": 200,
+   "c0_cache": {
+    "ttft_ms": 61.09166648238897,
+    "ttft_last_ms": 85.41320264339447,
+    "mem_gib": 18.44366979598999,
+    "kv_tokens": 20173
+   },
+   "c0_full": {
+    "ttft_ms": 1204.7005452215672,
+    "ttft_last_ms": 2527.21631526947,
+    "mem_gib": 19.425017833709717
+   },
+   "c9": {
+    "ttft_ms": 44.2009062319994,
+    "ttft_last_ms": 44.363833963871,
+    "mem_gib": 15.401445865631104,
+    "kv_tokens": 192
+   },
+   "c7": {
+    "ttft_ms": 45.85871748626232,
+    "ttft_last_ms": 44.53551769256592,
+    "write_ms_per_turn": 0.0,
+    "write_last_ms": 0.0,
+    "tts_last_ms": 15750.0,
+    "write_le_tts": true,
+    "mem_gib": 15.408895015716553,
+    "mem_alloc_gib": 15.35496473312378,
+    "kv_tokens": 152
+   }
+  }
+ ],
+ "slope": {
+  "c7_ttft": -0.004103911458354503,
+  "c9_ttft": -0.00402568673264565,
+  "c0_cache_ttft": 0.00293588465621714,
+  "c0_cache_mem": 0.0288531729145346,
+  "c7_mem": 6.570902389401881e-05,
+  "c0_cache_kv": 0.837949082566505,
+  "c7_kv": -0.022391228888134964
+ },
+ "pass_p3": {
+  "ttft_flat": true,
+  "mem_flat": true,
+  "write_le_tts": true
+ }
+}

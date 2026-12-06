@@ -1,0 +1,23 @@
+# DONE — Samantha/Joi R2 收档自查（补做后重写）
+
+> 首版 DONE（06:24:56）在自查里静默漏掉 GOAL §6.4 的「边说边想首 token 时延」，
+> 06:29:55 被独立验收退回（PROGRESS「验收退回」P1）；补做完成后于 2026-12-06 06:43:41 重写本文件。
+> 本次自查逐条对照 GOAL_R2.md §6 原文，不以自查转述为准。
+
+1. **PREREG 早于结果；test_v3 只读一次**：✓ PREREG_R2 首版 03:23:51、切分 03:27:54，
+   修订 1–4 均早于对应读数（验收已 stat 核对）；test_v3 只在 H2 生成读一次
+   （r_h2_gen_*.json，20:01–21:30）。补做的边说边想只用 train/val 长对话（id%10==0 排除）。
+2. **H0/H1 有结论**：✓ H0 过（0.7112 ≥ C3p−10pp、循环 0）；H1 数值过线但 mismatch
+   护栏否决 → NOT SUPPORTED（R23）。数字出自 r_h0.json / r_h1_M64_r16_k8.json / r_h1_ablate.json。
+3. **产品线**：不漂（规则化指标全过，judge 记 INCONCLUSIVE）；不忘（B0 0.3732，相对
+   判据 FAIL 差 3.76pp，如实报；profile 0.741 反超 C0、深度零衰减）；不卡（TTFT/显存
+   恒定、写入 63.6ms/轮 ≤ TTS 240 倍余量）；C3′/C3p/C9/C8 同表（r_h2_gen_*.json 七条件）。
+4. **P3′ 曲线 + 边说边想首 token 时延，有图有 json**：✓ 曲线 r_p3_ep0_v2.json +
+   p3_r2.png/.pdf（06:24 前）；边说边想 r_p3_stream_b0.json（06:41:45）+
+   p3_stream_r2.png/.pdf（06:42:33）——B0 每块 46ms ≤ 200ms 预算，说完后首 token
+   45–57ms 恒定（d200 47.6 vs C0-cache 78.1 / C0-full 2511ms）。
+5. **REPORT_R2 + REPRODUCE_R2**：✓ 终稿 + 06:42 补做回填（§1/§8/§9、REPRODUCE 命令与对照表）。
+6. **负结果 REJECTED + 归因**：✓ H1 护栏否决、B 变体 2/3、k4 砍、副底座未做（局限）、
+   mid 三机制全败——REPORT §9 逐条有归因。
+
+时间盒内（截止 2026-12-07 03:16）。
