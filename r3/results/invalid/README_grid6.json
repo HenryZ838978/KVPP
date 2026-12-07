@@ -1,0 +1,1 @@
+{"reason": "retrieve_gated 误用 rt.rerank 的 argsort 索引当分数 → 门控恒开+排序退化为召回序；三档 τ 读数相同即此症状。2026-12-07 04:30 已修（rerank_scores），grid7 重跑。", "moved": "2026-12-07 04:31"}

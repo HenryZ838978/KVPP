@@ -1,0 +1,25 @@
+{
+ "created": "2026-12-06 14:29:04",
+ "files": [
+  "test_r3_long_s0.jsonl",
+  "test_r3_long_s1.jsonl",
+  "test_r3_long_s2.jsonl",
+  "test_r3_short.jsonl"
+ ],
+ "n_total": 240,
+ "n_kept": 240,
+ "removed": [],
+ "stats": {
+  "cls": {
+   "profile": 378,
+   "mid": 729,
+   "update": 173
+  },
+  "style": {
+   "direct": 873,
+   "implicit": 407
+  },
+  "implicit_ratio": 0.31796875
+ },
+ "long_ratio": 0.3333333333333333
+}

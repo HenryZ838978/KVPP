@@ -1,0 +1,77 @@
+# AUDIT_PASS — Samantha/Joi R3 独立验收通过记录
+
+> 验收人：独立验收员（非执行 agent）。验收时间：2026-12-07 09:02:49（date 实测）。
+> 对象：GOAL_R3 §6 收敛判据，**复验**（前次验收 08:21:28 因 P1「R-rep A 档数字不可追溯」/ P2「R-mm 的 R-rep 错配变体缺失且未披露」退回；执行方 08:22–08:57 整改后重写 `agent/DONE`）。
+> 结论：**通过**。未修改任何结果文件；`agent/DONE` 保留。
+> 方法：全部结论以 stat/md5 实测 + `r3/results/*.json` 原始读数独立重算为准，不采信执行方转述。前次已核对项（H3 主表/A 档/drift/P3/V1 定选表 9 行/门控/wrap/R2 对照/CI/mid gap 拆解/test_regress）按 ~20% 比例抽核 + 对本次整改相关数字全量重核，均再次一致。
+
+## 一、前次退回项复核 —— 均已闭环，通过
+
+### P1（R-rep A 档数字不可追溯）—— 补齐，通过
+- 落盘：`r3/results/r_rescore_Rrep_vr3_rl16.json`（mtime 12-07 08:22，`rescore.py --tag _vr3_rl16 --data val_r3_all.jsonl`）。
+- 独立核对：A 档 mid **0.3535 → REPORT §4 R-rep 行「0.318（A 0.354）」** ✓；同表 profile 0.5061 / update 0.2286、B 档 mid 0.3885 与 PROGRESS 记录（0.506/0.229/0.389）一致 ✓。REPORT 已按真值改正。
+
+### P2（R-mm 的 R-rep 变体缺失）—— 补做且披露，通过
+- 落盘：`r3/results/r_v1_Rrepmm_vr3mm.json` + `r_rescore_Rrepmm_vr3mm.json`（mtime 08:55，grid9：val_r3_all 548 探针、k=3/rlayer=16 与 R-rep 同配、索引取 id 移位 +1 错配对话；grid9_rrepmm.sh 数据源核过，未碰 test_r3）。
+- 独立核对：acc 0.3066 / mid **0.2866** / profile 0.4329 / update 0.100 / mid·implicit 0.4127 ✓；A 档 mid **0.2898** ✓。
+- 护栏判读独立复核：B0（vr3）mid 0.274，Rrepmm mid +1.3pp ≤ +5pp 线（0.324）✓；**Rrepmm A mid 0.2898 = B0 A mid 0.2898（`r_rescore_B0_vr3.json` 逐位相等），R-rep 的 A 档 mid 增益 0.3535−0.2898=+6.4pp 在错配下归零**——「R-rep 家族 mid 增益有检索背书」的结论成立；profile 0.433 同档重破（REJECTED 4 不变）。REPORT §1/§4 表+结论 7/§8 REJECTED 4 已补读数并如实定位为「val 诊断不进判据、test_r3 已读一次不重读」（前次验收给的修法 ①，合规）。
+- 验收口径备注：GOAL §2 R-mm 原文要求「R-txt 与 R-rep 各做一份（索引换成别的对话）」在 test_r3 上读数；实际 R-rep 变体因 test_r3 冻结纪律改为 val_r3 同配诊断（前次验收裁定可接受，机制护栏结论有效），R-txt 变体有 test_r3 读数（0.226 ≤ 0.278 ✓）。此为纪律约束下的最优解，记录在案。
+
+### 整改副作用核查 —— 干净
+- `find r3 -newermt "2026-12-07 08:21:00"`：仅新增 5 个 json（P1/P2/τ）+ v1_eval.py（加 Rrepmm 分支）+ tau_dist.py + REPRODUCE/REPORT/PREREG 文档；**H3 时代结果文件（12-06 23:31 ~ 12-07 02:24）零触碰**；test_r3.jsonl mtime 仍为 12-06 14:29:09、md5 `405832554c883eb3d8e8572439868256` 复核一致。
+
+### 前次三项次要观察 —— 全部完成
+① τ 分布四分位数 json 落盘：`r_tau_dist.json`（n=314，hit median −0.63/P10 −6.04、miss +5.81/P10 −1.27，与 REPORT §4 逐位一致，数据源 val_r3_all）✓；② 网格执行披露：REPORT §2「PREREG k∈{1,2,3} 实跑 {2,3,4,5}、R-rep 仅 k=3 扫层号，逐维自由度，定选不受影响」✓；③ 深度分层数指针：REPORT §5 指明在各 `r_v1_*_h3.json` 的 `depth=*` 键（实测 4 桶均有）✓。
+
+## 二、GOAL_R3 §6 逐条核对
+
+### §6.1 PREREG 早于所有对应结果；test_r3 只在 H3 读一次 —— 通过
+- PREREG_R3 初版 2026-12-06 11:02:14（PREREG 文首时间戳 + PROGRESS 首轮日志；文件 mtime 12-07 08:12 为修订 5/6 追加，修订记录 5/6 均注明「修订时已看过 H3 读数」并声明不参与判据——合规留痕）；修订 1（test_r3 冻结，14:29:09）/ 2–4（14:31）均早于 H3 结果文件（12-06 23:31 起）。数据 plan（split_r3/probe_bank_r3）11:01:57 先行落盘。
+- test_r3 冻结链：mtime 12-06 14:29:09 = PREREG 修订 1 登记时间；md5 独立校验一致；H3 前 仅 plan_only/生成/QC（唯一允许剔除流程，0 剔除）。
+- 只读一次：run_h3.sh 流程内（md5 校验→fact_extract→8 条件→drift→rescore）读一次；其后 grid7/grid8/grid9/τ 用 val_r3_all、P3 用 `r2/data/v3_long_s*.jsonl`（R2 train/val 分片）、test_regress 用合成数据；整改轮（08:21 后）零触碰。
+- R2 test_v3 零引用：`grep -rn test_v3 r3/code r3/runs` 仅 p3_r3.py L128 注释性排除说明，无读取路径 ✓。
+
+### §6.2 §2 条件全部有 test_r3 读数，R-mm / R-gold 必须有 —— 通过
+八条件齐全：`r_v1_{B0,C0,Rgold,RgoldC,Rtxt,Rfact,Rrep,Rmm}_h3.json`（240 对话 1280 探针）+ 对应 `r_rescore_*_h3.json`（A/B 档）。可选项（C0+R-txt、doc2query）未做且在 PREREG §2 如实登记为「时间盒内未做则如实记」。R-gold 双插位（mem 后/紧前）超出要求。
+
+### §6.3 §5 六条逐条判定，数字来自 r3/results/*.json —— 通过
+REPORT §7：1 FAIL（Rtxt k2 mid 0.438 < C0 0.492，配对差 CI [−0.086,−0.023]）/ 2 FAIL（Rfact update 0.104 < 0.434）/ 3 FAIL（Rtxt profile 0.722 破 B0−5pp 线 1.1pp；Rrep/Rmm 大破）/ 4 PASS（partial 首 token d200：Rtxt 60.8ms、Rrep 66.0ms < 78ms，显存 21.5/20.0 GiB 恒定）/ 5 PASS（loop 0/0/0、think 0、长度 84.4/85.0/81.1，n=373）/ 6 已具备（direct/implicit 交叉全表 + recall@k + 检索/读出/覆盖拆解）。判据 1 的 R-* 范围（不含 oracle）有顾问 R36（2026-12-07 02:35，REPLY.md 实测在案）裁定 + PREREG 修订 6 留痕。数字与 json 一致性见 §三。
+
+### §6.4 P3″ 有图有 json、两口径 —— 通过
+`r_p3_r3.json`：每条件每深度同时有 `critpath_ttft_ms` 与 `partial_ttft_ms`（Rtxt 187.2/279.2 vs 57.1/60.8；Rrep 212.8/239.8 vs 66.0/66.0）；组件分项（embed/rerank/qfwd/qfwd_partial/assemble/store_build）、写入侧（4.9ms/轮、208ms/轮、4KB vs 14MB/轮）、显存（21.5/20.0 GiB）齐备。图 `r3/figures/p3_latency.png`：两口径分组柱状 + 78ms 判据虚线，图上 8 数与 json 逐项一致。partial 检索与完整检索的分叉（110030 vs 108668）与 rerank() 死代码两处「如实记录」均在 REPORT §6。
+
+### §6.5 REPORT_R3 要件 + REPRODUCE —— 通过
+摘要（§0）/ 与 R2 对照（§7.8，R2 数字 0.741/0.155/0.053/47.6/78.1/mp32 0.143 与 REPORT_R2 逐项核对一致）/ 失败清单（§8 七条）/ 产品建议（§7.5：B0+R-txt k2 紧前插位+partial 检索的组合、写入藏 TTS 时间片、检索藏说话期、不采用项、R4 三方向）/ `r3/docs/REPRODUCE_R3.md`（含 P1/P2 补做命令、门控 bug 与 rerank 死代码披露）齐全。
+
+### §6.6 负结果 REJECTED 附归因 —— 通过
+§8 七条覆盖四归因：检索（句级 chunk、R-fact 排序 71%）、读出（R-rep/R-mm 破 profile 护栏的插入干扰）、覆盖（R-txt k2 未达 C0，recall@k 0.258）、时延/机制（门控 τ、wrap 形态）+ 工程事故（门控 bug 隔离 invalid/ 附 README）。
+
+## 三、数字抽查记录（独立重算，共 ~130 处，全部一致）
+
+- **H3 主表 8 条件 × 7 桶 + recall 4 数 = 59 数**：全部与 `r_v1_*_h3.json` 逐位一致（含 direct/implicit 交叉 32 数）。
+- **H3 A 档 13 数**（mid 8 + profile 5）：与 `r_rescore_*_h3.json` 一致。
+- **V1 定选表 8 行 ~34 数**（B0/C0/RgoldC/Rtxt k2/k3/Rrep/Rrepmm/Rmm）：一致（含 P1 改正后的 R-rep 行 A 0.354、P2 新增的 R-rep-mm 行）。
+- **门控三档 12 数 + wrap 两档 6 数 + A 档 3 数**：一致。
+- **drift 10 数**（loop 0/0/0、think 0/0/0、len 84.41/84.97/81.13、n=373）：一致。
+- **P3 ~20 数**（两口径 8 数、qfwd 99.0–144.7/partial 51.1–52.3、assemble 5.36–5.53、store_build 1585/10901、写入侧 4.91/208.0、索引 4096/14024704、显存 20.0–21.5、分叉 token id）：一致。
+- **mid gap 拆解四数独立重算**：覆盖 0.2812（28.1%）、覆盖内 acc 0.4878（0.488）、未覆盖在 RgoldC 下 0.4962（0.496）、profile 翻错 48/378 —— 逐位复现。
+- **bootstrap CI 三条独立重算**（按对话重采样 1 万次 seed 0、探针 pooled）：判据 1 **逐位复现**（[−0.0861,−0.0234] vs 报告 [−0.086,−0.023]）；判据 2 [−0.446,−0.220] vs [−0.444,−0.218]、判据 3 [−0.102,−0.019] vs [−0.104,−0.019]——差 ≤0.003 属 bootstrap 抽样实现的 Monte Carlo 噪声量级（判据 1 逐位复现证明方法族一致），三条均不含 0 的结论在多种实现变体下稳健。
+- **τ 分布 6 数**（n=314、两组 median/P10）：与 `r_tau_dist.json` 逐位一致。
+- **md5**：test_r3.jsonl = `405832554c883eb3d8e8572439868256` ✓。
+
+## 四、其他专项
+
+- **配对性**：run_h3.sh 全 8 条件同一 `--data test_r3.jsonl`、同一 v1_eval.py（greedy、同停止规则）、同评分器 score3；A 档 rescore 同 `--data` ✓。
+- **Qwen3 no-thinking**：v1_eval.py 复用 `r2/code/h1_train.py:81` `render()` = `apply_chat_template(..., enable_thinking=False)`；drift think_hits 三条件均 0 ✓。
+- **REPLY/ASK 链**：R36（02:35）裁定在 REPLY.md 实测在案；Q22 按 R41 终审口径不补写 ASK.md、由 PREREG 修订 6 留痕 ✓；ASK.md 无未答问题。
+- **取整级瑕疵（记录在案，不构成退回）**：① REPORT §6「assemble 仅 5.4ms」为 d30/d200（5.53/5.36）的均值口径；② CI 判据 2/3 端点 ≤0.003 的实现变体差（见 §三）。
+
+## 五、结论
+
+GOAL_R3 §6 六项全部满足，前次退回的 P1/P2 已完整闭环且无副作用，~130 处数字独立抽查零错。R3 收敛判据达成（判据 1/2/3 FAIL、4/5 PASS、6 具备，FAIL 均为如实报告 + 归因到检索端）。**验收通过，`agent/DONE` 保留，R3 收敛。**
+
+---
+
+## 副本落地说明（追加于 2026-12-07 09:35:10，date 实测）
+
+本文件为 `agent/r3/AUDIT_PASS`（独立验收员 2026-12-07 09:02:49 原始产物，内容逐字未改）的副本。原因：supervise.sh 的收敛判定使用 cwd 相对路径 `agent/AUDIT_PASS`，而验收员 prompt 未指定目录、将原始文件写入 `agent/r3/AUDIT_PASS`，导致 09:03:38 循环判定「audit left DONE without AUDIT_PASS; removing DONE」并删除了 `agent/DONE`（见 `logs/supervise.log`）。验收结论本身有效（GOAL_R3 §6 全部满足，前次退回 P1/P2 整改闭环，~130 处数字复验零错），R3 结果文件、REPORT_R3、PREREG_R3 均未因此变更，未重跑任何实验。顾问 R43 裁定补齐副本以使收敛生效。原件保留于 `agent/r3/AUDIT_PASS` 留痕。
