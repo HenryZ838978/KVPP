@@ -1,0 +1,14 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 96 dialogs, conds Rtxt, K=10 k=2
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:16,  2.92it/s]Loading weights:   4%|▍         | 16/399 [00:00<00:08, 45.62it/s]Loading weights:   9%|▉         | 36/399 [00:00<00:04, 86.55it/s]Loading weights:  13%|█▎        | 50/399 [00:00<00:03, 100.98it/s]Loading weights:  17%|█▋        | 68/399 [00:00<00:02, 123.61it/s]Loading weights:  21%|██        | 83/399 [00:00<00:02, 119.28it/s]Loading weights:  26%|██▌       | 104/399 [00:01<00:02, 142.39it/s]Loading weights:  31%|███       | 123/399 [00:01<00:01, 155.30it/s]Loading weights:  35%|███▌      | 140/399 [00:01<00:01, 148.32it/s]Loading weights:  41%|████      | 164/399 [00:01<00:01, 171.97it/s]Loading weights:  47%|████▋     | 186/399 [00:01<00:01, 183.75it/s]Loading weights:  52%|█████▏    | 208/399 [00:01<00:00, 192.48it/s]Loading weights:  57%|█████▋    | 228/399 [00:01<00:00, 191.09it/s]Loading weights:  62%|██████▏   | 248/399 [00:01<00:00, 183.71it/s]Loading weights:  67%|██████▋   | 269/399 [00:01<00:00, 186.66it/s]Loading weights:  73%|███████▎  | 290/399 [00:01<00:00, 192.86it/s]Loading weights:  78%|███████▊  | 310/399 [00:02<00:00, 191.13it/s]Loading weights:  83%|████████▎ | 331/399 [00:02<00:00, 195.02it/s]Loading weights:  88%|████████▊ | 351/399 [00:02<00:00, 189.10it/s]Loading weights:  93%|█████████▎| 371/399 [00:02<00:00, 185.20it/s]Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 184.41it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 157.41it/s]
+h0 ckpt loaded M=64
+probes 512 conds ['Rtxt']
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  55%|█████▌    | 217/391 [00:00<00:00, 2166.28it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2389.55it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  31%|███       | 121/393 [00:00<00:00, 1197.83it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 2060.83it/s]
+Rtxt 0/512 acc 1.000 0.0min
+Rtxt 100/512 acc 0.584 3.9min
+Rtxt 200/512 acc 0.527 7.7min
+Rtxt 300/512 acc 0.538 11.5min
+Rtxt 400/512 acc 0.509 15.2min
+Rtxt 500/512 acc 0.515 19.0min
+written /cache/zhangjing/samantha/r4/results/r_v1_Rtxt_vr4_k2.json acc=0.5156 (19.4min)

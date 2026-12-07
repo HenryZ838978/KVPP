@@ -1,0 +1,30 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:58,  6.86it/s]Loading weights:   1%|          | 2/399 [00:00<01:13,  5.44it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 50.06it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:03, 99.58it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 126.27it/s]Loading weights:  19%|█▊        | 74/399 [00:00<00:02, 130.09it/s]Loading weights:  23%|██▎       | 93/399 [00:00<00:02, 138.10it/s]Loading weights:  29%|██▉       | 115/399 [00:01<00:01, 153.79it/s]Loading weights:  33%|███▎      | 133/399 [00:01<00:01, 160.48it/s]Loading weights:  38%|███▊      | 150/399 [00:01<00:01, 158.86it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 170.26it/s]Loading weights:  48%|████▊     | 192/399 [00:01<00:01, 180.44it/s]Loading weights:  54%|█████▎    | 214/399 [00:01<00:00, 191.07it/s]Loading weights:  59%|█████▉    | 236/399 [00:01<00:00, 192.80it/s]Loading weights:  64%|██████▍   | 257/399 [00:01<00:00, 195.83it/s]Loading weights:  70%|██████▉   | 279/399 [00:01<00:00, 200.70it/s]Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 202.43it/s]Loading weights:  81%|████████  | 324/399 [00:02<00:00, 204.60it/s]Loading weights:  86%|████████▋ | 345/399 [00:02<00:00, 204.12it/s]Loading weights:  92%|█████████▏| 368/399 [00:02<00:00, 204.79it/s]Loading weights:  98%|█████████▊| 390/399 [00:02<00:00, 206.63it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 164.36it/s]
+turn 0/12 0.1min
+turn 10/12 1.4min
+batch 0/162 done 1.5min
+turn 0/12 1.6min
+turn 10/12 2.8min
+batch 20/162 done 2.9min
+turn 0/11 3.0min
+turn 10/11 4.3min
+batch 40/162 done 4.3min
+turn 0/12 4.4min
+turn 10/12 5.7min
+batch 60/162 done 5.7min
+turn 0/12 5.8min
+turn 10/12 7.1min
+batch 80/162 done 7.3min
+turn 0/12 7.4min
+turn 10/12 8.6min
+batch 100/162 done 8.6min
+turn 0/12 8.7min
+turn 10/12 10.1min
+batch 120/162 done 10.1min
+turn 0/12 10.2min
+turn 10/12 11.5min
+batch 140/162 done 11.6min
+turn 0/11 11.7min
+turn 10/11 12.5min
+batch 160/162 done 12.5min
+ALL DONE 2026-12-07 12:44:11

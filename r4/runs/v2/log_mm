@@ -1,0 +1,14 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 96 dialogs, conds Rmm, K=50 k=5
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   1%|          | 2/399 [00:00<00:42,  9.32it/s]Loading weights:   7%|▋         | 28/399 [00:00<00:03, 106.98it/s]Loading weights:  15%|█▍        | 58/399 [00:00<00:02, 170.25it/s]Loading weights:  21%|██        | 83/399 [00:00<00:01, 189.70it/s]Loading weights:  26%|██▋       | 105/399 [00:00<00:01, 195.92it/s]Loading weights:  34%|███▍      | 137/399 [00:00<00:01, 230.74it/s]Loading weights:  41%|████      | 162/399 [00:00<00:01, 220.31it/s]Loading weights:  46%|████▋     | 185/399 [00:00<00:00, 217.27it/s]Loading weights:  52%|█████▏    | 208/399 [00:01<00:00, 212.70it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:00, 224.41it/s]Loading weights:  65%|██████▍   | 258/399 [00:01<00:00, 224.36it/s]Loading weights:  70%|███████   | 281/399 [00:01<00:00, 222.68it/s]Loading weights:  78%|███████▊  | 311/399 [00:01<00:00, 238.66it/s]Loading weights:  84%|████████▍ | 335/399 [00:01<00:00, 227.19it/s]Loading weights:  92%|█████████▏| 367/399 [00:01<00:00, 253.09it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 217.39it/s]
+h0 ckpt loaded M=64
+probes 512 conds ['Rmm']
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 175/391 [00:00<00:00, 1744.34it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2533.88it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 69/393 [00:00<00:00, 680.52it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 1979.50it/s]
+Rmm 0/512 acc 1.000 0.0min
+Rmm 100/512 acc 0.455 3.8min
+Rmm 200/512 acc 0.393 7.6min
+Rmm 300/512 acc 0.362 11.4min
+Rmm 400/512 acc 0.334 15.2min
+Rmm 500/512 acc 0.337 19.1min
+written /cache/zhangjing/samantha/r4/results/r_v1_Rmm_vr4_k5K50mm.json acc=0.3359 (19.5min)

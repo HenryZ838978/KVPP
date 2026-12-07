@@ -1,0 +1,42 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 4 dialogs, conds Rtxt, K=50 k=10
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:50,  7.82it/s]Loading weights:   1%|          | 2/399 [00:00<01:03,  6.25it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:05, 67.17it/s]Loading weights:  11%|█         | 43/399 [00:00<00:03, 115.28it/s]Loading weights:  16%|█▌        | 64/399 [00:00<00:02, 144.70it/s]Loading weights:  22%|██▏       | 87/399 [00:00<00:01, 170.36it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 194.99it/s]Loading weights:  34%|███▍      | 135/399 [00:00<00:01, 194.64it/s]Loading weights:  41%|████▏     | 165/399 [00:01<00:01, 223.52it/s]Loading weights:  48%|████▊     | 193/399 [00:01<00:00, 236.18it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 250.52it/s]Loading weights:  63%|██████▎   | 250/399 [00:01<00:00, 232.79it/s]Loading weights:  69%|██████▊   | 274/399 [00:01<00:00, 234.21it/s]Loading weights:  75%|███████▍  | 298/399 [00:01<00:00, 234.69it/s]Loading weights:  81%|████████  | 323/399 [00:01<00:00, 232.71it/s]Loading weights:  87%|████████▋ | 347/399 [00:01<00:00, 222.64it/s]Loading weights:  93%|█████████▎| 370/399 [00:01<00:00, 217.75it/s]Loading weights:  98%|█████████▊| 392/399 [00:02<00:00, 211.91it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 193.85it/s]
+h0 ckpt loaded M=64
+probes 52 conds ['Rtxt']
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 65/391 [00:00<00:00, 647.56it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2125.53it/s]
+Loading weights:   0%|          | 0/164 [00:00<?, ?it/s]Loading weights:   1%|          | 1/164 [00:00<00:43,  3.75it/s]Loading weights:  24%|██▍       | 39/164 [00:00<00:01, 124.03it/s]Loading weights:  40%|████      | 66/164 [00:00<00:00, 156.72it/s]Loading weights:  57%|█████▋    | 93/164 [00:00<00:00, 183.87it/s]Loading weights:  70%|███████   | 115/164 [00:00<00:00, 188.28it/s]Loading weights:  84%|████████▍ | 138/164 [00:00<00:00, 199.53it/s]Loading weights: 100%|██████████| 164/164 [00:00<00:00, 175.13it/s]
+Rtxt 0/52 acc 1.000 0.0min
+Traceback (most recent call last):
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 511, in <module>
+    main()
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 507, in main
+    sweep(model, tok, ds, wemb, bank, conds, a, a.out_prefix)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 324, in sweep
+    hits = retrieve(rt, p["q"], texts, turns, embs, a.K, a.k,
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 161, in retrieve
+    rr_idx = rt.rerank(query, [texts[i] for i, _ in sel])
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 97, in rerank
+    return self.rerank_scores(query, cands, bs).argsort(descending=True).tolist()
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/cache/zhangjing/samantha/r4/code/v1_eval.py", line 108, in rerank_scores
+    lg = self.rr(**e).logits[:, -1].float()  # 左 padding → -1 为真实末位
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/transformers/utils/generic.py", line 876, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/transformers/models/gemma/modeling_gemma.py", line 509, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/cache/zhangjing/miniconda3/envs/samantha/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.93 GiB. GPU 0 has a total capacity of 23.65 GiB of which 901.19 MiB is free. Including non-PyTorch memory, this process has 22.76 GiB memory in use. Of the allocated memory 21.35 GiB is allocated by PyTorch, and 972.78 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

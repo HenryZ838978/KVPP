@@ -1,0 +1,21 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<00:47,  8.46it/s]Loading weights:   1%|          | 2/399 [00:00<00:59,  6.63it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:05, 71.95it/s]Loading weights:  11%|█         | 43/399 [00:00<00:02, 120.59it/s]Loading weights:  16%|█▋        | 65/399 [00:00<00:02, 152.24it/s]Loading weights:  22%|██▏       | 88/399 [00:00<00:01, 175.77it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 196.19it/s]Loading weights:  34%|███▍      | 136/399 [00:00<00:01, 195.87it/s]Loading weights:  41%|████      | 164/399 [00:01<00:01, 219.79it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:00, 234.33it/s]Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 228.86it/s]Loading weights:  60%|█████▉    | 239/399 [00:01<00:00, 231.97it/s]Loading weights:  66%|██████▌   | 263/399 [00:01<00:00, 230.91it/s]Loading weights:  72%|███████▏  | 289/399 [00:01<00:00, 230.58it/s]Loading weights:  78%|███████▊  | 313/399 [00:01<00:00, 228.60it/s]Loading weights:  86%|████████▌ | 342/399 [00:01<00:00, 245.08it/s]Loading weights:  92%|█████████▏| 367/399 [00:01<00:00, 232.66it/s]Loading weights:  98%|█████████▊| 391/399 [00:02<00:00, 216.19it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 197.29it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 125/391 [00:00<00:00, 1241.01it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2280.79it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  20%|██        | 79/393 [00:00<00:00, 789.57it/s]Loading weights:  94%|█████████▍| 369/393 [00:00<00:00, 2022.63it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 1872.94it/s]
+ckpt M=64 CH=5 budget=200.0ms
+long dialogs 32; big dialog 220 turns
+write-side: {'rtxt_index_per_turn_ms': 4.591684291760127, 'rrep_block_store_ms': 98.06141257286072, 'rrep_index_bytes_per_turn': 12845056, 'rtxt_index_bytes_per_turn': 4096, 'tts_s_per_turn_est': 15.75}
+[mem] startup alloc=17.46GiB
+[d5] did=670000 t=5 L=35tk blk_mean=47.4ms critpath=109.17908698320389 partial=61.815276741981506 parts={'partial_retrieve': 140.89253544807434, 'embed': 28.42152863740921}
+[mem] after d5 full_row alloc=17.46GiB
+[c0cache_d5] alloc_before_prefill=17.46GiB
+[c0cache_d5] alloc_after_prefill=17.54GiB kv_tok=539
+[c0cache_d5] C0-cache ttft_mean=47.1ms pre_tokens=539
+[mem] after c0cache_d5 alloc=17.46GiB
+[d30] did=670000 t=30 L=30tk blk_mean=47.0ms critpath=185.63218414783478 partial=113.34223300218582 parts={'partial_retrieve': 172.11273312568665, 'embed': 37.210613489151}
+[mem] after d30 full_row alloc=17.46GiB
+[c0cache_d30] alloc_before_prefill=17.46GiB
+[c0cache_d30] alloc_after_prefill=17.80GiB kv_tok=2487
+[c0cache_d30] C0-cache ttft_mean=50.3ms pre_tokens=2487
+[mem] after c0cache_d30 alloc=17.46GiB
+DONE -> /cache/zhangjing/samantha/r4/results/r_p4_r4_smoke.json

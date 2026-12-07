@@ -1,0 +1,16 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:54,  3.47it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:05, 68.13it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:03, 101.58it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 134.10it/s]Loading weights:  22%|██▏       | 86/399 [00:00<00:01, 168.79it/s]Loading weights:  29%|██▊       | 114/399 [00:00<00:01, 194.49it/s]Loading weights:  34%|███▍      | 136/399 [00:00<00:01, 195.92it/s]Loading weights:  42%|████▏     | 169/399 [00:01<00:00, 230.14it/s]Loading weights:  49%|████▉     | 197/399 [00:01<00:00, 241.96it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 246.52it/s]Loading weights:  63%|██████▎   | 250/399 [00:01<00:00, 232.19it/s]Loading weights:  69%|██████▉   | 276/399 [00:01<00:00, 238.02it/s]Loading weights:  75%|███████▌  | 301/399 [00:01<00:00, 234.76it/s]Loading weights:  81%|████████▏ | 325/399 [00:01<00:00, 224.64it/s]Loading weights:  88%|████████▊ | 351/399 [00:01<00:00, 232.05it/s]Loading weights:  94%|█████████▍| 375/399 [00:01<00:00, 227.62it/s]Loading weights: 100%|█████████▉| 398/399 [00:02<00:00, 222.94it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 196.79it/s]
+h0 ckpt loaded M=64
+dialogs 96 normals 153 conds B0,C0,Rtxt
+B0 0/153 loop 0.000 0.0min
+B0 100/153 loop 0.000 4.3min
+B0: loop 0.0000 think 0 len 83.8 (6.5min)
+C0 0/153 loop 0.000 0.0min
+C0 100/153 loop 0.000 4.2min
+C0: loop 0.0000 think 0 len 81.2 (6.6min)
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 127/391 [00:00<00:00, 1266.03it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2321.68it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:00<00:05, 74.18it/s]Loading weights:  82%|████████▏ | 321/393 [00:00<00:00, 1538.05it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 1468.17it/s]
+Rtxt 0/153 loop 0.000 0.1min
+Rtxt 100/153 loop 0.000 4.6min
+Rtxt: loop 0.0000 think 0 len 86.5 (7.0min)
+DONE -> /cache/zhangjing/samantha/r4/results/r_h4_drift_val.json

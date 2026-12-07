@@ -1,0 +1,39 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:18,  5.07it/s]Loading weights:   6%|▌         | 23/399 [00:00<00:03, 94.47it/s]Loading weights:  12%|█▏        | 49/399 [00:00<00:02, 152.74it/s]Loading weights:  20%|██        | 81/399 [00:00<00:01, 200.52it/s]Loading weights:  26%|██▌       | 104/399 [00:00<00:01, 193.53it/s]Loading weights:  33%|███▎      | 132/399 [00:00<00:01, 218.09it/s]Loading weights:  39%|███▉      | 156/399 [00:00<00:01, 218.73it/s]Loading weights:  45%|████▍     | 179/399 [00:00<00:01, 215.27it/s]Loading weights:  51%|█████     | 202/399 [00:01<00:00, 203.93it/s]Loading weights:  56%|█████▋    | 225/399 [00:01<00:00, 208.81it/s]Loading weights:  64%|██████▎   | 254/399 [00:01<00:00, 229.41it/s]Loading weights:  70%|██████▉   | 278/399 [00:01<00:00, 229.28it/s]Loading weights:  77%|███████▋  | 307/399 [00:01<00:00, 243.58it/s]Loading weights:  83%|████████▎ | 332/399 [00:01<00:00, 240.02it/s]Loading weights:  89%|████████▉ | 357/399 [00:01<00:00, 233.53it/s]Loading weights:  97%|█████████▋| 389/399 [00:01<00:00, 251.23it/s]Loading weights: 100%|██████████| 399/399 [00:01<00:00, 213.16it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 165/391 [00:00<00:00, 1648.91it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2485.52it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 133/393 [00:00<00:00, 1315.47it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 2181.13it/s]
+ckpt M=64 CH=5 budget=200.0ms
+long dialogs 32; big dialog 220 turns
+write-side: {'rtxt_index_per_turn_ms': 4.433051869273186, 'rrep_block_store_ms': 90.1217982172966, 'rrep_index_bytes_per_turn': 12845056, 'rtxt_index_bytes_per_turn': 4096, 'tts_s_per_turn_est': 15.75}
+[mem] startup alloc=17.46GiB
+[d5] did=670000 t=5 L=35tk blk_mean=45.3ms critpath=107.65668749809265 partial=61.990246176719666 parts={'partial_retrieve': 148.00424873828888, 'embed': 28.893761336803436}
+[mem] after d5 full_row alloc=17.46GiB
+[c0cache_d5] alloc_before_prefill=17.46GiB
+[c0cache_d5] alloc_after_prefill=17.54GiB kv_tok=539
+[c0cache_d5] C0-cache ttft_mean=45.1ms pre_tokens=539
+[mem] after c0cache_d5 alloc=17.46GiB
+[d30] did=670000 t=30 L=30tk blk_mean=45.4ms critpath=183.92010033130646 partial=112.61533200740814 parts={'partial_retrieve': 174.94051903486252, 'embed': 38.07683289051056}
+[mem] after d30 full_row alloc=17.46GiB
+[c0cache_d30] alloc_before_prefill=17.46GiB
+[c0cache_d30] alloc_after_prefill=17.80GiB kv_tok=2487
+[c0cache_d30] C0-cache ttft_mean=46.6ms pre_tokens=2487
+[mem] after c0cache_d30 alloc=17.46GiB
+[d80] did=670000 t=80 L=11tk blk_mean=46.5ms critpath=225.80242902040482 partial=100.4696935415268 parts={'partial_retrieve': 124.75346028804779, 'embed': 72.30406254529953}
+[mem] after d80 full_row alloc=17.46GiB
+[c0cache_d80] alloc_before_prefill=17.46GiB
+[c0cache_d80] alloc_after_prefill=18.38GiB kv_tok=6663
+[c0cache_d80] C0-cache ttft_mean=45.6ms pre_tokens=6663
+[mem] after c0cache_d80 alloc=17.46GiB
+[d130] did=670000 t=130 L=30tk blk_mean=46.2ms critpath=257.60769844055176 partial=106.8791076540947 parts={'partial_retrieve': 385.7541233301163, 'embed': 101.92467272281647}
+[mem] after d130 full_row alloc=17.46GiB
+[c0cache_d130] alloc_before_prefill=17.46GiB
+[c0cache_d130] alloc_after_prefill=18.95GiB kv_tok=10771
+[c0cache_d130] C0-cache ttft_mean=56.9ms pre_tokens=10771
+[mem] after c0cache_d130 alloc=17.46GiB
+[d199] did=670000 t=199 L=22tk blk_mean=45.9ms critpath=311.13895028829575 partial=115.76057970523834 parts={'partial_retrieve': 419.0618172287941, 'embed': 153.56387197971344}
+[mem] after d199 full_row alloc=17.46GiB
+[c0cache_d199] alloc_before_prefill=17.46GiB
+[c0cache_d199] alloc_after_prefill=19.81GiB kv_tok=17101
+[c0cache_d199] C0-cache ttft_mean=75.6ms pre_tokens=17101
+[mem] after c0cache_d199 alloc=17.46GiB
+DONE -> /cache/zhangjing/samantha/r4/results/r_p4_r4_k10.json

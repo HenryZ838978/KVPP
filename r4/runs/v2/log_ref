@@ -1,0 +1,26 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 96 dialogs, conds B0,C0,RgoldC, K=10 k=2
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:56,  3.42it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:07, 53.08it/s]Loading weights:  10%|▉         | 38/399 [00:00<00:03, 95.27it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 124.69it/s]Loading weights:  19%|█▉        | 75/399 [00:00<00:02, 126.58it/s]Loading weights:  23%|██▎       | 90/399 [00:00<00:02, 130.17it/s]Loading weights:  26%|██▋       | 105/399 [00:01<00:02, 113.29it/s]Loading weights:  32%|███▏      | 126/399 [00:01<00:02, 132.16it/s]Loading weights:  35%|███▌      | 141/399 [00:01<00:01, 136.00it/s]Loading weights:  39%|███▉      | 156/399 [00:01<00:01, 129.55it/s]Loading weights:  43%|████▎     | 170/399 [00:01<00:01, 117.44it/s]Loading weights:  46%|████▌     | 183/399 [00:01<00:01, 117.37it/s]Loading weights:  50%|████▉     | 199/399 [00:01<00:01, 126.18it/s]Loading weights:  53%|█████▎    | 212/399 [00:01<00:01, 123.52it/s]Loading weights:  58%|█████▊    | 230/399 [00:01<00:01, 138.07it/s]Loading weights:  62%|██████▏   | 248/399 [00:02<00:01, 148.10it/s]Loading weights:  67%|██████▋   | 269/399 [00:02<00:00, 165.32it/s]Loading weights:  73%|███████▎  | 290/399 [00:02<00:00, 175.69it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 181.53it/s]Loading weights:  83%|████████▎ | 331/399 [00:02<00:00, 172.59it/s]Loading weights:  88%|████████▊ | 351/399 [00:02<00:00, 175.96it/s]Loading weights:  93%|█████████▎| 373/399 [00:02<00:00, 185.37it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 141.53it/s]
+h0 ckpt loaded M=64
+probes 512 conds ['B0', 'C0', 'RgoldC']
+B0 0/512 acc 1.000 0.0min
+B0 100/512 acc 0.525 3.6min
+B0 200/512 acc 0.458 7.1min
+B0 300/512 acc 0.422 10.8min
+B0 400/512 acc 0.406 14.2min
+B0 500/512 acc 0.405 17.7min
+written /cache/zhangjing/samantha/r4/results/r_v1_B0_vr4.json acc=0.4043 (18.1min)
+C0 0/512 acc 1.000 0.0min
+C0 100/512 acc 0.634 3.5min
+C0 200/512 acc 0.527 7.2min
+C0 300/512 acc 0.538 11.1min
+C0 400/512 acc 0.516 14.8min
+C0 500/512 acc 0.521 18.6min
+written /cache/zhangjing/samantha/r4/results/r_v1_C0_vr4.json acc=0.5254 (19.0min)
+RgoldC 0/512 acc 1.000 0.0min
+RgoldC 100/512 acc 0.634 3.7min
+RgoldC 200/512 acc 0.572 7.4min
+RgoldC 300/512 acc 0.565 11.2min
+RgoldC 400/512 acc 0.574 14.8min
+RgoldC 500/512 acc 0.581 18.5min
+written /cache/zhangjing/samantha/r4/results/r_v1_RgoldC_vr4.json acc=0.5801 (18.9min)

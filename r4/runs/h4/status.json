@@ -1,0 +1,14 @@
+{
+  "stage": "H4-final",
+  "launched": "2026-12-07 16:51:56",
+  "completed": "2026-12-07 18:56 前后（五条件+drift 全落盘）",
+  "arms": {
+    "ref":  ["B0", "C0", "RgoldC"],
+    "best": ["Rtxt K50 k5"],
+    "mm":   ["Rmm K50 k5"],
+    "drift_val": "r_h4_drift_val.json（17:14 完，移植冒烟+val 读数）",
+    "drift_test": "r_h4_drift.json"
+  },
+  "outputs": ["r_v1_{B0,C0,RgoldC}_tr4.json", "r_v1_Rtxt_tr4_best.json", "r_v1_Rmm_tr4_mm.json", "r_h4_drift*.json", "r_h4_verdict.json"],
+  "verdict": "七判据六过一败：判据3 profile -1.31pp FAIL（其余全过）；已 ASK Q22"
+}

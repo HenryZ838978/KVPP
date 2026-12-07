@@ -1,0 +1,77 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:55,  3.45it/s]Loading weights:   4%|▍         | 17/399 [00:00<00:06, 54.76it/s]Loading weights:  10%|▉         | 38/399 [00:00<00:03, 101.11it/s]Loading weights:  13%|█▎        | 52/399 [00:00<00:03, 111.37it/s]Loading weights:  18%|█▊        | 70/399 [00:00<00:02, 128.98it/s]Loading weights:  21%|██▏       | 85/399 [00:00<00:02, 130.02it/s]Loading weights:  25%|██▌       | 100/399 [00:00<00:02, 130.30it/s]Loading weights:  29%|██▉       | 116/399 [00:01<00:02, 132.89it/s]Loading weights:  34%|███▍      | 136/399 [00:01<00:01, 149.74it/s]Loading weights:  38%|███▊      | 152/399 [00:01<00:01, 134.14it/s]Loading weights:  42%|████▏     | 167/399 [00:01<00:01, 135.33it/s]Loading weights:  45%|████▌     | 181/399 [00:01<00:01, 126.99it/s]Loading weights:  49%|████▉     | 195/399 [00:01<00:01, 128.62it/s]Loading weights:  53%|█████▎    | 212/399 [00:01<00:01, 133.61it/s]Loading weights:  59%|█████▉    | 235/399 [00:01<00:01, 155.14it/s]Loading weights:  64%|██████▍   | 257/399 [00:01<00:00, 170.42it/s]Loading weights:  69%|██████▉   | 276/399 [00:02<00:00, 174.76it/s]Loading weights:  74%|███████▍  | 296/399 [00:02<00:00, 176.85it/s]Loading weights:  79%|███████▉  | 317/399 [00:02<00:00, 185.82it/s]Loading weights:  84%|████████▍ | 336/399 [00:02<00:00, 173.03it/s]Loading weights:  91%|█████████ | 362/399 [00:02<00:00, 196.26it/s]Loading weights:  97%|█████████▋| 389/399 [00:02<00:00, 211.86it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 149.51it/s]
+turn 0/47 0.1min
+turn 10/47 0.8min
+turn 20/47 1.8min
+turn 30/47 2.8min
+turn 40/47 4.0min
+batch 0/27 done 4.5min
+turn 0/56 4.6min
+turn 10/56 5.3min
+turn 20/56 6.3min
+turn 30/56 7.3min
+turn 40/56 8.5min
+turn 50/56 9.8min
+batch 3/27 done 10.2min
+turn 0/75 10.3min
+turn 10/75 11.0min
+turn 20/75 11.9min
+turn 30/75 12.8min
+turn 40/75 14.0min
+turn 50/75 15.4min
+turn 60/75 17.0min
+turn 70/75 18.4min
+batch 6/27 done 18.7min
+turn 0/78 18.8min
+turn 10/78 19.5min
+turn 20/78 20.3min
+turn 30/78 21.2min
+turn 40/78 22.3min
+turn 50/78 23.4min
+turn 60/78 24.0min
+turn 70/78 24.7min
+batch 9/27 done 25.2min
+turn 0/73 25.3min
+turn 10/73 26.0min
+turn 20/73 26.8min
+turn 30/73 27.8min
+turn 40/73 28.9min
+turn 50/73 29.7min
+turn 60/73 30.3min
+turn 70/73 31.0min
+batch 12/27 done 31.2min
+turn 0/79 31.3min
+turn 10/79 31.9min
+turn 20/79 32.7min
+turn 30/79 33.6min
+turn 40/79 34.6min
+turn 50/79 35.6min
+turn 60/79 36.6min
+turn 70/79 37.5min
+batch 15/27 done 38.2min
+turn 0/58 38.2min
+turn 10/58 39.0min
+turn 20/58 40.0min
+turn 30/58 41.0min
+turn 40/58 42.3min
+turn 50/58 43.6min
+batch 18/27 done 44.2min
+turn 0/72 44.2min
+turn 10/72 45.0min
+turn 20/72 45.9min
+turn 30/72 46.9min
+turn 40/72 48.1min
+turn 50/72 49.4min
+turn 60/72 50.5min
+turn 70/72 51.3min
+batch 21/27 done 51.4min
+turn 0/80 51.4min
+turn 10/80 52.2min
+turn 20/80 53.0min
+turn 30/80 53.9min
+turn 40/80 55.0min
+turn 50/80 56.3min
+turn 60/80 57.8min
+turn 70/80 59.2min
+batch 24/27 done 60.4min
+ALL DONE 2026-12-07 13:32:09

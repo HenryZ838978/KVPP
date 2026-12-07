@@ -1,0 +1,14 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 96 dialogs, conds Rtxt, K=50 k=10
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:22,  2.78it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:06, 58.88it/s]Loading weights:  10%|▉         | 39/399 [00:00<00:03, 92.80it/s]Loading weights:  15%|█▍        | 59/399 [00:00<00:02, 122.90it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:02, 126.95it/s]Loading weights:  25%|██▌       | 101/399 [00:00<00:01, 160.98it/s]Loading weights:  30%|███       | 120/399 [00:01<00:01, 160.76it/s]Loading weights:  35%|███▍      | 138/399 [00:01<00:01, 155.53it/s]Loading weights:  42%|████▏     | 166/399 [00:01<00:01, 187.79it/s]Loading weights:  48%|████▊     | 191/399 [00:01<00:01, 204.67it/s]Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 209.08it/s]Loading weights:  59%|█████▉    | 237/399 [00:01<00:00, 209.55it/s]Loading weights:  65%|██████▍   | 259/399 [00:01<00:00, 208.97it/s]Loading weights:  71%|███████   | 284/399 [00:01<00:00, 217.73it/s]Loading weights:  77%|███████▋  | 307/399 [00:01<00:00, 213.67it/s]Loading weights:  83%|████████▎ | 332/399 [00:01<00:00, 223.88it/s]Loading weights:  89%|████████▉ | 355/399 [00:02<00:00, 206.95it/s]Loading weights:  94%|█████████▍| 377/399 [00:02<00:00, 204.54it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 172.40it/s]
+h0 ckpt loaded M=64
+probes 512 conds ['Rtxt']
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  46%|████▋     | 181/391 [00:00<00:00, 1799.05it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2356.71it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 131/393 [00:00<00:00, 1306.86it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 2137.15it/s]
+Rtxt 0/512 acc 1.000 0.0min
+Rtxt 100/512 acc 0.644 4.0min
+Rtxt 200/512 acc 0.547 7.9min
+Rtxt 300/512 acc 0.558 11.9min
+Rtxt 400/512 acc 0.526 15.9min
+Rtxt 500/512 acc 0.531 20.0min
+written /cache/zhangjing/samantha/r4/results/r_v1_Rtxt_vr4_k10K50.json acc=0.5332 (20.4min)

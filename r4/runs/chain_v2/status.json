@@ -1,0 +1,9 @@
+{
+  "task": "R4 链式 v2.1（R44 裁定版）：生成→QC→合并冻结→A1 扫档（K/k 解耦 + ceil 先决臂）",
+  "script": "r4/runs/chain_v2_1.sh（13:58 起，pid 3970641）",
+  "arms": "GPU1 B0/C0/RgoldC(_vr4)；GPU2 Rtxt K10 k2(_vr4_k2, R3复现)；GPU3 Rtxt K50 k5(_vr4_k5K50)；GPU4 Rtxt K50 k10(_vr4_k10K50)；GPU5 Rtxt K50 k50(_vr4_ceilK50, 召回天花板)。GPU0 已让给 voiceagent(3792812)",
+  "smoke": "新臂配置已冒烟通过（r_v1_Rtxt_smoke_ceil.json 13:53：4 长对话 52 探针 recall@50=1.0，无上下文崩溃）",
+  "decision_rule": "R44：ceil recall@50 ≥ 0.45 → 缺口在 rerank 截断，走 A1→A2→A3；< 0.45 → 写 ASK + 停 A2/A4，转 A3 查询改写（+chunk sent 备选）。判定口径只准用读进去的 k 条，K 口径仅并排报告",
+  "eta": "val long 21/32（~14:26 齐）→ A1 五臂 ~1.5-2.5h → 读数约 16:00-17:00",
+  "updated": "2026-12-07 13:58"
+}

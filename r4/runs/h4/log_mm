@@ -1,0 +1,21 @@
+Skipping import of cpp extensions due to incompatible torch version 2.9.1+cu128 for torchao version 0.16.0             Please see https://github.com/pytorch/ao/issues/2919 for more info
+V1: 243 dialogs, conds Rmm, K=50 k=5
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<01:31,  4.34it/s]Loading weights:   7%|▋         | 26/399 [00:00<00:03, 97.81it/s]Loading weights:  12%|█▏        | 48/399 [00:00<00:02, 138.21it/s]Loading weights:  19%|█▉        | 76/399 [00:00<00:01, 183.42it/s]Loading weights:  25%|██▍       | 98/399 [00:00<00:01, 187.05it/s]Loading weights:  32%|███▏      | 126/399 [00:00<00:01, 209.70it/s]Loading weights:  37%|███▋      | 149/399 [00:00<00:01, 208.52it/s]Loading weights:  43%|████▎     | 171/399 [00:00<00:01, 205.94it/s]Loading weights:  48%|████▊     | 193/399 [00:01<00:01, 202.63it/s]Loading weights:  54%|█████▍    | 215/399 [00:01<00:00, 204.56it/s]Loading weights:  60%|██████    | 241/399 [00:01<00:00, 218.35it/s]Loading weights:  67%|██████▋   | 267/399 [00:01<00:00, 226.44it/s]Loading weights:  73%|███████▎  | 291/399 [00:01<00:00, 224.96it/s]Loading weights:  79%|███████▊  | 314/399 [00:01<00:00, 221.24it/s]Loading weights:  84%|████████▍ | 337/399 [00:01<00:00, 218.12it/s]Loading weights:  90%|████████▉ | 359/399 [00:01<00:00, 214.07it/s]Loading weights:  96%|█████████▌| 384/399 [00:01<00:00, 222.35it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 199.43it/s]
+h0 ckpt loaded M=64
+probes 1290 conds ['Rmm']
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 101/391 [00:00<00:00, 998.62it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2261.04it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:  41%|████      | 161/393 [00:00<00:00, 1605.28it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 2298.99it/s]
+Rmm 0/1290 acc 0.000 0.0min
+Rmm 100/1290 acc 0.446 3.9min
+Rmm 200/1290 acc 0.468 7.7min
+Rmm 300/1290 acc 0.475 11.6min
+Rmm 400/1290 acc 0.426 15.2min
+Rmm 500/1290 acc 0.391 19.1min
+Rmm 600/1290 acc 0.359 23.1min
+Rmm 700/1290 acc 0.341 27.5min
+Rmm 800/1290 acc 0.335 31.3min
+Rmm 900/1290 acc 0.320 34.9min
+Rmm 1000/1290 acc 0.329 39.0min
+Rmm 1100/1290 acc 0.319 43.1min
+Rmm 1200/1290 acc 0.327 47.1min
+written /cache/zhangjing/samantha/r4/results/r_v1_Rmm_tr4_mm.json acc=0.3209 (50.6min)

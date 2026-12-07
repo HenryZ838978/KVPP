@@ -1,0 +1,10 @@
+{
+  "task": "R4 A2：bge-reranker-v2-gemma 替换重排（K=50）",
+  "arms": "GPU1 Rtxt K50 k10(_vr4_k10K50gemma, 15:01 起)；GPU2 Rtxt K50 k5(_vr4_k5K50gemma, 15:26 起, 首次因相对路径未起已补挂)；val_r4_all 512 探针",
+  "motivation": "recall@50=1.0（gold 全在池内）→ k10 丢的 19pp / k5 丢的 37.5pp recall 全是 rerank 截断；recall 丢分集中在深层（d50+ 0.483），implicit/direct 在 k10 已无差",
+  "smoke": "logits_to_keep=1 修同卡 OOM（[B,L,256k] 全序列 logits 爆显存）；冒烟 r_v1_Rtxt_smoke_gemma2.json 通过",
+  "started": "2026-12-07 15:01/15:26",
+  "eta": "各约 30-45min",
+  "next": "配对对比 v2-m3 同臂（paired_ci.py 可直接跑 tag vr4_k10K50gemma）；决定 A2 是否进 A4/H4；A3 前提已被 k10 消解（implicit≈direct），待 A2 读数后重估",
+  "updated": "2026-12-07 15:26"
+}

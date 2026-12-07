@@ -1,0 +1,10 @@
+{
+  "stage": "P4-latency",
+  "launched": "2026-12-07 16:28:36",
+  "arms": {
+    "k10": {"gpu": 1, "pid": 793311, "out": "r4/results/r_p4_r4_k10.json", "log": "r4/runs/p4/log_k10"},
+    "k5":  {"gpu": 2, "pid": 793312, "out": "r4/results/r_p4_r4_k5.json",  "log": "r4/runs/p4/log_k5"}
+  },
+  "protocol": "val_r4_long 拼接 220 轮 big dialog；深度 5/30/80/130/199；critpath+partial 两口径 + C0-cache 参照行；no_grad（对齐 R2 p3_latency 78ms 口径）",
+  "fix_history": "OOM 根因=autograd 图随 past cat 跨调用累积（冒烟实测 539tk prefill +3.91GiB）；已 no_grad + 分块 prefill + 单档 OOM 防护；冒烟 r_p4_r4_smoke.json 通过"
+}

@@ -1,0 +1,14 @@
+[chain] GEN DONE 2026-12-07 14:21:02
+    162 r4/data/test_r4_short.jsonl
+     27 r4/data/test_r4_long_s0.jsonl
+     27 r4/data/test_r4_long_s1.jsonl
+     27 r4/data/test_r4_long_s2.jsonl
+     64 r4/data/val_r4_short.jsonl
+     32 r4/data/val_r4_long.jsonl
+    339 total
+{"created": "2026-12-07 14:21:02", "files": ["test_r4_long_s0.jsonl", "test_r4_long_s1.jsonl", "test_r4_long_s2.jsonl", "test_r4_short.jsonl"], "n_total": 243, "n_kept": 243, "stats": {"cls": {"profile": 382, "mid": 736, "update": 172}, "style": {"direct": 874, "implicit": 416}, "implicit_ratio": 0.32248062015503876}, "long_ratio": 0.3333333333333333}
+removed: none
+[chain] QC DONE 2026-12-07 14:21:02
+eec4c1c31cea57d505525828938fbd59  r4/data/test_r4.jsonl
+[chain] MERGE DONE 2026-12-07 14:21:02
+[chain] V2 A1 ALL DONE 2026-12-07 15:17:23

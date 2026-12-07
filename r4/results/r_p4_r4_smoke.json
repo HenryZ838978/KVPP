@@ -1,0 +1,112 @@
+{
+ "ckpt": "/cache/zhangjing/samantha/r2/runs/h0/ckpt.pt",
+ "M": 64,
+ "CH": 5,
+ "block_budget_ms": 200.0,
+ "K": 50,
+ "k": 10,
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "write_side": {
+  "rtxt_index_per_turn_ms": 4.591684291760127,
+  "rrep_block_store_ms": 98.06141257286072,
+  "rrep_index_bytes_per_turn": 12845056,
+  "rtxt_index_bytes_per_turn": 4096,
+  "tts_s_per_turn_est": 15.75
+ },
+ "rows": [
+  {
+   "tag": "d5",
+   "did": 670000,
+   "turn": 5,
+   "conds": {
+    "Rtxt": {
+     "block_ms": [
+      46.98338359594345,
+      46.988315880298615,
+      46.795569360256195,
+      46.62023484706879,
+      48.788972198963165,
+      48.635467886924744,
+      46.67969048023224
+     ],
+     "critpath_ttft_ms": 109.17908698320389,
+     "critpath_first_token": 104170,
+     "partial_ttft_ms": 61.815276741981506,
+     "partial_first_token": 104170,
+     "parts_ms": {
+      "partial_retrieve": 140.89253544807434,
+      "embed": 28.42152863740921
+     },
+     "block_mean_ms": 47.35594774995531,
+     "block_max_ms": 48.788972198963165,
+     "mem_gib": 17.607126712799072
+    }
+   }
+  },
+  {
+   "tag": "c0cache_d5",
+   "did": 670000,
+   "turn": 5,
+   "pre_tokens": 539,
+   "ttft_ms": [
+    47.40486294031143,
+    47.080785036087036,
+    47.01899737119675,
+    46.9740554690361,
+    47.0535010099411
+   ],
+   "ttft_mean_ms": 47.106440365314484
+  },
+  {
+   "tag": "d30",
+   "did": 670000,
+   "turn": 30,
+   "conds": {
+    "Rtxt": {
+     "block_ms": [
+      47.844886779785156,
+      46.41617089509964,
+      46.34866118431091,
+      46.939678490161896,
+      47.85574972629547,
+      46.64717614650726
+     ],
+     "critpath_ttft_ms": 185.63218414783478,
+     "critpath_first_token": 102434,
+     "partial_ttft_ms": 113.34223300218582,
+     "partial_first_token": 102434,
+     "parts_ms": {
+      "partial_retrieve": 172.11273312568665,
+      "embed": 37.210613489151
+     },
+     "block_mean_ms": 47.008720537026726,
+     "block_max_ms": 47.85574972629547,
+     "mem_gib": 17.732545852661133
+    }
+   }
+  },
+  {
+   "tag": "c0cache_d30",
+   "did": 670000,
+   "turn": 30,
+   "pre_tokens": 2487,
+   "ttft_ms": [
+    50.0052347779274,
+    52.77172476053238,
+    52.70318686962128,
+    48.10166358947754,
+    47.77740687131882
+   ],
+   "ttft_mean_ms": 50.27184337377548
+  }
+ ],
+ "block_budget_ok": true,
+ "index_bytes_by_depth": {
+  "d30": 30,
+  "d200": 200,
+  "per_turn": {
+   "rtxt": 4096,
+   "rrep": 12845056
+  }
+ }
+}
