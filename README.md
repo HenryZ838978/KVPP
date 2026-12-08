@@ -11,6 +11,14 @@
 > On one RTX 4090 with Qwen3-8B, at conversation depth 200:
 > **2511 ms → 47.6 ms**, and the KV cache stops growing (**17,294 → 172 tokens**).
 
+![KVPP showcase — 200 turns in 30 seconds](docs/media/kvpp_showcase.gif)
+
+*Measured-data replay, 200 turns in 30 seconds. Left: a full prefix with prefix caching
+— the KV block keeps stacking and the wait keeps growing. Right: KVPP — the slot count
+never changes, only its contents do. Every latency in the clip is a measured value from
+the result JSON in `experiments/`, not a simulation.*
+[▶ full video (MP4)](docs/media/kvpp_showcase.mp4) · [interactive version](showcase/index.html)
+
 ![KVPP latency invariance](paper/figures/fig1_latency_invariance.png)
 
 ---
