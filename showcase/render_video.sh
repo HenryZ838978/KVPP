@@ -97,14 +97,16 @@ PY
 echo "[3/4] 合成视频"
 if [ -f "$BGM" ]; then
   ffmpeg -y -v error -framerate "$FPS" -i "$TMP/f%05d.png" -i "$BGM" \
+    -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:white" \
     -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow \
     -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"
 else
   echo "    （未找到 $BGM，输出无声版）"
   ffmpeg -y -v error -framerate "$FPS" -i "$TMP/f%05d.png" \
+    -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2:0:0:white" \
     -c:v libx264 -pix_fmt yuv420p -crf 18 -preset slow -movflags +faststart "$OUT"
 fi
 
 echo "[4/4] 完成：$OUT"
 ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height -of default=nw=1 "$OUT"
-rm -rf "$(dirname "$TMP")"
+echo "    帧目录：$TMP（如需重新合成可直接复用）"
