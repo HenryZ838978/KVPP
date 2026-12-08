@@ -53,10 +53,10 @@ def fig1():
     a.set_title("(a) Response latency")
     a.annotate("2511 ms", (200, 2511), textcoords="offset points", xytext=(-6, 6),
                ha="right", color=FULL, fontsize=8.5, fontweight="bold")
-    a.annotate("78.1 ms", (200, 88.4), textcoords="offset points", xytext=(-4, 7),
-               ha="right", color=PX, fontsize=8.5, fontweight="bold")
     a.annotate("45.6 ms", (200, 45.6), textcoords="offset points", xytext=(-4, -13),
                ha="right", color=KV, fontsize=8.5, fontweight="bold")
+    a.annotate("88.4 ms", (200, 88.4), textcoords="offset points", xytext=(-4, 7),
+               ha="right", color=PX, fontsize=8.5, fontweight="bold")
     a.legend(loc="upper left", fontsize=8)
 
     # (b) memory

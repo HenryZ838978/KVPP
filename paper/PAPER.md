@@ -53,11 +53,14 @@ with full prefix on memory.
 ![Figure 1](figures/fig1_latency_invariance.png)
 
 **Figure 1 — Latency is independent of turn count.** Single RTX 4090, Qwen3-8B
-(no-thinking), conversation depth 1→200. (a) Time to first token: full prefix reaches
-2511 ms, prefix caching holds 78.1 ms, KVPP stays at 45.6 ms. (b) Peak GPU memory.
-(c) KV tokens actually in context — constant by construction under KVPP. The claim is
-the **slope**, not the absolute number: prefix caching does not remove the growth, it
-postpones it.
+(no-thinking), conversation depth 1→200, depth-sweep protocol. (a) Time to first token:
+full prefix reaches 2511 ms and prefix caching 88.4 ms at the last turn, while constant
+slots stay at 45.6 ms. (b) Peak GPU memory. (c) KV tokens actually in context —
+constant by construction under KVPP. The claim is the **slope**, not the absolute
+number: prefix caching does not remove the growth, it postpones it. (Headline figures
+elsewhere in this paper — 78.1 ms and 47.6 ms at depth 200 — come from the streaming
+protocol of §5.2, which measures the wait after the user stops speaking; the two
+protocols agree on the shape and differ by a few ms in level.)
 
 ## 1. Introduction
 
@@ -96,8 +99,8 @@ still grows, memory still climbs linearly, and the streaming budget is still ero
 
 ### 1.3 Scope: the LLM layer only
 
-Project Samantha's voice pipeline has five components (turn-taking/VAD, ASR, the LLM,
-TTS, and the streaming orchestrator). **This paper covers only the LLM layer (Joi).**
+The voice pipeline this work belongs to has five components (turn-taking/VAD, ASR, the
+LLM, TTS, and the streaming orchestrator). **This paper covers only the LLM layer.**
 The other four are separate work with separate reports; they share this narrative
 setting but are not coupled to it, and none of their measurements are required for the
 claims here. This is deliberate: each module can be revised later without invalidating
@@ -112,8 +115,9 @@ what is published about the others.
    with the per-chunk streaming budget and write-side costs reported alongside TTFT
    (§5).
 3. **An interaction-layer evaluation protocol** — chunk budget occupancy, whether
-   writes hide inside TTS playback, post-utterance TTFT — which we argue is the correct
-   way to grade a voice agent's LLM layer, and which server throughput metrics do not
+   writes hide inside TTS playback, post-utterance TTFT — which we argue is the
+   appropriate basis for grading a voice agent's LLM layer under these deployment
+   constraints, and which server throughput metrics do not
    cover (§4).
 
 Supporting analyses (§7) establish why simpler designs do not work and where the
@@ -184,7 +188,7 @@ The scheduling is the part that matters for latency. Retrieval is **not** run af
 user stops speaking. It runs *during* speech, every 4 ASR chunks (~800 ms), using the
 partial-ASR transcript available at that moment; by the time the user finishes, the
 retrieved turns are already in hand. We report both protocols, because the difference
-is the whole claim: at depth 200, running retrieval on the critical path costs
+carries the claim: at depth 200, running retrieval on the critical path costs
 **269.1 ms**, while the partial protocol costs **75.6 ms**.
 
 Write-side bookkeeping — indexing a completed turn — costs **4.4 ms/turn**, against
@@ -300,7 +304,7 @@ conversations, 10,000 draws.
 | RgoldC — oracle retrieval | 0.519 | 0.775 | 0.314 | +7.88 pp [+2.75, +12.88] |
 | **Rtxt k=5 — proposed** | **0.454** | 0.723 | 0.302 | **+1.36 pp [−1.48, +4.14]** |
 
-**This table belongs in the abstract, not an appendix.** Read honestly:
+**We report this table in the abstract rather than an appendix.** Read plainly:
 
 - **Static profile recall is the one place constant slots beat full prefix**: 0.775 vs
   0.736, and — measured across depth tertiles — 0.75/0.73/0.71 against the baseline's
@@ -434,7 +438,7 @@ preserves temporal anchors remains untested and is the only latency-viable route
 Accuracy *given the gold turn is already in context* even declines slightly as k grows,
 because added turns dilute the evidence and create new ways to answer wrong.
 
-### 7.4 Why we do not trust teacher-forced KL or an LLM judge
+### 7.4 Why rule-based scoring was used instead of KL or LLM judges
 
 A teacher-forced KL recovery rate of 60.30% looked like a pass until a guardrail
 substituted *another conversation's* history and the metric fell by only 0.69 pp
@@ -525,20 +529,20 @@ readout under distraction — not more context.
 
 ## Reproducibility
 
-Five rounds, each with a pre-registered protocol frozen before any test-set read
-(`GOAL_*.md` → `PREREG_*.md` → `REPORT_*.md`), with per-round code, frozen data splits
-and md5s, and result JSON. Every figure in this paper resolves to a committed JSON file.
-Held-out test sets were read exactly once per round. An interactive replay of the
-latency measurements is included in the repository.
-
-Repository: `experiments/samantha_p1/` — development log in `DEVLOG.md`.
+Five rounds, each with a protocol pre-registered and frozen before any test-set read,
+with per-round code, frozen data splits and md5s, and result JSON. Every figure in this
+paper resolves to a committed JSON file, and held-out test sets were read exactly once
+per round. An interactive replay of the latency measurements is included in the
+repository. The full sequence — task definitions, pre-registrations, per-round reports
+and the development log — is in `experiments/` and `DEVLOG.md`.
 
 ---
 
-## Acknowledgement of method
+## Acknowledgement
 
-Experimental execution was carried out by an autonomous coding agent under an
-hourly-inspection protocol, with a separate acceptance agent and a human-held design
-review. Process incidents affecting data integrity — including a split-generation bug
-that would have leaked the test distribution into the selection set, caught before any
-model read — are documented in `DEVLOG.md` rather than omitted.
+The experimental compute for this work was provided by ModelBest.
+
+The complete development log — including process incidents, failed rounds, and
+pre-registration records — is open-sourced in `DEVLOG.md`. It is published so that other
+agents can audit the process and reproduce the results, and so that the conclusions here
+can be improved upon rather than merely inherited.
