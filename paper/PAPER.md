@@ -36,8 +36,9 @@ throughput metrics.
 We are explicit about the cost. All memory numbers in this paper are **probe accuracy**
 — the fraction of held-out probe questions answered correctly — not retrieval recall;
 the two are reported separately and never mixed. Static profile accuracy under constant
-slots is *higher* than full prefix (0.775 vs 0.736) and does not decay with depth, while
-mid-conversation detail accuracy is **0.454 vs 0.440** — a paired difference of only **+1.36 pp,
+slots is *higher* than full prefix (0.775 vs 0.736) and stays flat across depth tertiles
+(0.75/0.73/0.71, against the baseline's 0.68/0.55/0.52), while mid-conversation detail
+accuracy is **0.454 vs 0.440** — a paired difference of only **+1.36 pp,
 95% CI [−1.48, +4.14]** — and our pre-registered profile guardrail **fails**
 (−1.31 pp against the primary baseline; −5.24 pp, CI [−9.60, −1.08], against the
 constant-slot baseline, a statistically significant regression). Five pre-registered
@@ -311,7 +312,7 @@ Held-out test set: 243 synthetic conversations, 1290 probes (mid 736 / profile 3
 update 172), **read exactly once**. Paired differences are bootstrap CIs resampled over
 conversations, 10,000 draws.
 
-| Condition ^d | mid acc. ^a | profile acc. ^a | update acc. ^a | Δ mid vs full prefix ^b |
+| Condition | mid acc. ^a | profile acc. ^a | update acc. ^a | Δ mid vs full prefix ^b |
 |---|---|---|---|---|
 | Constant slots, no retrieval | 0.254 | **0.775** | 0.081 | −18.61 pp [−23.77, −13.59] |
 | Full prefix *(baseline)* | 0.440 | 0.736 | 0.337 | — |
@@ -325,8 +326,9 @@ frozen rule-based scorer (§4). This is not retrieval recall; recall is reported
 CI resampled over conversations (10,000 draws).
 ^c Oracle retrieval inserts the turn that actually contains the answer. It is an upper
 bound on what any retriever could deliver, not a deployable condition.
-^d All conditions share one backbone, one decoding setting and one held-out set, read
-exactly once.
+
+*Note:* all four conditions share one backbone, one decoding setting and one held-out
+set, read exactly once.
 
 **We report this table in the abstract rather than an appendix.** Read plainly:
 
@@ -483,6 +485,21 @@ treat judges as inconclusive.
   baseline to three decimals, no change in profile or update. Its premise — that
   embedding recall was the bottleneck — was already falsified by the ceiling arm.
 - **Combination of the two:** cancelled with its components.
+- **Rerank-score thresholding (insert nothing when the top-1 score is low):** the
+  intent was to protect profile probes by skipping retrieval when nothing relevant was
+  found. It does not separate the two cases. Scored over all mid probes, the top-1
+  rerank score when the gold turn *is* in the candidate pool has median −0.63, and when
+  it is *not* in the pool, median +5.81 — the distributions overlap, and the reranker
+  scores wrong turns *higher* when the right one is absent. Across three thresholds,
+  profile was not recovered and mid fell below the ungated condition (0.430/0.424/0.401
+  against 0.459), i.e. the gate removed useful retrieval.
+- **Wrapper formatting (retrieved turns packed into one reference message):** motivated
+  by the observation that a structured-fact arm damaged profile far less (−2.9 pp) than
+  raw-turn insertion (−6.1 pp), suggesting the insertion *form* was responsible. It is
+  not: wrapping scored 0.695/0.439 (k=2) and 0.652/0.465 (k=3) on profile/mid against
+  0.713/0.449 and 0.677/0.459 for ordinary turn-pair insertion — no better, and worse at
+  k=2. The structured-fact advantage comes from its *content* (clean key–value facts
+  rather than raw-turn noise), not from message structure.
 - **Generative summary compression of retrieved turns:** rejected on the primary
   guardrail across six prompt variants and confirmed on held-out data, and
   latency-infeasible besides (§7.3.1). It is reported here because its negative result

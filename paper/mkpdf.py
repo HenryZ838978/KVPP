@@ -19,7 +19,12 @@ h2 { font-size: 14pt; margin: 20pt 0 7pt; border-bottom: 1px solid #ddd; padding
 h3 { font-size: 11.5pt; margin: 14pt 0 5pt; }
 img { max-width: 100%; display: block; margin: 12pt auto 4pt; }
 p { margin-bottom: 8pt; }
-table { border-collapse: collapse; width: 100%; margin: 9pt 0; font-size: 9pt; }
+table { border-collapse: collapse; width: 100%; margin: 9pt 0; font-size: 9pt;
+        page-break-inside: avoid; break-inside: avoid; }
+tr, thead { page-break-inside: avoid; break-inside: avoid; }
+thead { display: table-header-group; }
+img { page-break-inside: avoid; break-inside: avoid; }
+h2, h3 { page-break-after: avoid; break-after: avoid; }
 th, td { border: 1px solid #ccc; padding: 4pt 6pt; text-align: left; }
 th { background: #f4f4f4; }
 code { background: #f4f4f4; padding: 1pt 3pt; font-size: 9pt; }
