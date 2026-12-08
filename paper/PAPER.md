@@ -130,7 +130,7 @@ residual error actually lives; §8 states the limitations, including a failed gu
 
 ## 2. Related work and where the boundaries are
 
-Three neighbouring literatures, and our relationship to each.
+Four neighbouring literatures, and our relationship to each.
 
 **Server-side inference optimization.** Continuous batching, paged attention,
 quantized or restructured attention kernels, and KV-cache eviction or offloading
@@ -145,8 +145,22 @@ latency by operating directly on audio with a tightly bounded context. That is a
 genuine solution to the latency problem, obtained by **restricting how much history is
 kept**. Our setting is the opposite constraint: we want the agent to remain a
 long-memory conversational partner — to still know what you said two hundred turns
-ago — while holding latency flat. The two approaches answer different questions about
-the same scenario.
+ago — while holding latency flat. Keeping the history *and* the latency is the harder
+version of the problem, and §6 reports honestly how far we get on the memory half of
+it. The two approaches answer different questions about the same scenario.
+
+**External-memory agents.** MemGPT/Letta-style systems are the closest in intent: move
+the long history out of the context window and page it back in on demand. The
+difference is *when* the paging happens. There, retrieval is triggered by the model
+itself, mid-turn, as a function call — so the fetch, and the LLM call that decides to
+fetch, both sit on the critical path between the user finishing and the agent speaking.
+KVPP fixes the slot budget in advance and runs retrieval **while the user is still
+talking**, so neither cost is in that window. We did not benchmark these systems:
+their latency is dominated by an extra model call whose cost is set by the agent
+framework rather than by the memory design, which would make the comparison
+uninformative. The effect is measurable in our own system instead — the identical
+retrieval on the critical path costs **269.1 ms** against **75.6 ms** asynchronously
+(§5.3) — and that gap, not a framework benchmark, is the argument.
 
 **Long-context and compressed memory.** This is the literature we are genuinely
 comparable to: recurrent memory transformers, AutoCompressor-style summarization into
@@ -177,9 +191,8 @@ conversation proceeds. Together with a short window of recent raw turns, this gi
 prefix whose KV length is constant by construction. Measured across depths 1–200, the
 total KV token count stays within **156–273 tokens**.
 
-This is the structural reason the latency result holds, and it is the single most
-informative number in the paper: the comparison baseline reaches **17,294** KV tokens
-at depth 200 on the same conversations.
+This is the structural reason the latency result holds: on the same conversations, the
+comparison baseline reaches **17,294** KV tokens at depth 200.
 
 ### 3.2 Asynchronous retrieval inside the speaking window
 
