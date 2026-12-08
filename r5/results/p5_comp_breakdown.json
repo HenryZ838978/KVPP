@@ -1,0 +1,20 @@
+{
+ "created": "2026-12-07 21:37:17",
+ "n_rep": 20,
+ "lim": 80,
+ "sump": "v1",
+ "n_prompt_tokens": 454,
+ "n_decoded_median": 40.0,
+ "med_ms": {
+  "tok_ms": 1.2,
+  "prefill_ms": 39.9,
+  "decode_ms": 1615.6,
+  "total_ms": 1658.5
+ },
+ "p90_ms": {
+  "prefill_ms": 52.0,
+  "decode_ms": 1654.1,
+  "total_ms": 1701.4
+ },
+ "note": "R49 裁定一微基准：不进判据；复现 v1 lim80 compress() 形态（val_r4_long 首对话 5 轮+probe）"
+}

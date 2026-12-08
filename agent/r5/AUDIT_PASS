@@ -1,0 +1,44 @@
+# AUDIT_PASS — Samantha/Joi R5 独立验收通过记录（第二次）
+
+> 验收人：独立验收员（非执行 agent）。验收时间：2026-12-08 00:53:46（date 实测）。
+> 对象：GOAL_R5 §6 收敛判据，**复验**（前次验收 2026-12-08 00:45 因 REPORT §5.2「Rtxt mid/implicit vs C0」配对对象标错（+10.07 实为 vs B0 口径）+ §6 C 档 v1 微基准版本未注明 退回；执行方 00:47 修正报告文字（零重跑）+ R53 三处执行缺口补齐 + 00:48 重写 DONE）。
+> 结论：**通过**。验收时未修改任何结果文件；DONE 保留（00:54:31 被 supervise 路径判定误删——因本记录当时只写进了 PROGRESS.md 未落成 `AUDIT_PASS` 文件，非验收内容问题；本文件为按 R3/R43 先例的落地版，副本 `agent/AUDIT_PASS` 使 supervise 收敛判定生效）。
+> 方法：全部结论以 stat/md5 实测 + `r5/results/*.json` 原始读数独立重算为准（sde_scan env Python -I 只读复算），不采信执行方转述。前次已核对项按 40+ 组配对 CI 抽核，本次整改相关数字全量重核，均再次一致；合计独立复算/对照 80+ 个数字。
+
+## 一、前次退回项复核 —— 均已闭环，通过
+
+1. **REPORT §5.2 配对口径修正** ✓：表中「Rtxt mid/implicit vs C0」已改为真值 −0.72pp CI[−6.71,+5.42] 跨零（等量换手**复现**，6/6），vs B0 口径 +10.07pp CI[+1.76,+18.47] 并排单列；「唯一不复现项」段落已删并附更正注。实测核对 `r5/results/paired_ci_h5_r5.txt`（Rtxt−C0 mid/implicit 第 46 行 −0.0072 [−0.0671,+0.0542]、Rtxt−B0 第 53 行 +0.1007 [+0.0176,+0.1847]）——两行数字与口径标签现在完全对应，无张冠李戴。§8 R6 建议 2 已基于「vs C0 无净增益、vs B0 显著正」重写。
+2. **§6 C 档版本注明** ✓：改为「v1 形态微基准 40 tok 中位 decode 1615.6ms（≈40ms/tok，97.4%）；v2lim80 实摘要 76–80 tok 全量 3248–3380ms（A/B 档单列）」，与 `p5_comp_breakdown.json`（n_decoded_median=40、sump=v1）和 `r_p5_r5.json`（comp_speech_ms 3247.8–3380.4、五深档 comp_n_tok_sum=80）逐数一致。
+3. **R53 三处执行缺口** ✓：§5 主表加「总体 acc 不是判据」注（分层权重 mid 57%/profile 29%/update 14%，实测 738/383/176÷1297 ✓）；§5.1 为三分层 × 三配对 × test/val 并排符号表（val 列与 paired_ci_v3b_r5.txt v2lim80 块逐数一致）；§5.4 Rsummm 与 R4 Rmm 对照已标「含错配构造差异，不可直接比」并删总体 acc 引用。R53 落笔（REPLY.md mtime 00:32:16）早于 paired_ci_h5_r5.txt（00:35:01），预注册顺序成立。
+
+## 二、GOAL_R5 §6 逐条判定
+
+### §6.1 PREREG 早于结果；test_r5 冻结与单次读取；禁读集零引用 —— 通过
+- PREREG 首版 20:22:57（先于首个结果文件 r_v1_Rsum_smoke.json mtime 20:29:36）；修订 1–5 落笔顺序与自述一致（修订 3 判决 22:28 早于 H5 发车 22:28:32；R51/R52 对应 23:05/23:36、R53 对应 00:32:16，分别早于其约束的读数落盘）。
+- test_r5 冻结 mtime 21:27:05，**md5 实测 `5020eadcc63bde837278bf3a6381648f` 与 `r5/data/test_r5.md5` 一致**；早于全部 `_tr5` 结果（23:14:24–00:32:23）。H5 发车脚本 run.sh 发车前 `md5sum -c`。
+- 禁读集 grep：`r5/{code,runs,docs}` 下 test_v3/test_r3/test_r4 零引用（仅 gen_dialogs_r5.py 注释一处引用 test_r4 规模规格数字，前次验收与 R52 裁定五均裁合法）。
+- test_r5 模型评测读取共两次：H5 四分片（22:28）+ drift（22:30）。drift 为 R51 裁定四追认、R4 同款先例（「三臂 + drift 各自一次模型评测读取，无选型接触」，REPORT_R4 冻结记录原文），选型 22:28 冻结在前、REPORT §9 如实披露——接受。V3 六变体 run 脚本实测均 `--data r4/data/val_r4_all.jsonl`；P5 用 `r4/data/val_r4_long.jsonl`——无选型接触 test_r5。
+
+### §6.2 五条件读数齐全（RgoldC 引用 R4）—— 通过
+`r_v1_{B0,C0,Rtxt,Rsum,Rsummm}_tr5.json` 各 n=1297；RgoldC 引 R4（`r4/results/r_v1_RgoldC_tr4.json` 实测 mid 0.5190 / profile 0.7749 / update 0.3140，与 REPORT §5.2 引用一致）。
+
+### §6.3 七条逐条判定、数字可溯源、主判据与护栏附配对差 95% CI —— 通过
+- 独立复算：per_point 重算五条件分层（B0 profile 383 点 0.7859 / mid 738 点 0.2263 / update 176 点 0.1591；Rsum 0.6527/0.4878/0.2898 等主表 15 数全部一致）；paired_ci_h5_r5.txt 与 REPORT §5.1/§5.2/§5.3 约 40 组配对 CI 逐数一致；val 六变体表 24 数（paired_ci_v3/v3b_r5.txt）一致；drift 9 数（r_h5_drift_tr5.json：循环率全 0、think 全 0、长度 82.93/79.58/84.64/87.58、Rsum/C0=1.10）一致；R4 对照表 6 数与 REPORT_R4 原文一致。
+- 配对口径核实：h5_ci_r5.py 按 (did,turn,q) 配对、按对话重采样 1 万次 seed 0；同 test_r5、同解码（r2/code/h2_eval.py `greedy` max_new=96、`render` `enable_thinking=False`——**Qwen3 no-thinking 确认**，drift think_hits 全 0 佐证）、同评分器（v1_eval_r5.py score3，五条件同一脚本产出）。
+- 判据判定独立复核：判据 1 FAIL 正确（Rsum−B0 −13.32pp CI[−17.57,−9.00] 上界 <0；C0 口径 −5.48 [−9.28,−1.61] 显著）；判据 4 FAIL（机制）正确（A 档尾窗 46.32–47.78 全 ≤78ms 数字过线、B 档说话期占用 2.415–5.489× 前提不成立、C 档 decode 97.4%）；判据 3（367.03→76.07 tok、ratio 0.2073、comp_ms 3229、recall@5 0.6138）、判据 5、判据 6（Rsummm mid−B0 −0.95 [−4.24,+2.13]）、判据 7（mid/implicit−C0 −5.04 跨零，无净增益）判定与数字均一致。
+
+### §6.4 P5 有图有 json、压缩前向单列、partial/critpath 两口径齐 —— 通过
+图 `r5/figures/p5_latency.png`（目验：A 档尾窗/B 档占用/critpath 三面板，数值与 json 一致）；`r_p5_r5.json`（五深档 × Rtxt/Rsum × partial_ttft_ms/critpath_ttft_ms + C0-cache 参照）；`p5_comp_breakdown.json` 压缩前向三拆单列。「压缩能否藏进说话期」的答案为**藏不进**（占用 2.4–5.5×），按 GOAL §1「若藏不进去，如实判 FAIL」正确执行。
+
+### §6.5 REPORT 要素与 REPRODUCE —— 通过
+摘要、与 R4 的对照表（profile B0/C0 双口径 §5.3）、插入量与压缩率、失败清单、产品建议（不上摘要压缩 + 压缩无可用时间片，两问均有明确回答）、`r5/docs/REPRODUCE_R5.md` 全命令链。修正只动报告文字：`r5/results/*`、PREREG、data、figures 的 mtime 均早于 REPORT 修正（00:47:53）——零改动声明属实。
+
+### §6.6 负结果 REJECTED 并附归因 —— 通过
+四选一组合归因与读数相符：①干扰并非来自插入量（test 级：插入量降 4.8 倍缺口不缩）+ ④时延藏不进去（机制级）+ ②断言化部分证实（val 级，两条独立修法等效）+ ③update 折损 val 显著/test 未复现（上界恰 +0.00，严格按 PREREG 修订 5 预定规则判「不复现」并降级讨论条目）。
+
+## 三、两条不阻塞备注（供 Henry 终审知悉，不要求返工）
+
+1. **判据 2 括注口径**：GOAL_R5 §3.2 原文只要求「mid ≥ Rtxt − 2pp」（test 点估计 −0.14pp，过）；PREREG §3.2 括注「配对差下界 > −2pp」若按 CI 下界读则 −3.28pp 不满足（将改判 INCONCLUSIVE）。按验收基准（GOAL §6 对照 GOAL 原文）判「过」成立，REPORT 已并排印出完整 CI 无隐瞒，且不改变 REJECTED 判决与产品建议。
+2. **REPORT §5.2 更正注时间戳「00:50」** 与该文件 mtime 00:47:53 不符（写注时 `date` 不可能晚于 mtime），属补写误差，不涉及任何读数；CLAUDE.md 时间戳纪律此后应严格执行。
+
+—— 独立验收员，2026-12-08 00:53 判定；本文件 00:55 由执行 agent 按 R3/R43 先例落地（内容与 PROGRESS.md「第二次验收 AUDIT_PASS」节一致）。

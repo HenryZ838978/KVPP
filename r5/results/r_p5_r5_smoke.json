@@ -1,0 +1,98 @@
+{
+ "ckpt": "/cache/zhangjing/samantha/r2/runs/h0/ckpt.pt",
+ "M": 64,
+ "CH": 5,
+ "block_budget_ms": 200.0,
+ "K": 50,
+ "k": 5,
+ "lim": 80,
+ "sump": "v1",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "write_side": {
+  "rtxt_index_per_turn_ms": 4.360947261253993,
+  "rtxt_index_bytes_per_turn": 4096,
+  "tts_s_per_turn_est": 15.75
+ },
+ "rows": [
+  {
+   "tag": "d5",
+   "did": 670000,
+   "turn": 5,
+   "conds": {
+    "Rtxt": {
+     "block_ms": [
+      47.220051288604736,
+      47.08567261695862,
+      47.11543768644333,
+      46.27186059951782,
+      47.34358936548233,
+      46.18849605321884,
+      46.529486775398254
+     ],
+     "critpath_ttft_ms": 105.92208057641983,
+     "critpath_first_token": 104170,
+     "partial_ttft_ms": 60.46556681394577,
+     "partial_first_token": 104170,
+     "partial_n_insert_tok": 319,
+     "parts_ms": {
+      "embed": 108.51846635341644,
+      "partial_retrieve": 140.2938887476921
+     },
+     "block_mean_ms": 46.82208491223199,
+     "block_max_ms": 47.34358936548233,
+     "mem_gib": 17.607126712799072
+    },
+    "Rsum": {
+     "block_ms": [
+      47.73055016994476,
+      46.16691917181015,
+      46.929918229579926,
+      46.4944988489151,
+      47.36052453517914,
+      46.32575064897537,
+      45.926883816719055
+     ],
+     "comp_speech_ms": 2321.3463500142097,
+     "comp_n_tok_raw": 301,
+     "comp_n_tok_sum": 54,
+     "speech_budget_ms": 1400.0,
+     "critpath_ttft_ms": 2428.232602775097,
+     "critpath_first_token": 104170,
+     "partial_ttft_ms": 49.271754920482635,
+     "partial_first_token": 104170,
+     "partial_n_insert_tok": 77,
+     "parts_ms": {
+      "embed": 85.29174327850342,
+      "partial_retrieve": 90.08466452360153
+     },
+     "block_mean_ms": 46.70500648873193,
+     "block_max_ms": 47.73055016994476,
+     "mem_gib": 17.676012992858887
+    }
+   }
+  },
+  {
+   "tag": "c0cache_d5",
+   "did": 670000,
+   "turn": 5,
+   "pre_tokens": 539,
+   "ttft_ms": [
+    47.736115753650665,
+    49.793414771556854,
+    50.16029626131058,
+    48.47857356071472,
+    49.0114763379097
+   ],
+   "ttft_mean_ms": 49.0359753370285
+  }
+ ],
+ "block_budget_ok": true,
+ "speech_occupancy": [
+  {
+   "tag": "d5",
+   "comp_ms": 2321.3463500142097,
+   "budget_ms": 1400.0,
+   "ratio": 1.658
+  }
+ ]
+}

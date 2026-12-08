@@ -1,0 +1,25 @@
+{
+ "created": "2026-12-07 21:27:05",
+ "files": [
+  "test_r5_long_s0.jsonl",
+  "test_r5_long_s1.jsonl",
+  "test_r5_long_s2.jsonl",
+  "test_r5_short.jsonl"
+ ],
+ "n_total": 243,
+ "n_kept": 243,
+ "removed": [],
+ "stats": {
+  "cls": {
+   "profile": 383,
+   "mid": 738,
+   "update": 176
+  },
+  "style": {
+   "direct": 879,
+   "implicit": 418
+  },
+  "implicit_ratio": 0.32228218966846567
+ },
+ "long_ratio": 0.3333333333333333
+}
