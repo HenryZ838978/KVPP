@@ -166,12 +166,15 @@ retrieval on the critical path costs **269.1 ms** against **75.6 ms** asynchrono
 comparable to: recurrent memory transformers, AutoCompressor-style summarization into
 soft prompts, gist tokens, and streaming-attention / sliding-window schemes all
 compress or bound history so that cost stops scaling with it. **We ran this comparison
-on the same backbone and the same data**, and KVPP wins: on our
-held-out test set, a raw sliding window scores **0.195** and a recurrent-slot rewrite
-chain scores **0.233**, against **0.373** for constant slots. We also report the
-less convenient half of that comparison: all three compact-state routes we tried land
-in the same ~0.23 band (§7.2), which we read as a property of compact state rather
-than a defect of one implementation.
+on the same backbone and the same data**: on our held-out test set, a raw sliding window
+scores **0.195** and a recurrent-slot rewrite chain scores **0.233**, against **0.373**
+for constant slots and **0.511** for an uncompressed full prefix (§7.2). KVPP leads the
+compressed-memory field by a clear margin and remains 13.8 pp below the uncompressed
+ceiling. We report the less convenient half of the comparison in the same breath,
+because it is what makes the result interpretable: all three compact-state routes we
+tried land in the same ~0.23 band, and it is the presence of the uncompressed 0.511
+that lets us read that band as a property of compact state rather than a defect of one
+implementation.
 
 ---
 
