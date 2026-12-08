@@ -429,6 +429,28 @@ window.__kvppFrame=function(t){ playing=false; cancelAnimationFrame(raf);
   render(Math.max(1,Math.min(MAXT,t)));
   return {turn:t,left:+L.ttft(t).toFixed(1),right:+R.ttft(t).toFixed(1),
     lkv:Math.round(L.kv(t)),rkv:Math.round(R.kv(t))}; };
+
+/* ========== 帧驱动渲染模式（?render=1）==========
+   把实时动画替换为"按进度 p∈[0,1] 确定性出帧"，供无头逐帧截图合成视频。
+   同一个 p 永远得到同一帧（对话流重建、无 CSS 入场动画、无 rAF 依赖）。 */
+if(new URLSearchParams(location.search).get('render')==='1'){
+  playing=false; cancelAnimationFrame(raf);
+  const st=document.createElement('style');
+  st.textContent='.line{animation:none!important;opacity:1!important}'+
+                 '.barfill{transition:none!important}';
+  document.head.appendChild(st);
+  window.__renderSeek=function(p){
+    p=Math.max(0,Math.min(1,p));
+    const t=Math.max(1,Math.round(p*MAXT));
+    $('lchat').innerHTML=''; $('rchat').innerHTML='';
+    for(let k=2;k<=t;k+=2){ feedLine('l',k,L.ttft(k)); feedLine('r',k,R.ttft(k)); }
+    $('lcount').textContent=t+' 轮'; $('rcount').textContent=t+' 轮';
+    render(t);
+    return t;
+  };
+  window.__renderReady=true;
+  window.__renderSeek(0);
+}
 </script>
 </body>
 </html>
