@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samantha / Joi — 响应时延对对话轮数不变</title>
+<title>KVPP — 响应时延对对话轮数不变</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Instrument+Sans:wght@400;600;700&display=swap');
 :root{
@@ -115,7 +115,7 @@ footer{padding:16px 28px 50px;border-top:1px solid var(--line);font-family:'JetB
 <header>
   <h1>LLM 能不能像真人一样 —— 无论聊多少轮、prefix-prefill 有多大，<em>反应时间几乎不变</em>？</h1>
   <div class="sub">
-    Project Samantha / Joi · 常数 KV 槽 + 说话期异步检索 · 单张 RTX 4090 · Qwen3-8B
+    KVPP — Constant KV Slots replace Prefix Prefill · 说话期异步检索 · 单张 RTX 4090 · Qwen3-8B
     <span class="replay-badge" id="badge">实测数据回放 · 非浏览器内实时推理</span>
   </div>
 </header>
@@ -127,7 +127,7 @@ footer{padding:16px 28px 50px;border-top:1px solid var(--line);font-family:'JetB
       <canvas id="arch"></canvas>
       <div class="arch-cap">
         <span>左：完整前缀 —— KV 块随轮数不断堆高</span>
-        <span>右：Joi —— 槽的数量恒定（M=64，KV 156–273 token）</span>
+        <span>右：KVPP —— 槽的数量恒定（M=64，KV 156–273 token）</span>
       </div>
     </div>
 
@@ -144,7 +144,7 @@ footer{padding:16px 28px 50px;border-top:1px solid var(--line);font-family:'JetB
       </div>
       <div class="chat right" id="chatR">
         <div class="chat-hd">
-          <span class="chat-name">SAMANTHA / JOI</span>
+          <span class="chat-name">KVPP</span>
           <span class="ttft-big" id="ttftR">—<small> ms</small></span>
         </div>
         <div class="chat-sub" id="subR">常数 KV 槽 + 检索 k=5（partial，说话期完成）</div>
@@ -252,7 +252,7 @@ footer{padding:16px 28px 50px;border-top:1px solid var(--line);font-family:'JetB
 
 <script src="data.js"></script>
 <script>
-const S = window.SAMANTHA;
+const S = window.KVPP;
 
 /* ================= 读数插值（只在实测点之间线性插值，端点不外推） ================= */
 function lerpAt(pts, x){           // pts: [{x, ...vals}] 按 x 升序
@@ -301,10 +301,10 @@ function sizeCanvas(){
 }
 sizeCanvas(); addEventListener('resize', ()=>{sizeCanvas(); if(archDraw) archDraw(lastTurn);});
 
-/* 2D 架构图：Samantha 链路 + 左右 KV 对比。动效只传达一件事——左边堆高、右边恒定。 */
+/* 2D 架构图：语音链路 + 左右 KV 对比。动效只传达一件事——左边堆高、右边恒定。 */
 (function(){
   const ctx = cv.getContext('2d');
-  const CH = ['Bek-VAD/turn','repRAG-ASR','Joi (LLM)','modus-TTS','voxweft'];
+  const CH = ['Bek-VAD/turn','repRAG-ASR','KVPP (LLM)','modus-TTS','voxweft'];
   archDraw = function(turn){
     const W=cv.width/devicePixelRatio, H=290, g=ctx;
     g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
@@ -326,7 +326,7 @@ sizeCanvas(); addEventListener('resize', ()=>{sizeCanvas(); if(archDraw) archDra
         g.moveTo(x+bw+gap,y0+bh/2); g.lineTo(x+bw+gap-5,y0+bh/2-3); g.lineTo(x+bw+gap-5,y0+bh/2+3); g.fill(); }
     });
     g.fillStyle='#334'; g.font='9px JetBrains Mono, monospace'; g.textAlign='center';
-    g.fillText('本页的 scope 只到 Joi（LLM 层）；其余四环各自独立成文，只共享同一叙事场景', W/2, y0+bh+15);
+    g.fillText('本页的 scope 只到 LLM 层（KVPP）；其余四环各自独立成文，只共享同一叙事场景', W/2, y0+bh+15);
 
     // ---- 下排：左右 KV 对比 ----
     const midX=W/2, top=100, maxH=140, cw=Math.min(210,W/2-70);
@@ -357,7 +357,7 @@ sizeCanvas(); addEventListener('resize', ()=>{sizeCanvas(); if(archDraw) archDra
     // 右：恒定的 M=64 槽
     const rx = midX+30;
     g.fillStyle='#4df'; g.font='700 10px JetBrains Mono, monospace';
-    g.fillText('Joi：M=64 常数槽 + 短窗 + 检索 top-5', rx, top-8);
+    g.fillText('KVPP：M=64 常数槽 + 短窗 + 检索 top-5', rx, top-8);
     const cols=16, rows=4, pad=2.2;
     const sw=(cw-pad*(cols-1))/cols, sh=Math.min(9,(maxH*0.42-pad*(rows-1))/rows);
     for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
@@ -535,8 +535,8 @@ el('selLeft').onchange = e=>{ leftMode=e.target.value; updateGauges(lastTurn); }
   const rows = [
     ['完整前缀（无 cache）', d200.c0f.ttft.toFixed(0)+' ms', d200.c0f.mem.toFixed(2)+' GiB', d200.c0c.kv.toLocaleString(), 'bad'],
     ['完整前缀 + prefix cache', d200.c0c.ttft.toFixed(1)+' ms', d200.c0c.mem.toFixed(2)+' GiB', d200.c0c.kv.toLocaleString(), 'bad'],
-    ['Samantha B0（R2，无检索）', d200.b0.ttft.toFixed(1)+' ms', d200.b0.mem.toFixed(2)+' GiB', d200.b0.kv+'', 'hl'],
-    ['Samantha + 检索 k5（R4，partial）', r4d.partial.toFixed(1)+' ms', r4d.mem.toFixed(2)+' GiB', '156–273', 'hl']
+    ['KVPP（R2，无检索）', d200.b0.ttft.toFixed(1)+' ms', d200.b0.mem.toFixed(2)+' GiB', d200.b0.kv+'', 'hl'],
+    ['KVPP + 检索 k5（R4，partial）', r4d.partial.toFixed(1)+' ms', r4d.mem.toFixed(2)+' GiB', '156–273', 'hl']
   ];
   document.querySelector('#tblLat tbody').innerHTML = rows.map(r=>
     `<tr><td>${r[0]}</td><td class="${r[4]}">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');

@@ -1,10 +1,10 @@
-// Samantha / Joi showcase —— 全部数字来自已冻结的实测 json，不含任何估算或编造值。
+// KVPP showcase —— 全部数字来自已冻结的实测 json，不含任何估算或编造值。
 // 来源：
 //   r2/results/r_p3_stream_b0.json   （R2，B0 常数槽 + c0_cache / c0_full 参照，同一张 RTX 4090）
 //   r3/results/r_p3_r3.json          （R3，B0 + 外挂检索，含 autograd 开销，见 REPORT_R4 §5 口径声明）
 //   r4/results/r_p4_r4_k5.json       （R4，k=5 主推臂 + 同次 c0cache 参照，no_grad 口径）
 //   r4/results/r_v1_*_tr4.json       （R4 H4 记忆读数，test_r4 1290 探针只读一次）
-window.SAMANTHA = {
+window.KVPP = {
   meta: {
     gpu: "NVIDIA GeForce RTX 4090",
     base: "Qwen3-8B (no-thinking, greedy)",

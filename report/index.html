@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVPP — 技术报告（内部交流）</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Instrument+Sans:wght@400;600;700&display=swap');
+:root{
+  --bg:#060610; --panel:#0b0b18; --fg:#c8ccd0; --muted:#667; --dim:#445;
+  --accent:#4df; --warn:#fd8; --bad:#f84; --good:#4d8; --line:#1a1a2e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Instrument Sans',system-ui,sans-serif;overflow:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+
+#deck{height:100vh;width:100vw;position:relative}
+.slide{position:absolute;inset:0;padding:48px 64px 72px;display:none;flex-direction:column;overflow-y:auto}
+.slide.on{display:flex}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:40px;font-weight:700;line-height:1.2;letter-spacing:-0.5px;margin-bottom:10px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:27px;font-weight:700;line-height:1.3;margin-bottom:18px;letter-spacing:-0.3px}
+h2 em{font-style:normal;color:var(--accent)}
+p{font-size:16px;line-height:1.65;max-width:62em;margin-bottom:13px;color:#aeb4ba}
+p strong{color:var(--fg);font-weight:600}
+.lede{font-size:19px;line-height:1.6;color:var(--fg)}
+ul{margin:4px 0 14px 20px;max-width:62em}
+li{font-size:15.5px;line-height:1.7;margin-bottom:7px;color:#aeb4ba}
+li strong{color:var(--fg)}
+.sub{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:.4px}
+
+table{border-collapse:collapse;margin:8px 0 16px;font-family:'JetBrains Mono',monospace;font-size:13.5px}
+th,td{padding:7px 15px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:400;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+td.n{text-align:right}
+tr.hl td{color:var(--accent);font-weight:700}
+tr.bad td{color:var(--bad)}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .acc{color:var(--accent)}
+
+.big{display:flex;gap:48px;margin:18px 0 8px;flex-wrap:wrap}
+.stat{min-width:140px}
+.stat .v{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700;line-height:1.05}
+.stat .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.5px}
+.note{border-left:2px solid var(--line);padding:9px 0 9px 15px;margin:14px 0;font-size:14.5px;color:#8d939a;max-width:60em;line-height:1.6}
+.note strong{color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:start}
+
+nav{position:fixed;bottom:0;left:0;right:0;height:46px;border-top:1px solid var(--line);
+  display:flex;align-items:center;padding:0 22px;gap:16px;background:var(--bg);font-family:'JetBrains Mono',monospace;font-size:11px}
+nav .t{color:var(--dim);letter-spacing:.5px}
+nav .pg{margin-left:auto;color:var(--muted)}
+nav button{background:none;border:1px solid var(--line);color:var(--muted);font-family:inherit;font-size:11px;
+  padding:4px 11px;border-radius:3px;cursor:pointer}
+nav button:hover{border-color:var(--accent);color:var(--accent)}
+.bar{position:fixed;top:0;left:0;height:2px;background:var(--accent);transition:width .22s ease;z-index:9}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide on">
+  <div class="kicker">技术报告 · 内部交流</div>
+  <h1>KVPP<br><em>Constant KV Slots replace Prefix Prefill</em></h1>
+  <p class="lede" style="margin-top:14px">LLM 能不能像真人一样——无论聊多少轮、prefix prefill 有多大，<strong>反应时间几乎不变？</strong></p>
+  <div class="big" style="margin-top:28px">
+    <div class="stat"><div class="v bad">2511<span style="font-size:19px"> ms</span></div><div class="k">完整前缀 · 深度 200</div></div>
+    <div class="stat"><div class="v" style="color:var(--muted)">78.1<span style="font-size:19px"> ms</span></div><div class="k">+ prefix cache</div></div>
+    <div class="stat"><div class="v acc">47.6<span style="font-size:19px"> ms</span></div><div class="k">KVPP</div></div>
+  </div>
+  <p class="sub" style="margin-top:26px">单张 RTX 4090 · Qwen3-8B (no-thinking) · 五轮预注册实验 · 全部数字可回链冻结 JSON</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">01 — 问题</div>
+  <h2>用户感觉到的只有一个数</h2>
+  <p class="lede">说完最后一个字，到听见对方开口，中间那段静默。</p>
+  <p>它不是吞吐，服务端指标不量它。而且它<strong>每一轮都在变长</strong>——因为整段历史都压在 prefix 里，每轮都要重新 prefill。</p>
+  <p>场景给出三条硬约束，不是我们选的：</p>
+  <ul>
+    <li><strong>200 ms</strong> —— 一个 ASR 块的时间预算</li>
+    <li><strong>15.75 s</strong> —— 一轮 TTS 的播放时长，写入侧必须藏进去</li>
+    <li><strong>百毫秒量级</strong> —— 人对"对方该开口了"的容忍度</li>
+  </ul>
+  <div class="note">这三个数决定了后面所有判据。<strong>指标由场景推导，不是从服务端搬来的。</strong></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">02 — 方法</div>
+  <h2>把历史搬出 prefix，<em>而不是</em>把 prefix 加速</h2>
+  <div class="two">
+    <div>
+      <p><strong>三个部件：</strong></p>
+      <ul>
+        <li><strong>常数 KV 槽</strong>（M=64）承载长期稳定的事实——身份、偏好、长期承诺。一次写入，之后不变。</li>
+        <li><strong>短窗</strong>保留最近几轮原文。</li>
+        <li><strong>异步检索</strong>在用户<em>还在说话时</em>完成（用 partial-ASR 文本），说完即拼好。</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>一个常见误解：</strong></p>
+      <div class="note" style="border-color:var(--accent)">KVPP <strong>不是</strong>替换 KV cache。<br>常数槽本身就是 KV cache——<br>被替换的是「把历史原文走一遍 prefill<br>来生成那份 KV」这个过程。</div>
+      <p class="sub">所以它与 vLLM / SGLang / paged attention 不是竞争关系，可以叠加。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">03 — 时延结果</div>
+  <h2>关键不是 47.6，是<em>斜率</em></h2>
+  <table>
+    <tr><th>深度 200</th><th class="n">首 token</th><th class="n">KV tokens</th><th class="n">显存</th><th class="n">log-log 斜率</th></tr>
+    <tr class="bad"><td>完整前缀（无 cache）</td><td class="n">2511 ms</td><td class="n">—</td><td class="n">19.44 GiB</td><td class="n">—</td></tr>
+    <tr><td>完整前缀 + prefix cache</td><td class="n">78.1 ms</td><td class="n">17294</td><td class="n">19.43 GiB</td><td class="n">+0.084</td></tr>
+    <tr class="hl"><td>KVPP</td><td class="n">47.6 ms</td><td class="n">172</td><td class="n">15.40 GiB</td><td class="n">−0.005 ≈ 0</td></tr>
+    <tr class="hl"><td>KVPP + 检索 k=5</td><td class="n">75.6 ms</td><td class="n">常数</td><td class="n">恒定</td><td class="n">−0.011 ms/轮</td></tr>
+  </table>
+  <p><strong>prefix cache 没有解决问题，它把问题推远了。</strong>它的 KV 从 17257 一路涨到 17294、显存线性爬升、斜率为正——只是起点低。</p>
+  <div class="note">流式预算同理：200 ms 的块里，深度 200 时 KVPP 花 <span class="acc">45.4 ms</span>，prefix cache 已涨到 <span class="warn">73.3 ms</span>——<strong>历史正在吃掉"边听边想"的预算。</strong></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">04 — 代价</div>
+  <h2>记忆侧如实报告</h2>
+  <table>
+    <tr><th>test 集召回</th><th class="n">KVPP + 检索</th><th class="n">完整前缀</th></tr>
+    <tr class="hl"><td>profile（长期稳定事实）</td><td class="n">0.775</td><td class="n">0.736</td></tr>
+    <tr><td>mid（对话中途说的）</td><td class="n">0.454</td><td class="n">0.440</td></tr>
+    <tr class="bad"><td>预注册 profile 护栏</td><td class="n" colspan="2">FAIL（换基准后 −5.24 pp 显著）</td></tr>
+  </table>
+  <p><strong>长期事实比完整前缀还好，而且全深度不衰减</strong>（0.75 / 0.73 / 0.71，完整前缀是 0.68 / 0.55 / 0.52——长前缀稀释注意力）。中途细节大致打平，但一条预注册判据失败。</p>
+  <div class="note">我们把它报出来，而不是改判据。<strong>主张是「在可接受、已量化的记忆代价下换到时延不变性」，不是记忆打平。</strong></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kicker">05 — 负结果</div>
+  <h2>五轮预注册，<em>把路堵死</em>的那几条</h2>
+  <ul>
+    <li><strong>缺口不在检索。</strong>把 recall 拉到 <span class="acc">1.000</span>——该拿的那一轮全在上下文里——准确率仍只有 <span class="bad">0.462</span>，<strong>192/357 在证据就在眼前时答错</strong>。</li>
+    <li><strong>干扰不由插入量驱动。</strong>把插入内容压缩 <span class="acc">4.8×</span>（367→76 token），profile 退化<strong>一分未减</strong>。所以是相关性与噪声，不是 token 数。</li>
+    <li><strong>紧凑状态有机制天花板。</strong>三条互不相关的设计全部撞在 ≈0.23。</li>
+    <li><strong>两个常用判据会骗人。</strong>teacher-forced KL 恢复率 60.30% 过线，但换成别人的历史只掉 0.69 pp；LLM judge 量的是"生成干净度"而非"记得"（干净但失忆 23.47% vs 崩坏但记得 5.99%）。</li>
+    <li><strong>逐 token 生成的组件进不了实时链路。</strong>摘要压缩 97.4% 开销是 decode，中位 1615 ms，占说话期预算 2.4–5.5 倍。</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">06 — 产线建议</div>
+  <h2>按问句类型路由</h2>
+  <table>
+    <tr><th>问句类型</th><th>走什么</th><th>理由</th></tr>
+    <tr class="hl"><td>profile 类</td><td>纯常数槽，不检索</td><td>0.775 为全配置最高，且零检索时延</td></tr>
+    <tr><td>mid/direct、update 类</td><td>检索 k=5</td><td>唯一净换手为正的分层</td></tr>
+    <tr><td>mid/implicit 类</td><td>可关检索</td><td>净增益为 0，且有 31 点被打坏</td></tr>
+  </table>
+  <p><strong>时间片安排：</strong>检索全部走说话期（每 4 块约 800 ms 一次）；建索引 4.4 ms/轮，藏进 TTS 的 15.75 s。<strong>检索绝不能放在说完后的关键路径</strong>——那是 187–279 ms，必卡。</p>
+  <p class="sub">reranker 用 bge-reranker-v2-m3；查询改写不上（零增益）；k=10 多 +0.3 pp 却多 40 ms，不值。</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">07 — 边界与下一步</div>
+  <h2>这条线到此收敛</h2>
+  <div class="two">
+    <div>
+      <p><strong>已知局限</strong></p>
+      <ul>
+        <li>单底座 Qwen3-8B，未跨底座复现</li>
+        <li>合成对话数据，非真实用户</li>
+        <li>同族状态变体（Mamba2/GLA）未实测</li>
+        <li><strong>干扰的正面解释仍未找到</strong>——只知道不是插入量，也不是门控或包装格式</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>剩下的问题在读出侧</strong></p>
+      <ul>
+        <li>证据在上下文里却读不出来，是下一轮的靶心</li>
+        <li>非生成式（抽取式）压缩是唯一时延可行的压缩路线</li>
+        <li>若做压缩或记忆写入，<strong>须保留时序锚点</strong>（轮次号/时间戳）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">纪律：每轮预注册早于任何测试读数，held-out 集每轮只读一次，负结果如实 REJECTED。<strong>论文里每个数字都能回链到已提交的 JSON。</strong></div>
+</section>
+
+</div>
+
+<nav>
+  <button onclick="go(-1)">←</button>
+  <button onclick="go(1)">→</button>
+  <span class="t" id="title"></span>
+  <span class="pg" id="pg"></span>
+</nav>
+
+<script>
+const S=[...document.querySelectorAll('.slide')];
+const T=['封面','问题','方法','时延结果','记忆代价','负结果','产线建议','边界'];
+let i=0;
+function render(){
+  S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pg').textContent=(i+1)+' / '+S.length;
+  document.getElementById('title').textContent=T[i]||'';
+  document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  S[i].scrollTop=0;
+}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));render()}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  if(e.key==='Home'){i=0;render()} if(e.key==='End'){i=S.length-1;render()}
+});
+render();
+</script>
+</body>
+</html>

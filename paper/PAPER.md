@@ -1,7 +1,8 @@
-# Turn-Count-Invariant Response Latency for Native Voice Agents: Constant KV Slots with Asynchronous Retrieval
+# Turn-Count-Invariant Response Latency in Native Voice Agents
+## KVPP — Constant KV Slots replace Prefix Prefill
 
 **Jing Zhang** (Henry Z.)
-Project Samantha · 2026-12 · DOI: `10.5281/zenodo.24935784`
+2026-12 · DOI: `10.5281/zenodo.24935784`
 
 ---
 
@@ -10,18 +11,20 @@ Project Samantha · 2026-12 · DOI: `10.5281/zenodo.24935784`
 Native voice agents are judged on a quantity that server-side serving metrics do not
 measure: how long a user waits between finishing their sentence and hearing the agent
 begin to speak. In a conversational deployment this wait grows with dialogue depth,
-because the whole history must be in the prefix. We move the history out of the prefix
-and into a **constant bank of KV slots** (M = 64) plus a short window, with text
-retrieval that completes *while the user is still speaking* (driven by partial-ASR
-output). The KV token count then becomes constant by construction — 156–273 tokens
+because the whole history must be in the prefix. We introduce **KVPP** (*Constant KV
+Slots replace Prefix Prefill*): the history is moved out of the prefix and into a
+**constant bank of KV slots** (M = 64) plus a short window, with text retrieval that
+completes *while the user is still speaking* (driven by partial-ASR output). KVPP does
+not replace the KV cache — it replaces the prefill pass that builds one from the raw
+history. The KV token count then becomes constant by construction — 156–273 tokens
 across the entire depth range — and response latency stops tracking turn count.
 
 On a single RTX 4090 with Qwen3-8B, time-to-first-token at depth 200 is **47.6 ms**
-for the constant-slot configuration and **75.6 ms** with retrieval enabled, against
+for KVPP without retrieval and **75.6 ms** with retrieval enabled, against
 **78.1 ms** for a full-prefix baseline with prefix caching and **2511 ms** without it.
-The log-log slope of TTFT against depth is **−0.005 ≈ 0** for our method and **+0.084**
+The log-log slope of TTFT against depth is **−0.005 ≈ 0** for KVPP and **+0.084**
 for prefix cache; with retrieval, the saturated-region slope is **−0.011 ms/turn**. The
-same invariance holds inside the streaming budget: within a 200 ms ASR chunk our method
+same invariance holds inside the streaming budget: within a 200 ms ASR chunk KVPP
 spends 45.4 ms at depth 200, while prefix cache has risen to 73.3 ms — history is
 consuming the streaming budget. We argue that these interaction-layer quantities
 (chunk budget, whether writes hide inside TTS playback, post-utterance TTFT) constitute
@@ -131,7 +134,7 @@ the same scenario.
 comparable to: recurrent memory transformers, AutoCompressor-style summarization into
 soft prompts, gist tokens, and streaming-attention / sliding-window schemes all
 compress or bound history so that cost stops scaling with it. **We ran this comparison
-on the same backbone and the same data**, and the constant-slot design wins: on our
+on the same backbone and the same data**, and KVPP wins: on our
 held-out test set, a raw sliding window scores **0.195** and a recurrent-slot rewrite
 chain scores **0.233**, against **0.373** for constant slots (B0). We also report the
 less convenient half of that comparison: all three compact-state routes we tried land
@@ -140,7 +143,11 @@ than a defect of one implementation.
 
 ---
 
-## 3. Method
+## 3. Method: KVPP
+
+KVPP has three parts: a constant bank of KV slots that replaces the prefilled
+history (§3.1), retrieval scheduled into the speaking window (§3.2), and the
+state router used to write the slots (§3.3).
 
 ### 3.1 Constant KV slots
 
@@ -198,7 +205,7 @@ We grade the LLM layer on three quantities derived from §1.1, not on throughput
 
 The second is the one most often missed, and it is where prefix caching quietly
 degrades: per-chunk forward time rises from **44.4 ms at depth 30 to 73.3 ms at depth
-200**, while our method stays at **47.7 → 45.4 ms**. Aggregate tokens/second would
+200**, while KVPP stays at **47.7 → 45.4 ms**. Aggregate tokens/second would
 report both systems as healthy.
 
 Memory quality is scored separately by a rule-based protocol over three probe classes —
@@ -467,8 +474,8 @@ TTFT. Run all retrieval on the partial protocol.
 
 ## 9. Conclusion
 
-Moving conversation history from the prefix into a constant KV slot bank, and
-scheduling retrieval into the window where the user is still speaking, makes an LLM's
+KVPP — moving conversation history from the prefix into a constant KV slot bank, and
+scheduling retrieval into the window where the user is still speaking — makes an LLM's
 response latency effectively independent of how long the conversation has been going —
 flat TTFT, constant KV tokens, constant memory, and a streaming budget that does not
 erode with depth. For a voice agent, that invariance is the property that decides
