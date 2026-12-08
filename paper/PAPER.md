@@ -191,8 +191,9 @@ conversation proceeds. Together with a short window of recent raw turns, this gi
 prefix whose KV length is constant by construction. Measured across depths 1–200, the
 total KV token count stays within **156–273 tokens**.
 
-This is the structural reason the latency result holds: on the same conversations, the
-comparison baseline reaches **17,294** KV tokens at depth 200.
+This is the structural reason the latency result holds. If the paper is reduced to one
+number, it is this one: the comparison baseline reaches **17,294** KV tokens at depth
+200 on the same conversations, against **156–273** for the slot bank.
 
 ### 3.2 Asynchronous retrieval inside the speaking window
 
