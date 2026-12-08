@@ -22,8 +22,10 @@ across the entire depth range — and response latency stops tracking turn count
 On a single RTX 4090 with Qwen3-8B, time-to-first-token at depth 200 is **47.6 ms**
 for KVPP without retrieval and **75.6 ms** with retrieval enabled, against
 **78.1 ms** for a full-prefix baseline with prefix caching and **2511 ms** without it.
-The log-log slope of TTFT against depth is **−0.005 ≈ 0** for KVPP and **+0.084**
-for prefix cache; with retrieval, the saturated-region slope is **−0.011 ms/turn**. The
+The log-log slope of TTFT against conversation depth is **−0.041 ≈ 0** for KVPP and
+**+0.028** for prefix cache (Figure 1a); against utterance length it is **−0.005** for
+KVPP versus **+0.084** for prefix cache; with retrieval, the saturated-region slope is
+**−0.011 ms/turn**. The
 same invariance holds inside the streaming budget: within a 200 ms ASR chunk KVPP
 spends 45.4 ms at depth 200, while prefix cache has risen to 73.3 ms — history is
 consuming the streaming budget. We argue that these interaction-layer quantities
@@ -47,6 +49,15 @@ therefore latency invariance **at an acceptable, quantified memory cost** — no
 with full prefix on memory.
 
 ---
+
+![Figure 1](figures/fig1_latency_invariance.png)
+
+**Figure 1 — Latency is independent of turn count.** Single RTX 4090, Qwen3-8B
+(no-thinking), conversation depth 1→200. (a) Time to first token: full prefix reaches
+2511 ms, prefix caching holds 78.1 ms, KVPP stays at 45.6 ms. (b) Peak GPU memory.
+(c) KV tokens actually in context — constant by construction under KVPP. The claim is
+the **slope**, not the absolute number: prefix caching does not remove the growth, it
+postpones it.
 
 ## 1. Introduction
 
@@ -240,6 +251,13 @@ With retrieval enabled, the partial-protocol series across depths 5/30/80/130/19
 saturated-region slope of −0.011 ms/turn. The depth-200 figure of 75.6 ms sits below
 the same-run prefix-cache reference of 77.1 ms.
 
+![Figure 2](figures/fig2_streaming_budget.png)
+
+**Figure 2 — The speaking window.** (a) Work done per 200 ms ASR chunk while the user
+is still talking: at depth 200 prefix caching has climbed to 73.2 ms of the budget
+while KVPP stays at 45.4 ms. (b) The wait the user actually feels, after they stop
+speaking.
+
 ### 5.2 Streaming budget
 
 | | depth 30 | depth 200 |
@@ -311,6 +329,15 @@ inserting **5** retrieved turns costs −1.31 pp; inserting **5 mismatched** tur
 it does not survive — see §7.3.1.
 
 ---
+
+![Figure 3](figures/fig3_memory_tradeoff.png)
+
+**Figure 3 — The quantified memory cost.** (a) Probe accuracy by fact type. Constant
+slots recall persistent profile facts **better** than a full prefix (0.775 vs 0.736);
+retrieval recovers mid-conversation detail (0.454 vs 0.440) but costs some profile
+accuracy (0.723). Update-type facts remain the weakest axis. (b) Profile recall against
+how long ago the fact was stated: the full prefix decays as it grows, constant slots
+do not.
 
 ## 7. Analysis: why the simpler designs do not work
 
@@ -399,6 +426,13 @@ would require a query-independent summary, which is the structured-write variant
 rejected in §7.5. The general lesson for this pipeline: **any component that generates
 token-by-token cannot enter the real-time path.** An extraction-based compressor that
 preserves temporal anchors remains untested and is the only latency-viable route.
+
+![Figure 4](figures/fig4_coverage_ceiling.png)
+
+**Figure 4 — Coverage is not the bottleneck.** Driving retrieval recall from 0.275 to
+**1.000** — every gold turn present in context — leaves accuracy flat at **0.462**.
+Accuracy *given the gold turn is already in context* even declines slightly as k grows,
+because added turns dilute the evidence and create new ways to answer wrong.
 
 ### 7.4 Why we do not trust teacher-forced KL or an LLM judge
 
