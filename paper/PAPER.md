@@ -33,9 +33,11 @@ consuming the streaming budget. We argue that these interaction-layer quantities
 an evaluation protocol in their own right, and that they are not covered by server
 throughput metrics.
 
-We are explicit about the cost. Static profile recall under constant slots is *higher*
-than full prefix (0.775 vs 0.736) and does not decay with depth, but mid-conversation
-detail recall is **0.454 vs 0.440** — a paired difference of only **+1.36 pp,
+We are explicit about the cost. All memory numbers in this paper are **probe accuracy**
+— the fraction of held-out probe questions answered correctly — not retrieval recall;
+the two are reported separately and never mixed. Static profile accuracy under constant
+slots is *higher* than full prefix (0.775 vs 0.736) and does not decay with depth, while
+mid-conversation detail accuracy is **0.454 vs 0.440** — a paired difference of only **+1.36 pp,
 95% CI [−1.48, +4.14]** — and our pre-registered profile guardrail **fails**
 (−1.31 pp against the primary baseline; −5.24 pp, CI [−9.60, −1.08], against the
 constant-slot baseline, a statistically significant regression). Five pre-registered
@@ -151,7 +153,7 @@ soft prompts, gist tokens, and streaming-attention / sliding-window schemes all
 compress or bound history so that cost stops scaling with it. **We ran this comparison
 on the same backbone and the same data**, and KVPP wins: on our
 held-out test set, a raw sliding window scores **0.195** and a recurrent-slot rewrite
-chain scores **0.233**, against **0.373** for constant slots (B0). We also report the
+chain scores **0.233**, against **0.373** for constant slots. We also report the
 less convenient half of that comparison: all three compact-state routes we tried land
 in the same ~0.23 band (§7.2), which we read as a property of compact state rather
 than a defect of one implementation.
@@ -197,13 +199,13 @@ Write-side bookkeeping — indexing a completed turn — costs **4.4 ms/turn**, 
 ### 3.3 The state router
 
 An earlier round of this project evaluated a learned recurrent state as the memory
-substrate. For the record, and because the naming matters: that component is a
-**delta-rule state router** — a DeltaNet-style matrix state updated by the delta rule.
-It is **not** Mamba and not a selective SSM; there is no S6 mechanism, and the
-`mamba_ssm` package is not installed in the experimental environment. We note this
-explicitly because linear-attention state variants are easily conflated in description.
-The delta-rule router is not part of the final architecture (§7.2 explains why); the
+substrate: a **delta-rule state router**, i.e. a DeltaNet-style matrix state updated by
+the delta rule. It is not part of the final architecture — §7.2 reports why — and the
 shipped design is constant KV slots plus retrieval.
+
+(Terminology note: this component is *not* Mamba and not a selective SSM. There is no S6
+mechanism, and `mamba_ssm` is not installed in the experimental environment. We state
+this because linear-attention state variants are frequently conflated under that name.)
 
 ---
 
@@ -239,15 +241,27 @@ concatenated conversation sampled at depths 5/30/80/130/199.
 
 ### 5.1 Depth scaling
 
-| Condition | TTFT @ depth 200 | VRAM | KV tokens | log-log slope |
+| Condition | TTFT @ depth 200 (ms) ^a | Peak VRAM (GiB) | KV tokens in context | log-log slope, TTFT vs utterance length ^b |
 |---|---|---|---|---|
-| Full prefix, no cache | 2511 ms | 19.44 GiB | 17,294 | — |
-| Full prefix + prefix cache | 78.1 ms | 19.43 GiB | 17,294 | **+0.084** |
-| **Constant slots (B0)** | **47.6 ms** | **15.40 GiB** | **172** | **−0.005** |
-| **Constant slots + retrieval k=5** | **75.6 ms** | 17.99 GiB | 156–273 | saturated **−0.011 ms/turn** |
+| Full prefix, no cache | 2511 | 19.44 | 17,294 | — ^c |
+| Full prefix + prefix cache | 78.1 | 19.43 | 17,294 | **+0.084** |
+| **Constant slots** | **47.6** | **15.40** | **172** | **−0.005** |
+| **Constant slots + retrieval, k=5** | **75.6** | 17.99 | 156–273 | — ^d |
+
+^a Streaming protocol (§5.2): elapsed time from the user finishing their utterance to
+the first output token, at conversation depth 200.
+^b Slope against **utterance length** within the streaming protocol — the quantity the
+streaming budget depends on. The slope against **conversation depth**, which is the
+invariance claim of this paper, is **+0.028** for prefix cache and **−0.041** for
+constant slots (Figure 1a, depth-sweep protocol). The two protocols answer different
+questions; their slopes are not comparable with each other.
+^c Not reported: this arm re-prefills the whole history every turn, so its cost is
+dominated by depth rather than by utterance length.
+^d The retrieval arm is characterised by a saturated-region slope of **−0.011 ms/turn**
+against depth (§5.2) rather than by a log-log fit.
 
 The constant-slot arm's TTFT is flat to measurement noise across the whole range
-(45.1–57.0 ms over depths 13–199). Memory is likewise flat at 15.40 GiB, against a
+(45.1–57.0 ms over depths 13–199). Peak VRAM is likewise flat at 15.40 GiB, against a
 linear climb to 19.43 GiB for the baseline.
 
 With retrieval enabled, the partial-protocol series across depths 5/30/80/130/199 is
@@ -297,16 +311,26 @@ Held-out test set: 243 synthetic conversations, 1290 probes (mid 736 / profile 3
 update 172), **read exactly once**. Paired differences are bootstrap CIs resampled over
 conversations, 10,000 draws.
 
-| Condition | mid | profile | update | mid − C0 (paired) |
+| Condition ^d | mid acc. ^a | profile acc. ^a | update acc. ^a | Δ mid vs full prefix ^b |
 |---|---|---|---|---|
-| B0 — constant slots | 0.254 | **0.775** | 0.081 | −18.61 pp [−23.77, −13.59] |
-| C0 — full prefix *(baseline)* | 0.440 | 0.736 | 0.337 | — |
-| RgoldC — oracle retrieval | 0.519 | 0.775 | 0.314 | +7.88 pp [+2.75, +12.88] |
-| **Rtxt k=5 — proposed** | **0.454** | 0.723 | 0.302 | **+1.36 pp [−1.48, +4.14]** |
+| Constant slots, no retrieval | 0.254 | **0.775** | 0.081 | −18.61 pp [−23.77, −13.59] |
+| Full prefix *(baseline)* | 0.440 | 0.736 | 0.337 | — |
+| Oracle retrieval *(upper bound)* ^c | 0.519 | 0.775 | 0.314 | +7.88 pp [+2.75, +12.88] |
+| **Constant slots + retrieval, k=5 *(proposed)*** | **0.454** | 0.723 | 0.302 | **+1.36 pp [−1.48, +4.14]** |
+
+^a Probe accuracy: fraction of held-out probe questions answered correctly, scored by a
+frozen rule-based scorer (§4). This is not retrieval recall; recall is reported only in
+§7.3.
+^b Paired difference against the full-prefix baseline on the same probes, 95% bootstrap
+CI resampled over conversations (10,000 draws).
+^c Oracle retrieval inserts the turn that actually contains the answer. It is an upper
+bound on what any retriever could deliver, not a deployable condition.
+^d All conditions share one backbone, one decoding setting and one held-out set, read
+exactly once.
 
 **We report this table in the abstract rather than an appendix.** Read plainly:
 
-- **Static profile recall is the one place constant slots beat full prefix**: 0.775 vs
+- **Static profile accuracy is the one place constant slots beat full prefix**: 0.775 vs
   0.736, and — measured across depth tertiles — 0.75/0.73/0.71 against the baseline's
   0.68/0.55/0.52. Full prefix *dilutes* attention over persistent facts as history
   grows; a fixed slot does not. This is a real, mechanism-level win.
@@ -339,7 +363,7 @@ it does not survive — see §7.3.1.
 **Figure 3 — The quantified memory cost.** (a) Probe accuracy by fact type. Constant
 slots recall persistent profile facts **better** than a full prefix (0.775 vs 0.736);
 retrieval recovers mid-conversation detail (0.454 vs 0.440) but costs some profile
-accuracy (0.723). Update-type facts remain the weakest axis. (b) Profile recall against
+accuracy (0.723). Update-type facts remain the weakest axis. (b) Profile accuracy against
 how long ago the fact was stated: the full prefix decays as it grows, constant slots
 do not.
 
@@ -499,13 +523,14 @@ TTFT. Run all retrieval on the partial protocol.
    readout (§7.3). The approach as described does not close mid-conversation recall to
    full-prefix parity, and no configuration we tested does.
 7. **We have not identified what the interference actually is.** §7.3.1 rules out
-   inserted token volume, and §7.5 rules out the two cheap presentation fixes (score
-   thresholding and wrapper formatting), but a positive account of why inserted turns
+   inserted token volume, and the rejected-components list (§7.5) rules out the two
+   cheap presentation fixes — rerank-score thresholding and wrapper formatting — but a
+   positive account of why inserted turns
    degrade constant-slot profile readout — and a repair for it — remains open. One
    secondary observation points at temporal structure: summarisation appeared to cost
-   update-type recall in selection (−15.4/−16.9 pp) but the effect did not reproduce on
+   update-type accuracy in selection (−15.4/−16.9 pp) but the effect did not reproduce on
    held-out data (−7.39 pp, CI upper bound exactly 0.00), so whether flattening turn
-   order harms update recall is undecided at our sample size. If it holds, any
+   order harms update-type accuracy is undecided at our sample size. If it holds, any
    compression or memory write would need to preserve turn-order anchors.
 
 ---

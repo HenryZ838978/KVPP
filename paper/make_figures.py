@@ -190,7 +190,7 @@ def fig3():
            color=KV, lw=2.4, ms=5, label="KVPP (constant slots)")
     b.plot(xs, [dacc(cd["full prefix"], "profile", d) for d in bucket], "o-",
            color=PX, lw=2.4, ms=5, label="full prefix")
-    b.set_xlabel("turns since the fact was stated"); b.set_ylabel("profile recall")
+    b.set_xlabel("turns since the fact was stated"); b.set_ylabel("profile probe accuracy")
     b.set_ylim(.5, .88)
     b.set_title("(b) Early facts do not decay under KVPP")
     b.annotate("full prefix dilutes attention\nas the prefix grows", (50, .603),
