@@ -27,6 +27,10 @@ curl -sS -X POST -H "Authorization: Bearer $ZENODO_TOKEN" \
 
 **不可逆**：DOI 永久生效、文件不可改（只能出新版本）。自动化 run 一律不执行此步。
 
+> 2026-12-08 05:5x 复核：本机到 `zenodo.org:443` **连不通**（curl exit 7，DNS/网络层，
+> 非 403 限流）。草稿状态未能实查，以 2026-12-07 的 `unsubmitted` 为准。
+> publish 前请先确认网络恢复（`curl -I https://zenodo.org` 返回 200）。
+
 ## publish 前 Henry 应先看一眼的事（2026-12-08 新增）
 
 R5（摘要压缩单臂，2026-12-08 00:55 验收通过）**定量证伪了 R4 的「干扰 ∝ 插入量」机制归因**：
