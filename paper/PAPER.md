@@ -33,11 +33,13 @@ than full prefix (0.775 vs 0.736) and does not decay with depth, but mid-convers
 detail recall is **0.454 vs 0.440** — a paired difference of only **+1.36 pp,
 95% CI [−1.48, +4.14]** — and our pre-registered profile guardrail **fails**
 (−1.31 pp against the primary baseline; −5.24 pp, CI [−9.60, −1.08], against the
-constant-slot baseline, a statistically significant regression). Four pre-registered
+constant-slot baseline, a statistically significant regression). Five pre-registered
 rounds also establish a negative result that bounds the approach: with retrieval recall
 driven to **1.000**, accuracy remains **0.462**, with **192 of 357** probes answered
-incorrectly *while the gold turn was already in context*. The residual gap is in
-readout and distractor robustness, not retrieval coverage. The contribution is
+incorrectly *while the gold turn was already in context*. Compressing the inserted
+context **4.8×** does not reduce the profile interference at all, so the interference
+is driven by relevance and noise content rather than token volume. The residual gap is
+in readout and distractor robustness, not retrieval coverage. The contribution is
 therefore latency invariance **at an acceptable, quantified memory cost** — not parity
 with full prefix on memory.
 
@@ -295,10 +297,11 @@ conversations, 10,000 draws.
   **switching the denominator converted a significant profile regression into a
   non-significant one.** The underlying degradation did not change.
 
-The mechanism behind that failure is interference proportional to inserted volume:
+The ordering of that failure suggested interference proportional to inserted volume:
 inserting **1** gold turn leaves profile exactly at the constant-slot level (0.7749);
 inserting **5** retrieved turns costs −1.31 pp; inserting **5 mismatched** turns costs
-−13.35 pp. Insertion per se is not harmful — volume and relevance are.
+−13.35 pp. Insertion per se is not harmful. We tested the volume reading directly and
+it does not survive — see §7.3.1.
 
 ---
 
@@ -350,6 +353,46 @@ effect and should not be read causally.)*
 **This is the structural ceiling of the constant-slots-plus-retrieval design.** The
 remaining work is readout and distractor robustness, not retrieval.
 
+### 7.3.1 Interference is not driven by inserted volume
+
+§6 reported a monotone ordering — 1 gold turn costs nothing, 5 retrieved turns cost
+−1.31 pp, 5 mismatched turns cost −13.35 pp — which invites the reading that
+interference scales with the number of inserted tokens. We tested that reading
+directly and it does not hold.
+
+We compressed the same k=5 retrieved turns into a short summary with the frozen
+backbone, reducing inserted context from **367 to 76 tokens** (compression ratio
+0.207, a **4.8×** reduction) while keeping the retrieval chain, the insertion position,
+and every other component fixed. If volume drove interference, profile should have
+returned toward the 1-gold-turn level, where degradation was zero.
+
+It did not move. On the held-out set, profile was **−13.3 pp against the constant-slot
+baseline (CI upper bound −9.0)** and **−5.5 pp against full prefix (significant)** —
+and **−3.4 pp against the uncompressed 5-turn condition (CI crosses zero)**, i.e. no
+improvement whatever. The primary guardrail failed on **all six** prompt variants in
+selection (−11.6 to −18.7 pp). Meanwhile mid and update retained their large gains
+(+26.2 pp and +13.1 pp over the constant-slot baseline, both significant), so the
+summaries did carry the facts — they simply did not stop the profile interference.
+
+Two findings fall out of this. First, **interference is driven by the relevance and
+noise content of what is inserted, not by its token count**; the monotone ordering in
+§6 is confounded with relevance, since mismatched turns are both more numerous and
+wholly irrelevant. Second, one mechanism in the summariser was isolated and repaired:
+abstractive phrasing cost an additional −7.1 pp relative to uncompressed insertion,
+and two independent fixes — constrained wording and verbatim extraction — removed that
+penalty **equally**, which is what one expects when a single mechanism is responsible.
+Neither rescued the primary guardrail.
+
+Generative compression is also **latency-infeasible** in this setting, independent of
+its accuracy: **97.4%** of its cost is token-by-token decoding (median **1615 ms**; an
+80-token summary approaches 3.3 s). The tail window itself stays fast (46–48 ms across
+five depth bands), but compression consumes **2.4–5.5×** the speaking-window budget and
+the tail window leaves only 2.4 ms of headroom. Moving it to the inter-turn write path
+would require a query-independent summary, which is the structured-write variant already
+rejected in §7.5. The general lesson for this pipeline: **any component that generates
+token-by-token cannot enter the real-time path.** An extraction-based compressor that
+preserves temporal anchors remains untested and is the only latency-viable route.
+
 ### 7.4 Why we do not trust teacher-forced KL or an LLM judge
 
 A teacher-forced KL recovery rate of 60.30% looked like a pass until a guardrail
@@ -371,6 +414,10 @@ treat judges as inconclusive.
   baseline to three decimals, no change in profile or update. Its premise — that
   embedding recall was the bottleneck — was already falsified by the ceiling arm.
 - **Combination of the two:** cancelled with its components.
+- **Generative summary compression of retrieved turns:** rejected on the primary
+  guardrail across six prompt variants and confirmed on held-out data, and
+  latency-infeasible besides (§7.3.1). It is reported here because its negative result
+  falsifies the volume reading of interference, not merely because it failed.
 
 ### 7.6 Deployment recommendation
 
@@ -406,6 +453,15 @@ TTFT. Run all retrieval on the partial protocol.
 6. **Retrieval yields no net gain on implicit probes**, and the residual gap is in
    readout (§7.3). The approach as described does not close mid-conversation recall to
    full-prefix parity, and no configuration we tested does.
+7. **We have not identified what the interference actually is.** §7.3.1 rules out
+   inserted token volume, and §7.5 rules out the two cheap presentation fixes (score
+   thresholding and wrapper formatting), but a positive account of why inserted turns
+   degrade constant-slot profile readout — and a repair for it — remains open. One
+   secondary observation points at temporal structure: summarisation appeared to cost
+   update-type recall in selection (−15.4/−16.9 pp) but the effect did not reproduce on
+   held-out data (−7.39 pp, CI upper bound exactly 0.00), so whether flattening turn
+   order harms update recall is undecided at our sample size. If it holds, any
+   compression or memory write would need to preserve turn-order anchors.
 
 ---
 
@@ -428,7 +484,7 @@ readout under distraction — not more context.
 
 ## Reproducibility
 
-Four rounds, each with a pre-registered protocol frozen before any test-set read
+Five rounds, each with a pre-registered protocol frozen before any test-set read
 (`GOAL_*.md` → `PREREG_*.md` → `REPORT_*.md`), with per-round code, frozen data splits
 and md5s, and result JSON. Every figure in this paper resolves to a committed JSON file.
 Held-out test sets were read exactly once per round. An interactive replay of the
