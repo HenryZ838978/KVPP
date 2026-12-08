@@ -27,7 +27,7 @@ curl -sS -X POST -H "Authorization: Bearer $ZENODO_TOKEN" \
 
 **不可逆**：DOI 永久生效、文件不可改（只能出新版本）。自动化 run 一律不执行此步。
 
-> 2026-12-08 05:5x 复核：本机到 `zenodo.org:443` **连不通**（curl exit 7，DNS/网络层，
+> 2026-12-08 05:5x 与 12:0x 两次复核：本机到 `zenodo.org:443` **仍连不通**（curl exit 7，DNS/网络层，
 > 非 403 限流）。草稿状态未能实查，以 2026-12-07 的 `unsubmitted` 为准。
 > publish 前请先确认网络恢复（`curl -I https://zenodo.org` 返回 200）。
 
