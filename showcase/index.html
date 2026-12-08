@@ -11,544 +11,371 @@
   --accent:#4df; --warn:#fd8; --bad:#f84; --good:#4d8; --line:#1a1a2e;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+body{background:var(--bg);color:var(--fg);font-family:'Instrument Sans',system-ui,sans-serif}
 .mono{font-family:'JetBrains Mono',monospace}
 
-/* ---------- 标题 ---------- */
-header{padding:22px 28px 16px;border-bottom:1px solid var(--line)}
-h1{font-size:23px;font-weight:700;line-height:1.35;letter-spacing:-0.2px}
+header{padding:18px 26px 13px;border-bottom:1px solid var(--line)}
+h1{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-0.2px}
 h1 em{font-style:normal;color:var(--accent)}
-.sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.5px}
-.replay-badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);
+.sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:7px;letter-spacing:.5px}
+.badge{display:inline-block;border:1px solid var(--warn);color:var(--warn);
   font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 7px;border-radius:3px;margin-left:8px;letter-spacing:.5px}
 
-/* ---------- 主栅格 ---------- */
-.wrap{display:grid;grid-template-columns:1fr 268px;gap:0;align-items:start}
+.wrap{display:grid;grid-template-columns:1fr 300px}
 .main{min-width:0;border-right:1px solid var(--line)}
-aside{padding:16px 18px 40px;position:sticky;top:0}
+aside{padding:14px 16px 32px}
 
-/* ---------- 架构图 ---------- */
-#arch{width:100%;height:290px;display:block;background:
-  radial-gradient(ellipse at 30% 40%, #0d1024 0%, #060610 70%)}
-.arch-wrap{position:relative;border-bottom:1px solid var(--line)}
-.arch-cap{position:absolute;bottom:7px;left:14px;right:14px;display:flex;justify-content:space-between;
-  font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);pointer-events:none}
+/* 上：KV 对比 */
+.kv{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.kvcol{padding:12px 16px 14px}
+.kvcol+.kvcol{border-left:1px solid var(--line)}
+.kvhd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3px}
+.kvname{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:1px}
+.left .kvname{color:var(--bad)} .right .kvname{color:var(--accent)}
+.kvunit{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim)}
+.kvsub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);margin-bottom:8px;height:13px}
+canvas.grid{width:100%;height:124px;display:block}
+.kvfoot{display:flex;align-items:baseline;gap:7px;margin-top:7px}
+.kvnum{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700}
+.left .kvnum{color:var(--bad)} .right .kvnum{color:var(--accent)}
 
-/* ---------- 对话双栏 ---------- */
+/* 下：对话 */
 .chats{display:grid;grid-template-columns:1fr 1fr}
-.chat{padding:14px 16px 20px;min-height:330px}
+.chat{padding:12px 16px 20px;min-height:300px;max-height:330px;overflow:hidden;position:relative}
 .chat+.chat{border-left:1px solid var(--line)}
-.chat-hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-.chat-name{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:1.2px}
-.chat-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);margin-bottom:12px}
+.chat-hd{display:flex;align-items:baseline;justify-content:space-between}
+.chat-name{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:1px}
 .left .chat-name{color:var(--bad)} .right .chat-name{color:var(--accent)}
-.ttft-big{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700}
-.left .ttft-big{color:var(--bad)} .right .ttft-big{color:var(--accent)}
-.ttft-big small{font-size:10px;font-weight:400;color:var(--muted)}
+.chat-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);margin:3px 0 10px}
+.ttft{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700}
+.left .ttft{color:var(--bad)} .right .ttft{color:var(--accent)}
+.ttft small{font-size:10px;font-weight:400;color:var(--dim);margin-left:3px}
+.feed{display:flex;flex-direction:column;justify-content:flex-end;min-height:230px}
+.msg{margin-bottom:8px;font-size:13px;line-height:1.5;opacity:0;animation:in .22s ease forwards}
+@keyframes in{to{opacity:1}}
+.msg .who{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1px;display:block;margin-bottom:3px}
+.msg.u .body{background:#10101f;border:1px solid var(--line);padding:6px 10px;border-radius:3px;color:#9aa0a6}
+.msg.a .body{padding:6px 10px;border-radius:3px;border:1px solid transparent}
+.left .msg.a .body{background:#1a0f0a;border-color:#3a2015}
+.right .msg.a .body{background:#07151c;border-color:#123}
+.wait{display:flex;align-items:center;gap:8px;margin:4px 0 8px;height:14px}
+.waitbar{height:3px;border-radius:2px;flex:1;max-width:300px;background:#15151f;overflow:hidden}
+.waitfill{height:100%;width:0}
+.left .waitfill{background:linear-gradient(90deg,#f84,#fb6)}
+.right .waitfill{background:linear-gradient(90deg,#4df,#6fd)}
+.waittxt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);min-width:56px}
 
-.bubble{border-radius:9px;padding:8px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.5;max-width:94%}
-.bubble.u{background:#15182b;color:#aab;margin-left:auto;border-bottom-right-radius:2px}
-.bubble.a{background:#0e1020;border:1px solid var(--line);border-bottom-left-radius:2px}
-.left .bubble.a{border-color:#2a1818} .right .bubble.a{border-color:#132430}
-
-.waitrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.waitbar{height:5px;border-radius:3px;background:#1b1b2c;flex:1;overflow:hidden;position:relative}
-.waitbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;transition:width .08s linear}
-.left .waitbar i{background:linear-gradient(90deg,#733,#f84)}
-.right .waitbar i{background:linear-gradient(90deg,#255,#4df)}
-.waitlabel{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);min-width:66px;text-align:right}
-
-.listening{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--good);
-  display:flex;align-items:center;gap:6px;margin-bottom:8px;opacity:0;transition:opacity .2s}
-.listening.on{opacity:1}
-.listening .dots i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--good);margin-right:2px;opacity:.3}
-.listening .dots i.lit{opacity:1}
-
-/* ---------- 侧边栏仪表 ---------- */
-.gauge{margin-bottom:17px}
-.g-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);
-  letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
-.g-pair{display:flex;justify-content:space-between;align-items:baseline;font-family:'JetBrains Mono',monospace;font-size:11px}
-.g-pair .l{color:var(--bad)} .g-pair .r{color:var(--accent)}
-.g-pair b{font-size:14px}
-.track{height:6px;background:#141427;border-radius:3px;margin:5px 0 3px;position:relative;overflow:hidden}
-.track i{position:absolute;top:0;bottom:0;left:0;border-radius:3px;transition:width .1s linear}
-.track i.l{background:var(--bad);opacity:.85} .track i.r{background:var(--accent)}
-.track.stack{height:13px}
-.track.stack i.l{bottom:7px} .track.stack i.r{top:7px}
-.oomline{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--warn)}
-.oomtag{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--warn)}
-#ttftTrend{width:100%;height:62px;display:block;margin:7px 0 4px}
-.turnbig{font-family:'JetBrains Mono',monospace;font-size:31px;font-weight:700;color:var(--fg);line-height:1}
-.turnbig span{font-size:11px;color:var(--muted);font-weight:400}
-
-.ctrl{display:flex;gap:6px;margin:4px 0 18px}
-button{font-family:'JetBrains Mono',monospace;font-size:10.5px;background:#12121f;color:var(--fg);
-  border:1px solid var(--line);border-radius:4px;padding:6px 10px;cursor:pointer;letter-spacing:.4px}
-button:hover{border-color:var(--accent);color:var(--accent)}
-button.on{background:#13263050;border-color:var(--accent);color:var(--accent)}
-select{font-family:'JetBrains Mono',monospace;font-size:10.5px;background:#12121f;color:var(--fg);
-  border:1px solid var(--line);border-radius:4px;padding:6px 8px;width:100%;margin-bottom:16px}
-
-/* ---------- 下方：诚实边界 + 读数 ---------- */
-.below{padding:22px 28px 60px;border-top:1px solid var(--line);display:grid;
-  grid-template-columns:1fr 1fr;gap:28px;max-width:1500px}
-h2{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--muted);
-  text-transform:uppercase;margin-bottom:11px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px}
-th,td{text-align:right;padding:5px 7px;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--muted);font-weight:400;font-size:10px}
-td.hl{color:var(--accent);font-weight:700} td.bad{color:var(--bad)}
-.note{font-size:12px;line-height:1.65;color:#99a}
-.note li{margin-bottom:7px;list-style:none;padding-left:14px;position:relative}
-.note li:before{content:"—";position:absolute;left:0;color:var(--dim)}
-.note b{color:var(--fg)} .note code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--warn)}
-footer{padding:16px 28px 50px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;
-  font-size:10px;color:var(--dim);line-height:1.8}
-@media(max-width:1100px){.wrap{grid-template-columns:1fr}.main{border-right:none}
-  aside{position:static;border-top:1px solid var(--line)}.below{grid-template-columns:1fr}}
+/* 侧栏图表 */
+.gtitle{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:1.4px;
+  text-transform:uppercase;margin:0 0 7px;display:flex;justify-content:space-between}
+.gtitle b{font-weight:400;color:var(--muted)}
+.chart{margin-bottom:16px}
+canvas.plot{width:100%;height:112px;display:block;background:#08080f;border:1px solid var(--line);border-radius:3px}
+.lg{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--dim);margin-top:4px;display:flex;gap:12px}
+.lg i{font-style:normal;display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
+.turnline{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.turnbig{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;line-height:1}
+.ctl{display:flex;gap:7px;margin:4px 0 16px}
+.ctl button{flex:1;background:none;border:1px solid var(--line);color:var(--muted);
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:6px 0;border-radius:3px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent);color:var(--accent)}
+.foot{border-top:1px solid var(--line);padding:12px 26px 24px;font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--dim);line-height:1.75}
+.foot b{color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>LLM 能不能像真人一样 —— 无论聊多少轮、prefix-prefill 有多大，<em>反应时间几乎不变</em>？</h1>
-  <div class="sub">
-    KVPP — Constant KV Slots replace Prefix Prefill · 说话期异步检索 · 单张 RTX 4090 · Qwen3-8B
-    <span class="replay-badge" id="badge">实测数据回放 · 非浏览器内实时推理</span>
-  </div>
+  <h1>LLM 能不能像真人一样 —— 无论聊多少轮、prefix-prefill 有多大，<em>反应时间几乎不变？</em><span class="badge">实测数据回放</span></h1>
+  <div class="sub">KVPP — Constant KV Slots replace Prefix Prefill · 单张 RTX 4090 · Qwen3-8B (no-thinking) · 对照：完整前缀 + prefix cache</div>
 </header>
 
 <div class="wrap">
-  <div class="main">
+<div class="main">
 
-    <div class="arch-wrap">
-      <canvas id="arch"></canvas>
-      <div class="arch-cap">
-        <span>左：完整前缀 —— KV 块随轮数不断堆高</span>
-        <span>右：KVPP —— 槽的数量恒定（M=64，KV 156–273 token）</span>
-      </div>
+  <div class="kv">
+    <div class="kvcol left">
+      <div class="kvhd"><span class="kvname">PREFIX CACHE</span><span class="kvunit">完整前缀，已开 prefix cache</span></div>
+      <div class="kvsub" id="lkvsub">历史只增不减</div>
+      <canvas class="grid" id="lgrid"></canvas>
+      <div class="kvfoot"><span class="kvnum" id="lkv">0</span><span class="kvunit">KV token · 随轮数线性增长</span></div>
     </div>
-
-    <div class="chats">
-      <div class="chat left" id="chatL">
-        <div class="chat-hd">
-          <span class="chat-name">传统方案</span>
-          <span class="ttft-big" id="ttftL">—<small> ms</small></span>
-        </div>
-        <div class="chat-sub" id="subL">完整前缀 + prefix cache</div>
-        <div class="chat-sub" id="hintL" style="color:#6a5a44;margin-top:-8px"></div>
-        <div class="listening" id="lisL"><span>…</span></div>
-        <div id="logL"></div>
-      </div>
-      <div class="chat right" id="chatR">
-        <div class="chat-hd">
-          <span class="chat-name">KVPP</span>
-          <span class="ttft-big" id="ttftR">—<small> ms</small></span>
-        </div>
-        <div class="chat-sub" id="subR">常数 KV 槽 + 检索 k=5（partial，说话期完成）</div>
-        <div class="listening" id="lisR">
-          <span class="dots"><i></i><i></i><i></i><i></i></span>
-          <span id="lisTxt">边听边算 · ASR 块内前向 —— ms</span>
-        </div>
-        <div id="logR"></div>
-      </div>
+    <div class="kvcol right">
+      <div class="kvhd"><span class="kvname">KVPP</span><span class="kvunit">M=64 常数槽 + 短窗</span></div>
+      <div class="kvsub" id="rkvsub">槽数不变，变的是内容</div>
+      <canvas class="grid" id="rgrid"></canvas>
+      <div class="kvfoot"><span class="kvnum" id="rkv">0</span><span class="kvunit">KV token · 构造性常数 156–273</span></div>
     </div>
-
   </div>
 
-  <aside>
-    <div class="g-label">播放控制</div>
-    <div class="ctrl">
-      <button id="btnPlay" class="on">⏸ 暂停</button>
-      <button id="btnReset">↺ 重放</button>
+  <div class="chats">
+    <div class="chat left">
+      <div class="chat-hd"><span class="chat-name">PREFIX CACHE</span><span class="ttft" id="lttft">—</span></div>
+      <div class="chat-sub">说完后才开始算 —— 等待随轮数变长</div>
+      <div class="feed" id="lchat"></div>
     </div>
-    <select id="selLeft">
-      <option value="c0c">左侧基线：完整前缀 + prefix cache（78.1ms @ d200）</option>
-      <option value="c0f">左侧基线：完整前缀 无 cache（2511ms @ d200）</option>
-    </select>
-
-    <div class="gauge">
-      <div class="g-label">TTFT · 说完后首 token</div>
-      <div class="g-pair"><span class="l">传统 <b id="vTtftL">—</b> ms</span><span class="r"><b id="vTtftR">—</b> ms 本方案</span></div>
-      <div class="track stack"><i class="l" id="bTtftL"></i><i class="r" id="bTtftR"></i></div>
-      <canvas id="ttftTrend" width="236" height="62"></canvas>
-      <div class="oomtag" id="ttftScale">满量程 — ms</div>
-      <div class="oomtag" style="color:var(--dim);margin-top:3px;line-height:1.5">
-        主张是<b style="color:var(--muted)">斜率</b>不是单点：浅深度处两条线会交错，
-        实测点 ±5ms 抖动属正常；看曲线形状。</div>
+    <div class="chat right">
+      <div class="chat-hd"><span class="chat-name">KVPP</span><span class="ttft" id="rttft">—</span></div>
+      <div class="chat-sub">上下文恒定 —— 等待不随轮数变化</div>
+      <div class="feed" id="rchat"></div>
     </div>
-
-    <div class="gauge">
-      <div class="g-label">显存 · GiB</div>
-      <div class="g-pair"><span class="l">传统 <b id="vMemL">—</b></span><span class="r"><b id="vMemR">—</b> 本方案</span></div>
-      <div class="track stack"><i class="l" id="bMemL"></i><i class="r" id="bMemR"></i><span class="oomline" id="oomMark"></span></div>
-      <div class="oomtag">实测最高占用线 19.43 GiB（完整前缀 @ 深度 200）</div>
-    </div>
-
-    <div class="gauge">
-      <div class="g-label">KV tokens · 最能说明问题的一个数</div>
-      <div class="g-pair"><span class="l">传统 <b id="vKvL">—</b></span><span class="r"><b id="vKvR">—</b> 本方案</span></div>
-      <div class="track stack"><i class="l" id="bKvL"></i><i class="r" id="bKvR"></i></div>
-      <div class="oomtag" id="kvNote">构造性常数 vs 线性增长</div>
-    </div>
-
-    <div class="gauge">
-      <div class="g-label">当前深度</div>
-      <div class="turnbig"><span id="vTurn">—</span><span> / 199 轮</span></div>
-    </div>
-
-    <div class="gauge">
-      <div class="g-label">ASR 块预算 200ms</div>
-      <div class="g-pair"><span class="l">传统 <b id="vBlkL">—</b> ms</span><span class="r"><b id="vBlkR">—</b> ms 本方案</span></div>
-      <div class="track stack"><i class="l" id="bBlkL"></i><i class="r" id="bBlkR"></i></div>
-      <div class="oomtag">流式预算被历史吃掉：d30 44.4 → d200 73.3ms（传统）</div>
-    </div>
-  </aside>
-</div>
-
-<div class="below">
-  <div>
-    <h2>实测读数 · 深度 200</h2>
-    <table id="tblLat">
-      <thead><tr><th>条件</th><th>首 token</th><th>显存</th><th>KV token</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <p class="note" style="margin-top:12px">
-      <li>本方案 TTFT 对深度的 log-log 斜率 <b>−0.005 ≈ 0</b>；prefix cache 为 <b>+0.084</b>。</li>
-      <li>加上检索后（k=5，partial 协议）饱和段斜率 <b>−0.011 ms/轮</b>，深度 200 为 <b>75.6ms</b>，仍低于同次实测的 prefix cache 参照 77.1ms。</li>
-      <li>检索若放在说完之后的关键路径上则是 <code>269.1ms</code> —— 必卡。partial 协议（说话期用 partial-ASR 文本提前检索）是时延主张成立的前提。</li>
-      <li>写入侧建索引 <b>4.4ms/轮</b>，藏进 TTS 的 15.75s 播放里，余量约 3600 倍。</li>
-    </p>
-  </div>
-
-  <div>
-    <h2>诚实边界 · 必须读</h2>
-    <p class="note">
-      <li>页面上所有数字都是<b>已冻结 json 的实测回放</b>，不是在浏览器里跑真模型。来源见页脚。</li>
-      <li><b>时延主张成立。记忆主张只成立一半</b>：静态 profile 上常数槽<b>比完整前缀更强</b>（0.775 vs 0.736，且全深度不衰减）；但<b>中途说过的细节仍差一点</b>。</li>
-      <li>本方案（Rtxt k5）mid <b>0.454</b> vs 完整前缀 0.440 —— 配对差只有 <b>+1.36pp，CI[−1.48,+4.14]</b>，擦线过，且增益全部来自 direct 侧（隐式问是 31 正/31 负的等量换手，净增益 0）。</li>
-      <li>profile 护栏 <b>FAIL</b>：C0 口径 −1.31pp；换成 B0 口径是 <b>−5.24pp，CI[−9.60,−1.08]</b>，统计上显著破线。<b>口径从 B0 改成 C0，把一个显著的退化变成了不显著的退化</b> —— 这件事写在这里，不藏在附录。</li>
-      <li>把检索做到满分也不解决问题：ceil 臂 recall@50 = <b>1.000</b>（gold 全在上下文内）时答对率仍只 <b>0.462</b>，<b>192/357 在内答错</b>。剩余缺口在<b>读出与干扰鲁棒性</b>，不在检索覆盖。</li>
-      <li>单底座 <b>Qwen3-8B，未跨底座复现</b>；对话数据为合成数据，非真实用户。</li>
-    </p>
-    <h2 style="margin-top:20px">记忆读数 · test_r4（1290 探针，只读一次）</h2>
-    <table id="tblMem">
-      <thead><tr><th>条件</th><th>mid</th><th>profile</th><th>update</th></tr></thead>
-      <tbody></tbody>
-    </table>
   </div>
 </div>
 
-<footer>
-  数据来源（全部已冻结，可回链）：<br>
-  · <b>r2/results/r_p3_stream_b0.json</b> — B0 常数槽深度扫档 + c0_cache / c0_full 参照（no_grad 口径）<br>
-  · <b>r4/results/r_p4_r4_k5.json</b> — k=5 主推臂 partial / critpath + 同次 c0cache 参照（no_grad 口径）<br>
-  · <b>r3/results/r_p3_r3.json</b> — R3 检索时延（无 no_grad，含 autograd 建图开销约 25%，不与上两者直接互比）<br>
-  · <b>r4/results/r_v1_{B0,C0,RgoldC,Rtxt}_tr4*.json</b> — H4 记忆读数<br>
-  报告：REPORT_R4.md · 预注册：PREREG_R4.md · 开发日志：DEVLOG.md
-</footer>
+<aside>
+  <div class="turnline">
+    <span class="turnbig" id="turn">1</span>
+    <span class="kvunit">第 N 轮 / 200</span>
+  </div>
+  <div class="ctl">
+    <button id="btnPlay">⏸ 暂停</button>
+    <button id="btnReplay">↻ 重放</button>
+  </div>
+
+  <div class="chart">
+    <div class="gtitle"><span>① 首 token 时延</span><b>ms</b></div>
+    <canvas class="plot" id="c1"></canvas>
+    <div class="lg"><span><i style="background:#f84"></i>prefix cache</span><span><i style="background:#4df"></i>KVPP</span></div>
+  </div>
+
+  <div class="chart">
+    <div class="gtitle"><span>② 显存占用</span><b>GiB</b></div>
+    <canvas class="plot" id="c2"></canvas>
+    <div class="lg"><span><i style="background:#f84"></i>prefix cache</span><span><i style="background:#4df"></i>KVPP</span><span><i style="background:#fd8"></i>24G 卡上限</span></div>
+  </div>
+
+  <div class="chart">
+    <div class="gtitle"><span>③ 事实召回（按深度）</span><b>profile / mid</b></div>
+    <canvas class="plot" id="c3"></canvas>
+    <div class="lg"><span><i style="background:#4df"></i>KVPP</span><span><i style="background:#f84"></i>完整前缀</span></div>
+    <div class="lg" style="margin-top:3px;color:#556">实线 profile（最初说的）· 虚线 mid（中途说的）</div>
+  </div>
+</aside>
+</div>
+
+<div class="foot">
+  <b>口径：</b><b>实测数据回放</b>，不是浏览器里跑模型。数字取自已冻结的结果 JSON（r2/r4 results），轮次间按实测点线性插值；等待条按真实比例放大便于肉眼比较。左栏为<b>已开启 prefix cache 的完整前缀</b>（即当前通行做法），右栏为 KVPP 常数槽。<br>
+  <b>诚实边界：</b>③ 如实显示 —— KVPP 的 profile（最初说的事实）<b>全深度不衰减且高于完整前缀</b>，而 <b>mid（中途说的细节）低于完整前缀</b>；一条预注册 profile 护栏 FAIL。单底座 Qwen3-8B，未跨底座复现；对话为合成数据。
+</div>
 
 <script src="data.js"></script>
 <script>
-const S = window.KVPP;
+const S = window.KVPP, R2 = S.r2.rows, CD = S.clsDepth;
+const $ = id => document.getElementById(id);
+const DPR = () => devicePixelRatio || 1;
 
-/* ================= 读数插值（只在实测点之间线性插值，端点不外推） ================= */
-function lerpAt(pts, x){           // pts: [{x, ...vals}] 按 x 升序
-  if (x <= pts[0].x) return pts[0];
-  if (x >= pts[pts.length-1].x) return pts[pts.length-1];
-  for (let i=0;i<pts.length-1;i++){
-    const a=pts[i], b=pts[i+1];
-    if (x>=a.x && x<=b.x){
-      const t=(b.x===a.x)?0:(x-a.x)/(b.x-a.x), o={x};
-      for (const k in a) if (k!=='x') o[k]=a[k]+(b[k]-a[k])*t;
-      return o;
+/* ---- 插值（全部按实测点）---- */
+function mk(rows, get){
+  const pts = rows.map(r=>[r.turn, get(r)]).sort((a,b)=>a[0]-b[0]);
+  return t => {
+    if(t<=pts[0][0]) return pts[0][1];
+    if(t>=pts[pts.length-1][0]) return pts[pts.length-1][1];
+    for(let i=0;i<pts.length-1;i++){
+      const [x0,y0]=pts[i],[x1,y1]=pts[i+1];
+      if(t>=x0&&t<=x1) return y0+(y1-y0)*(t-x0)/(x1-x0);
     }
-  }
-  return pts[pts.length-1];
+    return pts[pts.length-1][1];
+  };
 }
-// 左侧：prefix cache / 无 cache（均来自 R2 同卡实测）
-const r2sorted = [...S.r2.rows].sort((p,q)=>p.turn-q.turn);
-const LEFT_C0C = r2sorted.map(r=>({x:r.turn, ttft:r.c0c.ttft, mem:r.c0c.mem, kv:r.c0c.kv}));
-const LEFT_C0F = r2sorted.map(r=>({x:r.turn, ttft:r.c0f.ttft, mem:r.c0f.mem, kv:r.c0c.kv}));
-// 右侧：R4 k5 partial（含检索，主推臂）
-const RIGHT = S.r4k5.rows.map(r=>({x:r.turn, ttft:r.partial, mem:r.mem, blk:r.blockMean, crit:r.critpath}));
-// 右侧 KV：R2 常数槽实测区间（构造性常数）
-const KV_R = r2sorted.map(r=>({x:r.turn, kv:r.b0.kv}));
-// 左侧块耗时：R2 blockByDepth c0_cache 两点实测
-const BLK_L = [{x:30, blk:S.r2.blockByDepth.c0_cache.d30},{x:200, blk:S.r2.blockByDepth.c0_cache.d200}];
+/* B 路线：两边都是"认真优化过的配置" —— 左 prefix cache，右 KVPP 常数槽（R2 b0，无检索） */
+const L = { ttft:mk(R2,r=>r.c0c.ttft), kv:mk(R2,r=>r.c0c.kv), mem:mk(R2,r=>r.c0c.mem) };
+const R = { ttft:mk(R2,r=>r.b0.ttft),  kv:mk(R2,r=>r.b0.kv),  mem:mk(R2,r=>r.b0.mem)  };
+const MAXT = 200, KVMAX = 17294, MEMCAP = 24;
 
-let leftMode='c0c';
-const leftPts = ()=> leftMode==='c0c'?LEFT_C0C:LEFT_C0F;
+/* ---- 上方 KV 栅格 ---- */
+const GCOLS=26, GROWS=6, CAP=GCOLS*GROWS, RSLOTS=42;
+let hot = new Set();
+function reseedHot(seed){
+  const s=new Set(); let x=seed*9301+49297;
+  while(s.size<16){ x=(x*9301+49297)%233280; s.add(Math.abs(x)%RSLOTS); }
+  hot=s;
+}
+function drawGrid(cv, filled, mode){
+  const d=DPR(), r=cv.getBoundingClientRect();
+  cv.width=Math.max(280,r.width*d); cv.height=124*d;
+  const g=cv.getContext('2d'); g.setTransform(d,0,0,d,0,0);
+  const W=cv.width/d, H=cv.height/d, pad=2;
+  const cw=(W-pad*(GCOLS-1))/GCOLS, ch=(H-pad*(GROWS-1))/GROWS;
+  g.clearRect(0,0,W,H);
+  for(let i=0;i<CAP;i++){
+    const x=(i%GCOLS)*(cw+pad), y=((i/GCOLS)|0)*(ch+pad);
+    let f='#0e0e18';
+    if(i<filled){
+      if(mode==='grow'){ const age=1-i/Math.max(filled,1); f=`rgba(255,136,68,${0.15+0.55*age})`; }
+      else f = hot.has(i) ? 'rgba(68,221,255,0.9)' : 'rgba(68,221,255,0.2)';
+    }
+    g.fillStyle=f; g.fillRect(x,y,cw,ch);
+  }
+}
 
-/* ================= 对话脚本（展示文案；时延数字一律来自实测插值） ================= */
+/* ---- 侧栏折线图 ---- */
+function plot(cv, series, opts){
+  const d=DPR(), r=cv.getBoundingClientRect();
+  cv.width=Math.max(220,r.width*d); cv.height=112*d;
+  const g=cv.getContext('2d'); g.setTransform(d,0,0,d,0,0);
+  const W=cv.width/d, H=cv.height/d, ml=30, mb=15, mt=8, mr=6;
+  g.clearRect(0,0,W,H);
+  const x2 = v => ml + (v/MAXT)*(W-ml-mr);
+  const y2 = v => H-mb - ((v-opts.y0)/(opts.y1-opts.y0))*(H-mb-mt);
+  // 网格
+  g.strokeStyle='#15151f'; g.lineWidth=1; g.font='8px JetBrains Mono'; g.fillStyle='#445';
+  for(let i=0;i<=2;i++){
+    const v=opts.y0+(opts.y1-opts.y0)*i/2, y=y2(v);
+    g.beginPath(); g.moveTo(ml,y); g.lineTo(W-mr,y); g.stroke();
+    g.textAlign='right'; g.fillText(opts.fmt(v), ml-4, y+3);
+  }
+  g.textAlign='center';
+  [0,100,200].forEach(t=>g.fillText(t, x2(t), H-4));
+  // 阈值线
+  if(opts.hline!=null){
+    g.strokeStyle='#fd8'; g.setLineDash([3,3]); g.beginPath();
+    g.moveTo(ml,y2(opts.hline)); g.lineTo(W-mr,y2(opts.hline)); g.stroke(); g.setLineDash([]);
+  }
+  // 曲线（只画到当前轮）
+  series.forEach(s=>{
+    g.strokeStyle=s.color; g.lineWidth=s.w||1.8;
+    if(s.dash) g.setLineDash(s.dash); else g.setLineDash([]);
+    g.beginPath();
+    let first=true;
+    for(let t=1;t<=opts.upto;t+=2){
+      const X=x2(t), Y=y2(s.f(t));
+      if(first){ g.moveTo(X,Y); first=false; } else g.lineTo(X,Y);
+    }
+    g.stroke(); g.setLineDash([]);
+    // 当前点
+    const X=x2(opts.upto), Y=y2(s.f(opts.upto));
+    g.fillStyle=s.color; g.beginPath(); g.arc(X,Y,2.4,0,7); g.fill();
+  });
+}
+/* ③ 事实召回：按深度桶的实测点（profile 无 d50+，mid 无 d5 —— 数据集构造所致） */
+const BUCK = {d5:5, d20:20, d50:50, 'd50+':120};
+function stepFn(cond, cls){
+  const keys=Object.keys(CD[cond]).filter(k=>k.startsWith(cls+'/'));
+  const pts=keys.map(k=>[BUCK[k.split('/')[1]], CD[cond][k][0]]).sort((a,b)=>a[0]-b[0]);
+  return mk(pts.map(p=>({turn:p[0],v:p[1]})), r=>r.v);
+}
+const REC = {
+  kvppProfile: stepFn('B0','profile'), c0Profile: stepFn('C0','profile'),
+  kvppMid:     stepFn('B0','mid'),     c0Mid:     stepFn('C0','mid')
+};
+
+function drawCharts(turn){
+  plot($('c1'), [
+    {f:L.ttft, color:'#f84'}, {f:R.ttft, color:'#4df'}
+  ], {y0:40, y1:85, upto:turn, fmt:v=>v.toFixed(0)});
+  plot($('c2'), [
+    {f:L.mem, color:'#f84'}, {f:R.mem, color:'#4df'}
+  ], {y0:15, y1:24, upto:turn, fmt:v=>v.toFixed(0), hline:MEMCAP});
+  plot($('c3'), [
+    {f:REC.kvppProfile, color:'#4df'}, {f:REC.c0Profile, color:'#f84'},
+    {f:REC.kvppMid, color:'#4df', dash:[3,3], w:1.4},
+    {f:REC.c0Mid,   color:'#f84', dash:[3,3], w:1.4}
+  ], {y0:0.2, y1:0.85, upto:turn, fmt:v=>v.toFixed(1)});
+}
+
+/* ---- 对话脚本：按轮次散布 ---- */
 const SCRIPT = [
   {d:5,   u:"帮我把周四下午那个会挪到周五", a:"好，周四 15:00 的评审挪到周五同一时间。"},
-  {d:30,  u:"我上次说的那个咖啡豆，再买两包", a:"是你提过的日晒耶加雪菲，下两包。"},
-  {d:80,  u:"刚才讲的预算上限是多少来着", a:"你说的是单季 12 万，含外采。"},
-  {d:130, u:"那个人的名字我又忘了", a:"你指上月对接的供应商联系人，姓韩。"},
-  {d:199, u:"按我一直的习惯安排明早", a:"按你的习惯：7:10 起，先深度工作 90 分钟，不排会。"}
+  {d:38,  u:"我上次说的那个咖啡豆，再买两包", a:"是你提过的日晒耶加雪菲，下两包。"},
+  {d:76,  u:"刚才讲的预算上限是多少来着", a:"你说的是单季 12 万，含外采。"},
+  {d:114, u:"那个人的名字我又忘了", a:"你指上月对接的供应商联系人，姓韩。"},
+  {d:152, u:"把上周那份清单再发我一次", a:"已重发：上周五整理的采购清单，共 14 项。"},
+  {d:190, u:"按我一直的习惯安排明早", a:"按你的习惯：7:10 起，先深度工作 90 分钟，不排会。"}
 ];
 
-/* ================= Three.js 架构图（CDN，失败则降级为 2D canvas） ================= */
-const cv = document.getElementById('arch');
-let archDraw = null;
-function sizeCanvas(){
-  const r = cv.getBoundingClientRect();
-  cv.width = Math.max(600, r.width*devicePixelRatio);
-  cv.height = 290*devicePixelRatio;
+/* ---- 播放：30 秒推进到 200 轮 ---- */
+const TOTAL_MS = 30000;
+let t0=0, raf=null, playing=true, shown=0, elapsedBase=0;
+
+function trim(host){ while(host.children.length>2) host.removeChild(host.firstChild); }
+function newTurnBlock(side){
+  const host=$(side==='l'?'lchat':'rchat');
+  const b=document.createElement('div'); b.className='turnblock';
+  host.appendChild(b); trim(host); return b;
 }
-sizeCanvas(); addEventListener('resize', ()=>{sizeCanvas(); if(archDraw) archDraw(lastTurn);});
+function addMsg(block, kind, who, text){
+  const d=document.createElement('div');
+  d.className='msg '+kind;
+  d.innerHTML='<span class="who">'+who+'</span><div class="body">'+text+'</div>';
+  block.appendChild(d);
+}
+function addWait(block, side, ms){
+  const w=document.createElement('div'); w.className='wait';
+  w.innerHTML='<div class="waitbar"><div class="waitfill"></div></div><span class="waittxt"></span>';
+  block.appendChild(w);
+  const fill=w.querySelector('.waitfill'), txt=w.querySelector('.waittxt');
+  const dur=ms*9;                 // 真实比例放大 9×
+  const s0=performance.now();
+  (function step(){
+    const p=Math.min(1,(performance.now()-s0)/dur);
+    fill.style.width=(p*100)+'%';
+    txt.textContent=(ms*p).toFixed(0)+' ms';
+    if(p<1) requestAnimationFrame(step); else txt.textContent=ms.toFixed(1)+' ms';
+  })();
+}
 
-/* 2D 架构图：语音链路 + 左右 KV 对比。动效只传达一件事——左边堆高、右边恒定。 */
-(function(){
-  const ctx = cv.getContext('2d');
-  const CH = ['Bek-VAD/turn','repRAG-ASR','KVPP (LLM)','modus-TTS','voxweft'];
-  archDraw = function(turn){
-    const W=cv.width/devicePixelRatio, H=290, g=ctx;
-    g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-    g.clearRect(0,0,W,H);
-
-    // ---- 上排：pipeline ----
-    const bw=Math.min(118,(W-120)/5), gap=(W-80-bw*5)/4, y0=22, bh=34;
-    CH.forEach((name,i)=>{
-      const x=40+i*(bw+gap), hot=(i===2);
-      g.strokeStyle = hot?'#4df':'#26263c'; g.lineWidth = hot?1.6:1;
-      g.fillStyle = hot?'#0f2230':'#0b0b18';
-      g.beginPath(); g.roundRect(x,y0,bw,bh,6); g.fill(); g.stroke();
-      g.fillStyle = hot?'#4df':'#667';
-      g.font = (hot?'700 ':'400 ')+'10px JetBrains Mono, monospace';
-      g.textAlign='center'; g.fillText(name, x+bw/2, y0+21);
-      if(i<4){ g.strokeStyle='#26263c'; g.beginPath();
-        g.moveTo(x+bw,y0+bh/2); g.lineTo(x+bw+gap,y0+bh/2); g.stroke();
-        g.fillStyle='#26263c'; g.beginPath();
-        g.moveTo(x+bw+gap,y0+bh/2); g.lineTo(x+bw+gap-5,y0+bh/2-3); g.lineTo(x+bw+gap-5,y0+bh/2+3); g.fill(); }
-    });
-    g.fillStyle='#334'; g.font='9px JetBrains Mono, monospace'; g.textAlign='center';
-    g.fillText('本页的 scope 只到 LLM 层（KVPP）；其余四环各自独立成文，只共享同一叙事场景', W/2, y0+bh+15);
-
-    // ---- 下排：左右 KV 对比 ----
-    const midX=W/2, top=100, maxH=140, cw=Math.min(210,W/2-70);
-    const lp = lerpAt(leftPts(), turn), kvL = lp.kv, kvR = lerpAt(KV_R, turn).kv;
-    const KVMAX = 17294;
-
-    // 左：堆高的 KV 块
-    const lx = midX-30-cw;
-    g.fillStyle='#f84'; g.font='700 10px JetBrains Mono, monospace'; g.textAlign='left';
-    g.fillText('完整前缀：每轮都进 KV', lx, top-8);
-    const hL = Math.min(maxH, (kvL/KVMAX)*maxH);
-    const nL = Math.max(1, Math.min(60, Math.round(turn/3.5)));   // 视觉块数 ∝ 轮数
-    const bhh = hL/nL;                                             // 块高 = 已占高度 / 块数
-    for(let i=0;i<nL;i++){
-      const yy = top+maxH-(i+1)*bhh;
-      g.fillStyle = `rgba(248,136,68,${0.20+0.55*(i/Math.max(1,nL))})`;
-      g.fillRect(lx, yy+0.5, cw, Math.max(1.1,bhh-0.7));
-    }
-    // 空白区提示：还会继续堆到哪里
-    g.strokeStyle='rgba(248,136,68,.22)'; g.setLineDash([3,4]); g.lineWidth=1;
-    g.beginPath(); g.moveTo(lx, top+maxH-hL); g.lineTo(lx+cw, top+maxH-hL); g.stroke(); g.setLineDash([]);
-    g.strokeStyle='#3a2420'; g.lineWidth=1; g.strokeRect(lx, top, cw, maxH);
-    g.fillStyle='#f84'; g.font='700 13px JetBrains Mono, monospace';
-    g.fillText(Math.round(kvL).toLocaleString()+' KV token', lx, top+maxH+17);
-    g.fillStyle='#556'; g.font='9px JetBrains Mono, monospace';
-    g.fillText('线性增长 · 显存线性爬升', lx, top+maxH+30);
-
-    // 右：恒定的 M=64 槽
-    const rx = midX+30;
-    g.fillStyle='#4df'; g.font='700 10px JetBrains Mono, monospace';
-    g.fillText('KVPP：M=64 常数槽 + 短窗 + 检索 top-5', rx, top-8);
-    const cols=16, rows=4, pad=2.2;
-    const sw=(cw-pad*(cols-1))/cols, sh=Math.min(9,(maxH*0.42-pad*(rows-1))/rows);
-    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
-      const t=(r*cols+c)/(rows*cols);
-      g.fillStyle=`rgba(77,221,255,${0.28+0.45*Math.abs(Math.sin(t*6+turn*0.05))})`;
-      g.fillRect(rx+c*(sw+pad), top+6+r*(sh+pad), sw, sh);
-    }
-    const sy = top+6+rows*(sh+pad)+10;
-    g.fillStyle='rgba(77,221,255,.14)'; g.fillRect(rx, sy, cw*0.34, 11);
-    g.fillStyle='rgba(77,221,255,.10)'; g.fillRect(rx+cw*0.37, sy, cw*0.63, 11);
-    g.fillStyle='#45607a'; g.font='8.5px JetBrains Mono, monospace';
-    g.fillText('短窗', rx+3, sy+8.5); g.fillText('检索 top-5（说话期异步取回）', rx+cw*0.37+3, sy+8.5);
-    g.strokeStyle='#17313d'; g.strokeRect(rx, top, cw, maxH);
-    g.fillStyle='#4df'; g.font='700 13px JetBrains Mono, monospace';
-    g.fillText(Math.round(kvR)+' KV token', rx, top+maxH+17);
-    g.fillStyle='#556'; g.font='9px JetBrains Mono, monospace';
-    g.fillText('构造性常数 156–273 · 不随轮数变', rx, top+maxH+30);
-
-    // 中缝
-    g.strokeStyle='#1a1a2e'; g.beginPath(); g.moveTo(midX, top-18); g.lineTo(midX, top+maxH+34); g.stroke();
-  };
-})();
-
-/* ================= 播放循环 ================= */
-let lastTurn=5, idx=0, playing=true, phase='idle', t0=0;
-const el = id=>document.getElementById(id);
-const fmt=(v,n=1)=>v==null?'—':v.toFixed(n);
-
-function setBar(node, val, max){ node.style.width = Math.max(0,Math.min(100, val/max*100)) + '%'; }
-
-/* TTFT 趋势线：单点读数会误导（某些深度上传统方案反而更低），
-   真正的主张是「斜率」——两条曲线的形状才是论点。实测点画成圆点，点间为线性插值。 */
-const trendCv = document.getElementById('ttftTrend');
-function drawTrend(turn){
-  const g = trendCv.getContext('2d');
-  const W = trendCv.clientWidth || 236, H = 62, dpr = devicePixelRatio;
-  if (trendCv.width !== W*dpr){ trendCv.width = W*dpr; trendCv.height = H*dpr; }
-  g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-  const PL=4, PR=4, PT=8, PB=12, w=W-PL-PR, h=H-PT-PB;
-  const yMax = leftMode==='c0f' ? 2600 : 120;
-  const X = d => PL + (d/199)*w;
-  const Y = v => PT + h - Math.min(1, v/yMax)*h;
-
-  // 78ms 判据线（仅在 prefix cache 档下有可读刻度）
-  if (leftMode==='c0c'){
-    g.strokeStyle='rgba(253,216,136,.35)'; g.setLineDash([2,3]); g.lineWidth=1;
-    g.beginPath(); g.moveTo(PL, Y(78)); g.lineTo(PL+w, Y(78)); g.stroke(); g.setLineDash([]);
-    g.fillStyle='rgba(253,216,136,.6)'; g.font='8px JetBrains Mono, monospace'; g.textAlign='right';
-    g.fillText('78ms', PL+w, Y(78)-2);
+function frame(now){
+  if(!playing) return;
+  const el = elapsedBase + (now - t0);
+  const turn = Math.min(MAXT, Math.max(1, Math.round(el/TOTAL_MS*MAXT)));
+  render(turn);
+  // 到点推进对话
+  while(shown < SCRIPT.length && SCRIPT[shown].d <= turn){
+    const s=SCRIPT[shown];
+    const lb=newTurnBlock('l'), rb=newTurnBlock('r');
+    addMsg(lb,'u','USER · 第 '+s.d+' 轮', s.u);
+    addMsg(rb,'u','USER · 第 '+s.d+' 轮', s.u);
+    addWait(lb,'l', L.ttft(s.d)); addWait(rb,'r', R.ttft(s.d));
+    const lt=L.ttft(s.d)*9, rt=R.ttft(s.d)*9;
+    setTimeout(()=>addMsg(lb,'a','ASSISTANT', s.a), lt);
+    setTimeout(()=>addMsg(rb,'a','ASSISTANT', s.a), rt);
+    shown++;
   }
-  const series = [
-    { pts: leftPts(), color:'#f84', key:'ttft' },
-    { pts: RIGHT,     color:'#4df', key:'ttft' }
-  ];
-  series.forEach(s=>{
-    g.strokeStyle=s.color; g.lineWidth=1.6; g.beginPath();
-    for(let d=0; d<=199; d+=2){
-      const v = lerpAt(s.pts, d)[s.key];
-      const x=X(d), y=Y(v);
-      d===0 ? g.moveTo(x,y) : g.lineTo(x,y);
-    }
-    g.stroke();
-    g.fillStyle=s.color;
-    s.pts.forEach(p=>{ g.beginPath(); g.arc(X(p.x), Y(p[s.key]), 1.9, 0, 7); g.fill(); });
-  });
-  // 当前深度游标
-  g.strokeStyle='rgba(200,204,208,.45)'; g.lineWidth=1;
-  g.beginPath(); g.moveTo(X(turn), PT-3); g.lineTo(X(turn), PT+h+2); g.stroke();
-  g.fillStyle='#445'; g.font='8px JetBrains Mono, monospace';
-  g.textAlign='left';  g.fillText('深度 0', PL, H-2);
-  g.textAlign='right'; g.fillText('199', PL+w, H-2);
+  if(turn>=MAXT){ playing=false; $('btnPlay').textContent='▶ 播放'; return; }
+  raf=requestAnimationFrame(frame);
 }
-
-function updateGauges(turn){
-  const lp = lerpAt(leftPts(), turn), rp = lerpAt(RIGHT, turn);
-  const kvL = lp.kv, kvR = lerpAt(KV_R, turn).kv;
-  const blkL = lerpAt(BLK_L, turn).blk, blkR = rp.blk;
-  const scale = leftMode==='c0f' ? 2600 : 120;
-
-  el('vTtftL').textContent = fmt(lp.ttft, lp.ttft>200?0:1);
-  el('vTtftR').textContent = fmt(rp.ttft);
-  setBar(el('bTtftL'), lp.ttft, scale); setBar(el('bTtftR'), rp.ttft, scale);
-  el('ttftScale').textContent = '满量程 '+scale+' ms · 本方案判据线 78ms';
-
-  el('vMemL').textContent = fmt(lp.mem,2); el('vMemR').textContent = fmt(rp.mem,2);
-  setBar(el('bMemL'), lp.mem, 21); setBar(el('bMemR'), rp.mem, 21);
-  el('oomMark').style.left = (S.meta.oomGib/21*100)+'%';
-
-  el('vKvL').textContent = Math.round(kvL).toLocaleString();
-  el('vKvR').textContent = Math.round(kvR);
-  setBar(el('bKvL'), kvL, 17294); setBar(el('bKvR'), kvR, 17294);
-
-  el('vBlkL').textContent = fmt(blkL); el('vBlkR').textContent = fmt(blkR);
-  setBar(el('bBlkL'), blkL, 200); setBar(el('bBlkR'), blkR, 200);
-
-  el('vTurn').textContent = Math.round(turn);
-  el('ttftL').innerHTML = fmt(lp.ttft, lp.ttft>200?0:1)+'<small> ms</small>';
-  el('ttftR').innerHTML = fmt(rp.ttft)+'<small> ms</small>';
-  el('subL').textContent = leftMode==='c0c' ? '完整前缀 + prefix cache' : '完整前缀 无 cache';
-  el('hintL').textContent = leftMode==='c0c'
-    ? '首 token 上差距不大 —— 代价转移到了 KV / 显存 / 块预算（看右栏仪表）'
-    : '推理侧不优化时，深度 200 要等 2.5 秒';
-  el('lisTxt').textContent = '边听边算 · ASR 块内前向 '+fmt(blkR)+' ms / 200ms 预算';
-  lastTurn = turn;
-  if (archDraw) archDraw(turn);
-  drawTrend(turn);
+function render(turn){
+  const lkv=L.kv(turn), rkv=R.kv(turn);
+  $('turn').textContent=turn;
+  $('lkv').textContent=Math.round(lkv).toLocaleString();
+  $('rkv').textContent=Math.round(rkv);
+  $('lttft').innerHTML=L.ttft(turn).toFixed(1)+'<small>ms</small>';
+  $('rttft').innerHTML=R.ttft(turn).toFixed(1)+'<small>ms</small>';
+  $('lkvsub').textContent='历史已累积 '+Math.round(lkv).toLocaleString()+' token';
+  $('rkvsub').textContent='槽数不变，内容随轮次更新';
+  reseedHot(Math.floor(turn/8));
+  drawGrid($('lgrid'), Math.max(2, Math.round(CAP*Math.min(1,lkv/KVMAX))), 'grow');
+  drawGrid($('rgrid'), RSLOTS, 'const');
+  drawCharts(turn);
 }
-
-function bubble(side, cls, text){
-  const log = el(side==='L'?'logL':'logR');
-  const d=document.createElement('div'); d.className='bubble '+cls; d.textContent=text;
-  log.appendChild(d);
-  while(log.children.length>6) log.removeChild(log.firstChild);
+function start(){
+  t0=performance.now(); playing=true;
+  $('btnPlay').textContent='⏸ 暂停';
+  raf=requestAnimationFrame(frame);
 }
-function waitRow(side, ms){
-  const log = el(side==='L'?'logL':'logR');
-  const w=document.createElement('div'); w.className='waitrow';
-  w.innerHTML = '<span class="waitbar"><i></i></span><span class="waitlabel">思考 0 ms</span>';
-  log.appendChild(w);
-  while(log.children.length>6) log.removeChild(log.firstChild);
-  return w;
+function replay(){
+  cancelAnimationFrame(raf);
+  $('lchat').innerHTML=''; $('rchat').innerHTML='';
+  shown=0; elapsedBase=0; render(1); start();
 }
-
-let waitL=null, waitR=null, msL=0, msR=0;
-function step(ts){
-  if(!t0) t0=ts;
-  const dt = ts-t0;
-
-  if(phase==='idle'){
-    const sc = SCRIPT[idx];
-    updateGauges(sc.d);
-    el('logL').innerHTML=''; el('logR').innerHTML='';
-    bubble('L','u',sc.u); bubble('R','u',sc.u);
-    el('lisL').classList.remove('on'); el('lisR').classList.add('on');
-    phase='listening'; t0=ts;
-  }
-  else if(phase==='listening'){                 // 用户还在说：右边已经在算（检索藏进说话期）
-    const dots = el('lisR').querySelectorAll('.dots i');
-    dots.forEach((n,i)=> n.classList.toggle('lit', (Math.floor(dt/160)%4)===i));
-    if(dt>1400){
-      el('lisR').classList.remove('on');
-      const lp=lerpAt(leftPts(), SCRIPT[idx].d), rp=lerpAt(RIGHT, SCRIPT[idx].d);
-      msL=lp.ttft; msR=rp.ttft; waitL=waitRow('L'); waitR=waitRow('R');
-      phase='thinking'; t0=ts;
-    }
-  }
-  else if(phase==='thinking'){                  // 等待条按实测 TTFT 的真实比例推进（统一放慢以便肉眼可见）
-    const SPEED = leftMode==='c0f' ? 1.6 : 14, maxMs=Math.max(msL,msR);
-    const pL=Math.min(1, dt/(msL*SPEED)), pR=Math.min(1, dt/(msR*SPEED));
-    waitL.querySelector('i').style.width=(pL*100)+'%';
-    waitR.querySelector('i').style.width=(pR*100)+'%';
-    waitL.querySelector('.waitlabel').textContent='思考 '+Math.round(pL*msL)+' ms';
-    waitR.querySelector('.waitlabel').textContent='思考 '+Math.round(pR*msR)+' ms';
-    if(pR>=1 && !waitR.dataset.done){ waitR.dataset.done=1; bubble('R','a',SCRIPT[idx].a); }
-    if(pL>=1 && !waitL.dataset.done){ waitL.dataset.done=1; bubble('L','a',SCRIPT[idx].a); }
-    if(dt > maxMs*SPEED + 900){ idx=(idx+1)%SCRIPT.length; phase='idle'; t0=ts; }
-  }
-  if(playing) requestAnimationFrame(step); else rafPaused=true;
-}
-let rafPaused=false;
-
-/* ---- 控件 ---- */
-el('btnPlay').onclick = e=>{
-  playing=!playing;
-  e.target.textContent = playing?'⏸ 暂停':'▶ 播放';
-  e.target.classList.toggle('on', playing);
-  if(playing && rafPaused){ rafPaused=false; t0=0; requestAnimationFrame(step); }
+$('btnPlay').onclick=()=>{
+  if(playing){ playing=false; cancelAnimationFrame(raf);
+    elapsedBase += performance.now()-t0; $('btnPlay').textContent='▶ 播放'; }
+  else { if(elapsedBase>=TOTAL_MS) return replay(); start(); }
 };
-el('btnReset').onclick = ()=>{ idx=0; phase='idle'; t0=0; el('logL').innerHTML=''; el('logR').innerHTML=''; };
-el('selLeft').onchange = e=>{ leftMode=e.target.value; updateGauges(lastTurn); };
+$('btnReplay').onclick=replay;
+addEventListener('resize', ()=>render(+$('turn').textContent||1));
 
-/* ---- 静态表格 ---- */
-(function(){
-  const d200 = S.r2.rows.find(r=>r.turn===199), r4d = S.r4k5.rows.find(r=>r.turn===199);
-  const rows = [
-    ['完整前缀（无 cache）', d200.c0f.ttft.toFixed(0)+' ms', d200.c0f.mem.toFixed(2)+' GiB', d200.c0c.kv.toLocaleString(), 'bad'],
-    ['完整前缀 + prefix cache', d200.c0c.ttft.toFixed(1)+' ms', d200.c0c.mem.toFixed(2)+' GiB', d200.c0c.kv.toLocaleString(), 'bad'],
-    ['KVPP（R2，无检索）', d200.b0.ttft.toFixed(1)+' ms', d200.b0.mem.toFixed(2)+' GiB', d200.b0.kv+'', 'hl'],
-    ['KVPP + 检索 k5（R4，partial）', r4d.partial.toFixed(1)+' ms', r4d.mem.toFixed(2)+' GiB', '156–273', 'hl']
-  ];
-  document.querySelector('#tblLat tbody').innerHTML = rows.map(r=>
-    `<tr><td>${r[0]}</td><td class="${r[4]}">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+render(1); start();
 
-  document.querySelector('#tblMem tbody').innerHTML = S.memory.conds.map(c=>{
-    const hl = c.name.includes('Rtxt') ? ' class="hl"' : '';
-    return `<tr><td>${c.name}</td><td${hl}>${c.mid.toFixed(3)}</td><td>${c.profile.toFixed(3)}</td><td>${c.update.toFixed(3)}</td></tr>`;
-  }).join('');
-})();
-
-updateGauges(5);
-requestAnimationFrame(step);
+/* 无头逐帧渲染接口：__kvppFrame(turn) 用于出视频 */
+window.__kvppFrame = function(turn){
+  playing=false; cancelAnimationFrame(raf);
+  render(Math.max(1,Math.min(MAXT,turn)));
+  return {turn, left:+L.ttft(turn).toFixed(1), right:+R.ttft(turn).toFixed(1),
+          lkv:Math.round(L.kv(turn)), rkv:Math.round(R.kv(turn))};
+};
 </script>
 </body>
 </html>
